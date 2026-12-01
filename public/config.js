@@ -1,4 +1,3 @@
 /* Configuracao do site (editavel sem mexer no mapa).
-   Depois de publicar o Worker na Cloudflare, cole a URL abaixo e salve.
-   Exemplo: window.API_ATUALIZAR = "https://mapa-alagamentos.SEU-USUARIO.workers.dev"; */
-window.API_ATUALIZAR = "";
+   Para ligar o botao "Atualizar dados", preencha a URL do Worker abaixo. */
+window.API_ATUALIZAR = "https://mapa-alagamentos.luishenrique-fich.workers.dev";
