@@ -251,8 +251,18 @@ document.getElementById("btn-atualizar").onclick = function(){
   }
   const btn = this;
   btn.disabled = true; btn.textContent = "Atualizando… (pode levar minutos)";
-  fetch(API_ATUALIZAR + "/atualizar", { method: "POST", headers: { "x-token": token, "Content-Type": "application/json" }, body: "{}" })
-    .then(function(r){ return r.json().then(function(j){ return { status: r.status, body: j }; }); })
+  fetch(API_ATUALIZAR + "/atualizar", { method: "POST", headers: { "x-token": token, "Content-Type": "application/json" }, body: JSON.stringify({ dias: 3 }) })
+    .then(function(r){
+      return r.text().then(function(t){
+        var j = null;
+        try { j = JSON.parse(t); } catch (e) {
+          j = { erro: r.status === 200
+            ? "O servidor demorou demais para responder (" + r.status + "). Tente novamente em alguns minutos."
+            : "Servidor indisponível (HTTP " + r.status + "). Tente novamente." };
+        }
+        return { status: r.status, body: j || {} };
+      });
+    })
     .then(function(res){
       btn.disabled = false; btn.textContent = "↻ Atualizar dados";
       if (res.status === 200 && res.body.ok){
