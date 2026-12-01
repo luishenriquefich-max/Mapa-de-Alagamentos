@@ -91,6 +91,7 @@ button.sec{background:#e9eef3;color:#0b3d62}
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="dados_alagamentos.js"></script>
+<script src="config.js"></script>
 <script>
 /* ================= APLICAÇÃO ================= */
 const CORES = { intransitavel: "#e74c3c", transitavel: "#e67e22" };
@@ -232,7 +233,15 @@ document.getElementById("btn-hoje").onclick = function(){
   document.getElementById("f-ate").value = h;
   render();
 };
+/* URL do Worker que coleta na CGE e publica no GitHub.
+   Deixe vazio para esconder o botao quando nao houver backend. */
+const API_ATUALIZAR = window.API_ATUALIZAR || "";
+
 document.getElementById("btn-atualizar").onclick = function(){
+  if (!API_ATUALIZAR){
+    window.alert("Atualizacao automatica nao configurada neste site.\nUse o script atualizar.js ou configure o Worker.");
+    return;
+  }
   var token = sessionStorage.getItem("tokenAtualizacao");
   if (!token){
     token = window.prompt("Senha de atualização. A busca na CGE pode levar alguns minutos; a página será recarregada ao final.") || "";
@@ -241,7 +250,7 @@ document.getElementById("btn-atualizar").onclick = function(){
   }
   const btn = this;
   btn.disabled = true; btn.textContent = "Atualizando… (pode levar minutos)";
-  fetch("/api/atualizar", { method: "POST", headers: { "x-token": token } })
+  fetch(API_ATUALIZAR + "/atualizar", { method: "POST", headers: { "x-token": token, "Content-Type": "application/json" }, body: "{}" })
     .then(function(r){ return r.json().then(function(j){ return { status: r.status, body: j }; }); })
     .then(function(res){
       btn.disabled = false; btn.textContent = "↻ Atualizar dados";
