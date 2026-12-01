@@ -34,7 +34,19 @@ main{flex:1;position:relative;min-width:0}
 #mapa{height:100%;width:100%;background:#dfe8ef}
 #legenda{position:absolute;bottom:18px;right:10px;z-index:1000;background:#fff;padding:8px 12px;border-radius:6px;box-shadow:0 1px 5px rgba(0,0,0,.3);font-size:11px}
 #legenda div{margin:3px 0}
-#aviso{padding:6px 16px;font-size:10px;color:#555;background:#f4f8fc;border-top:1px solid #dde7f0}
+/* ---------- painel de aviso INMET ---------- */
+#aviso-inmet{font-size:11.5px;line-height:1.45;border-bottom:1px solid #eee}
+#aviso-inmet .inmet-item{padding:8px 16px;border-left:5px solid #999;background:#fafafa;cursor:pointer}
+#aviso-inmet .inmet-item + .inmet-item{border-top:1px solid #eee}
+#aviso-inmet .inmet-item b{display:block;font-size:12px}
+#aviso-inmet .inmet-item small{color:#555;display:block}
+#aviso-inmet .inmet-detalhe{display:none;margin-top:5px;color:#333}
+#aviso-inmet .inmet-item.aberto .inmet-detalhe{display:block}
+#aviso-inmet .inmet-ok{padding:8px 16px;background:#eef7ee;color:#256029;border-left:5px solid #2e7d32}
+#aviso-inmet .inmet-erro{padding:8px 16px;background:#fff4e5;color:#8a5300;border-left:5px solid #f0a000;font-size:10.5px}
+.filtro-linha label.bloco{display:flex;align-items:flex-start;gap:6px;padding:4px 0;cursor:pointer;line-height:1.35}
+.filtro-linha label.bloco small{color:#666;font-size:10.5px;display:block}
+
 button{padding:7px 11px;border:none;border-radius:5px;background:#0b3d62;color:#fff;cursor:pointer;font-size:12px;font-family:inherit}
 button:hover{opacity:.9}
 button.sec{background:#e9eef3;color:#0b3d62}
@@ -58,11 +70,16 @@ button.sec{background:#e9eef3;color:#0b3d62}
   <header id="topo">
    <h1>🌊 Mapa de Alagamentos — São Paulo <button id="btn-fechar" onclick="document.getElementById('painel').classList.remove('aberto')">✕</button></h1>
    <div id="subtitulo">Carregando base…</div>
+   <div id="aviso-inmet"><div class="inmet-erro">Consultando avisos do INMET…</div></div>
   </header>
   <div id="filtros">
    <div class="filtro-linha"><b>Situação do ponto (CGE)</b>
     <label class="chk"><input type="checkbox" class="f-sit" value="intransitavel" checked> Intransitável</label>
     <label class="chk"><input type="checkbox" class="f-sit" value="transitavel" checked> Transitável</label>
+   </div>
+   <div class="filtro-linha"><b>Pontos recorrentes (Defesa Civil)</b>
+    <label class="bloco"><input type="checkbox" class="f-defesa" value="mostrar">
+      <span>Mostrar pontos recorrentes<small id="defesa-info">carregando…</small></span></label>
    </div>
    <div class="filtro-linha"><b>Período</b>
     <div class="duo"><input type="date" id="f-de" title="De"><input type="date" id="f-ate" title="Até"></div>
@@ -87,11 +104,13 @@ button.sec{background:#e9eef3;color:#0b3d62}
    <div><span class="dot" style="background:#e74c3c"></span> Intransitável</div>
    <div><span class="dot" style="background:#e67e22"></span> Transitável</div>
    <div><span class="dot" style="background:#8e44ad"></span> Ativo agora</div>
+   <div><span class="dot" style="background:#1f78b4;border:2px solid #0b3d62"></span> Recorrente (Defesa Civil)</div>
   </div>
  </main>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="public/dados_alagamentos.js"></script>
+<script src="public/pontos_defesa_civil.js" onerror="window.PONTOS_DEFESA_CIVIL=null"></script>
 <script src="public/config.js"></script>
 <script>
 /* ================= APLICAÇÃO ================= */
@@ -111,6 +130,8 @@ const baseHibrido = L.layerGroup([
 L.control.layers({ "Ruas": baseRuas, "Satélite": baseSatelite, "Satélite + ruas": baseHibrido }, null, { position: "topright", collapsed: true }).addTo(map);
 L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
 const camada = L.layerGroup().addTo(map);
+/* Pontos recorrentes da Defesa Civil (GeoSampa) — camada separada, ligada/desligada no painel */
+const camadaDefesa = L.layerGroup();
 let marcadores = {};
 let dados = [];
 
@@ -204,7 +225,7 @@ function render(){
 }
 
 function carregarBase(){
-  if (window.DADOS_ALAGAMENTOS && window.DADOS_ALAGAMENTOS.registros && window.DADOS_ALAGAMENTOS.registros.length){
+  if (window.DADOS_ALAGAMENTOS.registros && window.DADOS_ALAGAMENTOS.registros.length){
     dados = window.DADOS_ALAGAMENTOS.registros.slice();
     document.getElementById("subtitulo").textContent =
       "Base: " + (window.DADOS_ALAGAMENTOS.totalBase || dados.length) + " registros · CGE · atualizada em " + window.DADOS_ALAGAMENTOS.geradoEm;
@@ -237,6 +258,119 @@ document.getElementById("btn-hoje").onclick = function(){
 /* URL do Worker que coleta na CGE e publica no GitHub.
    Deixe vazio para esconder o botao quando nao houver backend. */
 const API_ATUALIZAR = window.API_ATUALIZAR || "";
+
+/* ---------- Pontos recorrentes da Defesa Civil (GeoSampa) ---------- */
+const DADOS_DEFESA = window.PONTOS_DEFESA_CIVIL || null;
+
+function raioRecorrente(n){
+  // 1 registro ~ 5 px; 8 ou mais ~ 16 px (limite do circulo do Leaflet)
+  return Math.min(16, 5 + Math.sqrt(Math.max(n, 1)) * 3);
+}
+
+function popupDefesa(p){
+  let h = "<b>Ponto recorrente de alagamento</b>";
+  h += "<br>Registros da Defesa Civil neste local: <b>" + p.n + "</b>";
+  if (p.sub) h += "<br>Subprefeitura: " + p.sub;
+  if (p.inicio && p.fim) h += "<br>Ocorrências de " + fmtDataBR(p.inicio) + " a " + fmtDataBR(p.fim);
+  h += '<br><small>Fonte: GeoSampa — Defesa Civil / SIGRC. Base histórica com carga periódica; ' +
+       "não indica alagamento em tempo real.</small>";
+  h += '<br><a href="https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lon +
+       '" target="_blank" rel="noopener">📍 Abrir no Google Maps</a>';
+  return h;
+}
+
+function renderDefesa(){
+  camadaDefesa.clearLayers();
+  const info = document.getElementById("defesa-info");
+  const chk = document.querySelector(".f-defesa");
+  if (!DADOS_DEFESA || !DADOS_DEFESA.pontos || !DADOS_DEFESA.pontos.length){
+    info.textContent = "base não disponível";
+    chk.disabled = true;
+    return;
+  }
+  info.textContent = DADOS_DEFESA.totalRegistros + " registros em " + DADOS_DEFESA.totalLocais +
+    " locais · atualizada até " + fmtDataBR(DADOS_DEFESA.atualizadoAte || "");
+  if (!chk.checked){ map.removeLayer(camadaDefesa); return; }
+  map.addLayer(camadaDefesa);
+  DADOS_DEFESA.pontos.forEach(function(p){
+    L.circleMarker([p.lat, p.lon], {
+      radius: raioRecorrente(p.n),
+      color: "#0b3d62", weight: 1.5,
+      fillColor: "#1f78b4", fillOpacity: 0.35
+    }).addTo(camadaDefesa).bindPopup(popupDefesa(p), { maxWidth: 300 })
+      .bindTooltip("Recorrente · " + p.n + "x" + (p.sub ? " — " + p.sub : ""), { direction: "top" });
+  });
+}
+
+
+
+
+
+/* ---------- Avisos INMET (tempo real) ---------- */
+const INMET_TIPOS = { "Grande Perigo": 3, "Perigo": 2, "Perigo Potencial": 1 };
+
+function renderAvisos(res){
+  const box = document.getElementById("aviso-inmet");
+  const avisos = (res && res.avisos) || [];
+  if (!avisos.length){
+    box.innerHTML = '<div class="inmet-ok">✅ Sem aviso meteorológico do INMET em vigor para São Paulo' +
+      (res && res.consultadoEm ? ' <small style="display:block;color:#4b7a4e">INMET consultado ' + res.consultadoEm + "</small>" : "") + "</div>";
+    return;
+  }
+  const maisGrave = avisos.reduce(function(a, b){
+    return (INMET_TIPOS[b.severidade] || 0) > (INMET_TIPOS[a.severidade] || 0) ? b : a;
+  }, avisos[0]);
+  box.innerHTML = "";
+  avisos.forEach(function(a, i){
+    const d = document.createElement("div");
+    d.className = "inmet-item" + (i === 0 ? " aberto" : "");
+    d.style.borderLeftColor = a.cor || "#999";
+    d.style.background = i === 0 ? (a.cor ? a.cor + "14" : "#fafafa") : "#fafafa";
+    let h = "<b>" + (a.tipo || "Aviso") + " — " + (a.severidade || "") + "</b>";
+    h += "<small>" + fmtISO(a.inicio) + " a " + fmtISO(a.fim) + "</small>";
+    h += '<div class="inmet-detalhe">';
+    if (a.riscos) h += a.riscos + "<br>";
+    if (a.instrucoes && a.instrucoes.length) h += "<ul style='margin:4px 0 0 14px'>" + a.instrucoes.map(function(t){ return "<li>" + t + "</li>"; }).join("") + "</ul>";
+    h += "</div>";
+    d.innerHTML = h;
+    d.onclick = function(){ d.classList.toggle("aberto"); };
+    box.appendChild(d);
+  });
+  const rodape = document.createElement("div");
+  rodape.className = "inmet-erro";
+  rodape.style.cssText = "background:#f4f8fc;color:#456;border-left-color:#8ab";
+  rodape.textContent = "INMET consultado " + (res.consultadoEm || "") + " · toque para ver detalhes";
+  box.appendChild(rodape);
+  // marca o nível no subtítulo
+  const sub = document.getElementById("subtitulo");
+  if (sub && maisGrave) sub.textContent = sub.textContent + " · INMET: " + maisGrave.severidade;
+}
+
+function fmtISO(s){
+  // "2026-12-02 00:00" -> "02/12 00:00"
+  if (!s) return "?";
+  const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}:\d{2})/);
+  return m ? (m[3] + "/" + m[2] + " " + m[4]) : s;
+}
+
+function carregarAvisos(){
+  const box = document.getElementById("aviso-inmet");
+  if (!API_ATUALIZAR){
+    box.innerHTML = '<div class="inmet-erro">Avisos INMET exigem o Worker configurado.</div>';
+    return;
+  }
+  fetch(API_ATUALIZAR + "/avisos", { cache: "no-store" })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if (j && j.ok) renderAvisos(j);
+      else box.innerHTML = '<div class="inmet-erro">INMET indisponível' + (j && j.erro ? ": " + j.erro : "") + "</div>";
+    })
+    .catch(function(e){
+      box.innerHTML = '<div class="inmet-erro">Não foi possível consultar o INMET (' + e.message + ").</div>";
+    });
+}
+
+
 
 document.getElementById("btn-atualizar").onclick = function(){
   if (!API_ATUALIZAR){
@@ -282,6 +416,10 @@ document.getElementById("btn-atualizar").onclick = function(){
 
 carregarBase();
 render();
+renderDefesa();
+carregarAvisos();
+document.querySelector(".f-defesa").addEventListener("change", renderDefesa);
 </script>
 </body>
 </html>
+
