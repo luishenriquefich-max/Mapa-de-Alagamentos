@@ -61,18 +61,33 @@ button.sec{background:#e9eef3;color:#0b3d62}
   main{flex:1;height:100%}
   #legenda{font-size:10px;bottom:10px}
 }
+.dia-nav{display:flex;gap:6px;align-items:center}
+.dia-nav select{flex:1;padding:7px;border:1px solid #ccc;border-radius:5px;font-size:12.5px;font-family:inherit;background:#fff}
+.dia-nav .seta{padding:6px 10px;font-size:14px;line-height:1}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.chips button{padding:4px 8px;font-size:11px;background:#eef2f6;color:#0b3d62;border-radius:12px}
+.chips button.sel{background:#0b3d62;color:#fff}
+#abas{display:flex;border-bottom:1px solid #eee;background:#fafbfc}
+#abas .aba{flex:1;border:none;border-radius:0;background:transparent;color:#456;padding:9px 4px;font-size:12px;border-bottom:2px solid transparent}
+#abas .aba.sel{color:#0b3d62;border-bottom-color:#0b3d62;font-weight:600;background:#fff}
+#abas .aba span{font-size:10px;opacity:.7;margin-left:4px}
+.card .ir{float:right;font-size:10.5px;color:#0b3d62;opacity:.75}
+.card.dia-item{padding:9px 16px}
+.card.vazio{line-height:1.55}
 </style>
 </head>
 <body>
 <div id="app">
  <div id="btn-abrir" class="leaflet-control"><button onclick="document.getElementById('painel').classList.add('aberto')">☰ Filtros e lista</button></div>
- <aside id="painel">
-  <header id="topo">
-   <h1>🌊 Mapa de Alagamentos — São Paulo <button id="btn-fechar" onclick="document.getElementById('painel').classList.remove('aberto')">✕</button></h1>
-   <div id="subtitulo">Carregando base…</div>
-   <div id="aviso-inmet"><div class="inmet-erro">Consultando avisos do INMET…</div></div>
-  </header>
-  <div id="filtros">
+   <div id="filtros">
+   <div class="filtro-linha"><b>Dia</b>
+    <div class="dia-nav">
+     <button class="sec seta" id="btn-ontem-dia" title="Dia anterior">‹</button>
+     <select id="f-dia"></select>
+     <button class="sec seta" id="btn-prox-dia" title="Dia seguinte">›</button>
+    </div>
+    <div class="chips" id="chips-dias"></div>
+   </div>
    <div class="filtro-linha"><b>Situação do ponto (CGE)</b>
     <label class="chk"><input type="checkbox" class="f-sit" value="intransitavel" checked> Intransitável</label>
     <label class="chk"><input type="checkbox" class="f-sit" value="transitavel" checked> Transitável</label>
@@ -81,22 +96,22 @@ button.sec{background:#e9eef3;color:#0b3d62}
     <label class="bloco"><input type="checkbox" class="f-defesa" value="mostrar">
       <span>Mostrar pontos recorrentes<small id="defesa-info">carregando…</small></span></label>
    </div>
-   <div class="filtro-linha"><b>Período</b>
-    <div class="duo"><input type="date" id="f-de" title="De"><input type="date" id="f-ate" title="Até"></div>
-   </div>
    <div class="filtro-linha"><b>Buscar via / bairro / zona / referência</b>
     <input type="text" id="f-busca" placeholder="ex.: Aricanduva, Marginal Tietê, zona sul...">
    </div>
    <div class="filtro-linha acoes">
     <button id="btn-limpar" class="sec">Limpar filtros</button>
-    <button id="btn-hoje" class="sec">Somente hoje</button>
-    <button id="btn-atualizar">↻ Atualizar dados</button>
+    <button id="btn-hoje" class="sec">Hoje</button>
+    <button id="btn-atualizar" title="Busca no CGE o dia escolhido, hoje e ontem">↻ Atualizar dados</button>
    </div>
+  </div>
+  <div id="abas">
+   <button class="aba sel" data-aba="dia">Dia selecionado</button>
+   <button class="aba" data-aba="historico">Histórico<span id="aba-hist-n"></span></button>
   </div>
   <div id="stats"></div>
   <div id="lista"></div>
-  <div id="aviso">Fonte: CGE / Prefeitura de São Paulo (cgesp.org). Coordenadas por geocodificação OpenStreetMap — pontos marcados como aproximados usam o centro do bairro.</div>
- </aside>
+</aside>
  <main>
   <div id="mapa"></div>
   <div id="legenda">
@@ -113,25 +128,6 @@ button.sec{background:#e9eef3;color:#0b3d62}
 <script src="public/pontos_defesa_civil.js" onerror="window.PONTOS_DEFESA_CIVIL=null"></script>
 <script src="public/config.js"></script>
 <script>
-/* ================= APLICAÇÃO ================= */
-const CORES = { intransitavel: "#e74c3c", transitavel: "#e67e22" };
-const SIT_LABEL = { intransitavel: "Intransitável", transitavel: "Transitável" };
-
-const map = L.map("mapa", { zoomControl: true }).setView([-23.5505, -46.6333], 11);
-/* Fundos gratuitos (Esri/ArcGIS, sem chave de API) */
-const ATTR_ESRI_IMG = "Imagens &copy; Esri — Esri, Maxar, Earthstar Geographics";
-const ATTR_ESRI_MAP = "Tiles &copy; Esri — Esri, Maxar, Earthstar Geographics";
-const baseRuas = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: ATTR_ESRI_MAP }).addTo(map);
-const baseSatelite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: ATTR_ESRI_IMG });
-const baseHibrido = L.layerGroup([
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: ATTR_ESRI_IMG }),
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 })
-]);
-L.control.layers({ "Ruas": baseRuas, "Satélite": baseSatelite, "Satélite + ruas": baseHibrido }, null, { position: "topright", collapsed: true }).addTo(map);
-L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
-const camada = L.layerGroup().addTo(map);
-/* Pontos recorrentes da Defesa Civil (GeoSampa) — camada separada, ligada/desligada no painel */
-const camadaDefesa = L.layerGroup();
 let marcadores = {};
 let dados = [];
 
@@ -143,12 +139,18 @@ function fmtDataBR(iso){
   return p.length === 3 ? (p[2] + "/" + p[1] + "/" + p[0]) : (iso || "");
 }
 function fmtData(r){
-  const d = fmtDataBR(r.data);
   const h = r.horaInicio ? (" · " + r.horaInicio + (r.horaFim ? "–" + r.horaFim : "")) : "";
-  return d + h;
+  return fmtDataBR(r.data) + h;
 }
 function hojeISO(){
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+}
+function diaLongo(iso){
+  const p = (iso || "").split("-");
+  if (p.length !== 3) return iso || "";
+  const d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  const ds = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+  return ds[d.getUTCDay()] + ", " + fmtDataBR(iso);
 }
 function popupHTML(r){
   let h = "<b>" + (r.via || "Ponto de alagamento") + "</b>" + badge(r.situacao);
@@ -162,25 +164,86 @@ function popupHTML(r){
   return h;
 }
 
-function registrosFiltrados(){
+/* ---------- Seleção por dia ---------- */
+let diaSel = null;          /* ISO YYYY-MM-DD */
+let abaSel = "dia";
+let dias = [];              /* dias com registro, decrescente */
+
+/* Mostra apenas os registros do dia escolhido, respeitando situação e busca. */
+function registrosDoDia(){
   const sits = Array.prototype.map.call(document.querySelectorAll(".f-sit:checked"), function(c){ return c.value; });
-  const de = document.getElementById("f-de").value;
-  const ate = document.getElementById("f-ate").value;
   const q = document.getElementById("f-busca").value.toLowerCase().trim();
   return dados.filter(function(r){
+    if (r.data !== diaSel) return false;
     if (sits.indexOf(r.situacao) === -1) return false;
-    if (de && r.data < de) return false;
-    if (ate && r.data > ate) return false;
     if (q && ((r.via + " " + r.bairro + " " + r.zona + " " + r.referencia + " " + (r.sentido || "")).toLowerCase().indexOf(q) === -1)) return false;
     return true;
   });
+}
+function contarDia(d){
+  return dados.filter(function(r){ return r.data === d; }).length;
+}
+function datasDisponiveis(){
+  const hoje = hojeISO();
+  const arr = Array.from(new Set(dados.map(function(r){ return r.data; }).filter(Boolean))).sort().reverse();
+  if (arr.indexOf(hoje) === -1) arr.unshift(hoje);
+  return arr;
+}
+function desloca(d, n){
+  const x = new Date(d + "T12:00:00Z");
+  x.setUTCDate(x.getUTCDate() + n);
+  return x.toISOString().slice(0, 10);
+}
+
+function renderChips(){
+  const box = document.getElementById("chips-dias");
+  box.innerHTML = "";
+  const datas = datasDisponiveis().slice(0, 6);
+  datas.forEach(function(d){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = fmtDataBR(d) + " (" + contarDia(d) + ")";
+    if (d === diaSel) b.className = "sel";
+    b.onclick = function(){ irPara(d); };
+    box.appendChild(b);
+  });
+}
+
+function renderAbas(){
+  document.querySelectorAll(".aba").forEach(function(el){
+    el.classList.toggle("sel", el.getAttribute("data-aba") === abaSel);
+  });
+  document.getElementById("aba-hist-n").textContent = "(" + dias.length + ")";
 }
 
 function render(){
   camada.clearLayers();
   marcadores = {};
-  const rs = registrosFiltrados().sort(function(a, b){
-    return (b.data + " " + (b.horaInicio || "")).localeCompare(a.data + " " + (a.horaInicio || ""));
+  renderAbas();
+  renderChips();
+  const c = function(rs, i){ return rs.filter(function(r){ return r.situacao === i; }).length; };
+
+  if (abaSel === "historico"){
+    const totalDias = dias.length;
+    document.getElementById("stats").innerHTML =
+      "<b>Histórico</b> — " + dados.length + " registros em <b>" + totalDias + "</b> dia(s) de chuva.<br>Toque em um dia para ver só aqueles pontos no mapa.";
+    const lista = document.getElementById("lista");
+    lista.innerHTML = "";
+    dias.forEach(function(d){
+      const rs = dados.filter(function(r){ return r.data === d; });
+      const item = document.createElement("div");
+      item.className = "card dia-item" + (d === diaSel ? " ativo" : "");
+      item.innerHTML = "<b>" + diaLongo(d) + "</b><br>" + rs.length + " ponto(s)" +
+        (c(rs, "intransitavel") ? " · <span style='color:#c0392b'>" + c(rs, "intransitavel") + " intransitável(is)</span>" : "") +
+        '<span class="ir">ver no mapa →</span>';
+      item.onclick = function(){ irPara(d); };
+      lista.appendChild(item);
+    });
+    return;
+  }
+
+  const rs = registrosDoDia().sort(function(a, b){
+    return (a.horaInicio || "").localeCompare(b.horaInicio || "");
   });
   rs.forEach(function(r){
     if (r.lat == null || r.lon == null) return;
@@ -195,8 +258,20 @@ function render(){
     m.bindTooltip((r.via || "") + (r.bairro ? " — " + r.bairro : ""), { direction: "top" });
     marcadores[r.id] = m;
   });
+
+  document.getElementById("stats").innerHTML =
+    "<b>" + rs.length + "</b> ponto(s) em <b>" + diaLongo(diaSel) + "</b><br>Intransitáveis " + c(rs, "intransitavel") + " · Transitáveis " + c(rs, "transitavel");
+
   const lista = document.getElementById("lista");
-  lista.innerHTML = rs.length ? "" : '<div class="card">Nenhum registro com os filtros atuais.</div>';
+  lista.innerHTML = "";
+  if (!rs.length){
+    const v = document.createElement("div");
+    v.className = "card vazio";
+    v.innerHTML = "Nenhum ponto de alagamento registrado pela CGE em <b>" + diaLongo(diaSel) + "</b>." +
+      '<br><small>Para a data de hoje ou ontem, use "↻ Atualizar dados" para buscar na CGE.</small>';
+    lista.appendChild(v);
+    return;
+  }
   rs.forEach(function(r){
     const d = document.createElement("div");
     d.className = "card";
@@ -214,18 +289,36 @@ function render(){
     };
     lista.appendChild(d);
   });
-  const c = function(i){ return rs.filter(function(r){ return r.situacao === i; }).length; };
-  const dias = {};
-  rs.forEach(function(r){ dias[r.data] = 1; });
+}
+
+function irPara(d){
+  if (!d) return;
+  diaSel = d;
+  abaSel = "dia";
+  montarSelecaoDia(d);
+  render();
+  map.flyTo([-23.5505, -46.6333], 11);
+}
+
+function montarSelecaoDia(manter){
+  const sel = document.getElementById("f-dia");
   const hoje = hojeISO();
-  const nHoje = dados.filter(function(r){ return r.data === hoje; }).length;
-  document.getElementById("stats").innerHTML =
-    "<b>" + rs.length + "</b> ponto(s) em <b>" + Object.keys(dias).length + "</b> dia(s) de chuva &nbsp;|&nbsp; Intransitáveis " + c("intransitavel") + " · Transitáveis " + c("transitavel") +
-    "<br>Hoje (" + fmtDataBR(hoje) + "): <b>" + nHoje + "</b> registro(s)";
+  const datas = datasDisponiveis();
+  sel.innerHTML = "";
+  datas.forEach(function(d){
+    const n = contarDia(d);
+    const o = document.createElement("option");
+    o.value = d;
+    o.textContent = diaLongo(d) + (d === hoje ? " · hoje" : "") + (n ? " — " + n + " ponto(s)" : " — sem registro");
+    sel.appendChild(o);
+  });
+  if (manter && datas.indexOf(manter) !== -1) diaSel = manter;
+  if (!diaSel || datas.indexOf(diaSel) === -1) diaSel = datas[0];
+  sel.value = diaSel;
 }
 
 function carregarBase(){
-  if (window.DADOS_ALAGAMENTOS.registros && window.DADOS_ALAGAMENTOS.registros.length){
+  if (window.DADOS_ALAGAMENTOS && window.DADOS_ALAGAMENTOS.registros && window.DADOS_ALAGAMENTOS.registros.length){
     dados = window.DADOS_ALAGAMENTOS.registros.slice();
     document.getElementById("subtitulo").textContent =
       "Base: " + (window.DADOS_ALAGAMENTOS.totalBase || dados.length) + " registros · CGE · atualizada em " + window.DADOS_ALAGAMENTOS.geradoEm;
@@ -233,32 +326,29 @@ function carregarBase(){
     dados = [];
     document.getElementById("subtitulo").textContent = "Base não carregada — verifique public/dados_alagamentos.js";
   }
-  const datas = dados.map(function(r){ return r.data; }).filter(Boolean).sort();
-  const de = document.getElementById("f-de"), ate = document.getElementById("f-ate");
-  if (datas.length){ de.min = ate.min = datas[0]; de.max = ate.max = datas[datas.length - 1]; }
+  dias = Array.from(new Set(dados.map(function(r){ return r.data; }).filter(Boolean))).sort().reverse();
+  montarSelecaoDia();
 }
 
 document.querySelectorAll(".f-sit").forEach(function(el){ el.addEventListener("change", render); });
-["f-de", "f-ate", "f-busca"].forEach(function(id){
-  document.getElementById(id).addEventListener("input", render);
+document.getElementById("f-busca").addEventListener("input", render);
+document.getElementById("f-dia").addEventListener("change", function(){
+  irPara(this.value);
 });
+document.querySelectorAll(".aba").forEach(function(el){
+  el.addEventListener("click", function(){
+    abaSel = el.getAttribute("data-aba");
+    render();
+  });
+});
+document.getElementById("btn-ontem").onclick = function(){ irPara(desloca(diaSel || hojeISO(), -1)); };
+document.getElementById("btn-prox-dia").onclick = function(){ irPara(desloca(diaSel || hojeISO(), 1)); };
+document.getElementById("btn-hoje").onclick = function(){ irPara(hojeISO()); };
 document.getElementById("btn-limpar").onclick = function(){
   document.querySelectorAll(".f-sit").forEach(function(c){ c.checked = true; });
-  document.getElementById("f-de").value = "";
-  document.getElementById("f-ate").value = "";
   document.getElementById("f-busca").value = "";
   render();
 };
-document.getElementById("btn-hoje").onclick = function(){
-  const h = hojeISO();
-  document.getElementById("f-de").value = h;
-  document.getElementById("f-ate").value = h;
-  render();
-};
-/* URL do Worker que coleta na CGE e publica no GitHub.
-   Deixe vazio para esconder o botao quando nao houver backend. */
-const API_ATUALIZAR = window.API_ATUALIZAR || "";
-
 /* ---------- Pontos recorrentes da Defesa Civil (GeoSampa) ---------- */
 const DADOS_DEFESA = window.PONTOS_DEFESA_CIVIL || null;
 
@@ -386,7 +476,7 @@ document.getElementById("btn-atualizar").onclick = function(){
   }
   const btn = this;
   btn.disabled = true; btn.textContent = "Atualizando… (pode levar minutos)";
-  fetch(API_ATUALIZAR + "/atualizar", { method: "POST", headers: { "x-token": token, "Content-Type": "application/json" }, body: JSON.stringify({ dias: 3 }) })
+  fetch(API_ATUALIZAR + "/atualizar", { method: "POST", headers: { "x-token": token, "Content-Type": "application/json" }, body: JSON.stringify({ dataInicio: diaSel, dataFim: hojeISO() }) })
     .then(function(r){
       return r.text().then(function(t){
         var j = null;
