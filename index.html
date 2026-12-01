@@ -111,7 +111,7 @@ button.sec{background:#e9eef3;color:#0b3d62}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="public/dados_alagamentos.js"></script>
 <script src="public/pontos_defesa_civil.js" onerror="window.PONTOS_DEFESA_CIVIL=null"></script>
-<script src="public/config.js"></script>
+<script src="config.js"></script>
 <script>
 /* ================= APLICAÇÃO ================= */
 const CORES = { intransitavel: "#e74c3c", transitavel: "#e67e22" };
@@ -231,7 +231,7 @@ function carregarBase(){
       "Base: " + (window.DADOS_ALAGAMENTOS.totalBase || dados.length) + " registros · CGE · atualizada em " + window.DADOS_ALAGAMENTOS.geradoEm;
   } else {
     dados = [];
-    document.getElementById("subtitulo").textContent = "Base não carregada — verifique dados_alagamentos.js";
+    document.getElementById("subtitulo").textContent = "Base não carregada — verifique public/dados_alagamentos.js";
   }
   const datas = dados.map(function(r){ return r.data; }).filter(Boolean).sort();
   const de = document.getElementById("f-de"), ate = document.getElementById("f-ate");
@@ -289,7 +289,8 @@ function renderDefesa(){
     return;
   }
   info.textContent = DADOS_DEFESA.totalRegistros + " registros em " + DADOS_DEFESA.totalLocais +
-    " locais · atualizada até " + fmtDataBR(DADOS_DEFESA.atualizadoAte || "");
+    " locais · atualizado até " + fmtDataBR(DADOS_DEFESA.atualizadoAte || "") +
+    (DADOS_DEFESA.geradoEm ? " · verificado em " + DADOS_DEFESA.geradoEm : "");
   if (!chk.checked){ map.removeLayer(camadaDefesa); return; }
   map.addLayer(camadaDefesa);
   DADOS_DEFESA.pontos.forEach(function(p){

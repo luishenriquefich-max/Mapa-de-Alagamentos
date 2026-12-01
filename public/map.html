@@ -288,7 +288,8 @@ function renderDefesa(){
     return;
   }
   info.textContent = DADOS_DEFESA.totalRegistros + " registros em " + DADOS_DEFESA.totalLocais +
-    " locais · atualizada até " + fmtDataBR(DADOS_DEFESA.atualizadoAte || "");
+    " locais · atualizado até " + fmtDataBR(DADOS_DEFESA.atualizadoAte || "") +
+    (DADOS_DEFESA.geradoEm ? " · verificado em " + DADOS_DEFESA.geradoEm : "");
   if (!chk.checked){ map.removeLayer(camadaDefesa); return; }
   map.addLayer(camadaDefesa);
   DADOS_DEFESA.pontos.forEach(function(p){
