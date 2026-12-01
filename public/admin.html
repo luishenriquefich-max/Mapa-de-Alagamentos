@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atualizar base — Mapa de Alagamentos SP</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:#eef2f6;color:#18324a;min-height:100vh;padding:24px}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:20px;margin-bottom:4px}
+p.sub{font-size:13px;color:#5a7183;margin-bottom:18px}
+.card{background:#fff;border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.08);padding:18px;margin-bottom:16px}
+label{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;color:#334}
+input{width:100%;padding:9px 10px;border:1px solid #c9d4de;border-radius:6px;font-size:14px;font-family:inherit}
+.acoes{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+button{padding:10px 16px;border:none;border-radius:6px;background:#0b3d62;color:#fff;font-size:13.5px;cursor:pointer;font-family:inherit}
+button:hover{opacity:.92}
+button:disabled{opacity:.55;cursor:progress}
+button.sec{background:#e3eaf1;color:#0b3d62}
+#stat{display:flex;gap:24px;flex-wrap:wrap;font-size:13px}
+#stat b{display:block;font-size:20px;color:#0b3d62}
+pre{background:#0d1b26;color:#cfe3f3;padding:12px;border-radius:6px;font-size:11.5px;line-height:1.5;overflow:auto;max-height:340px;white-space:pre-wrap;font-family:Consolas,monospace}
+.msg{margin-top:12px;padding:10px 12px;border-radius:6px;font-size:13px;display:none}
+.msg.ok{display:block;background:#e7f6ec;color:#1e6b3a}
+.msg.err{display:block;background:#fdeceb;color:#9c2b22}
+a{color:#0b3d62}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🌊 Atualização da base — Mapa de Alagamentos SP</h1>
+  <p class="sub">Busca os pontos de alagamento na CGE (prefeitura) para os últimos dias e incorpora ao histórico. <a href="/">← voltar ao mapa</a></p>
+
+  <div class="card">
+    <label>Senha de atualização</label>
+    <input id="token" type="password" placeholder="TOKEN_ATUALIZACAO definido no NoCode">
+    <div class="acoes">
+      <button id="btn">↻ Atualizar agora (últimos 14 dias)</button>
+      <button id="btn-status" class="sec">Ver estado da base</button>
+    </div>
+    <div id="msg" class="msg"></div>
+  </div>
+
+  <div class="card">
+    <div id="stat"><span>—</span></div>
+  </div>
+
+  <div class="card">
+    <label>Log da última atualização</label>
+    <pre id="log">(sem execução nesta sessão)</pre>
+  </div>
+</div>
+<script>
+const elTok = document.getElementById("token");
+const elMsg = document.getElementById("msg");
+const elLog = document.getElementById("log");
+const elStat = document.getElementById("stat");
+const btn = document.getElementById("btn");
+const btnStatus = document.getElementById("btn-status");
+
+elTok.value = localStorage.getItem("tokenAtualizacao") || "";
+function msg(txt, tipo){ elMsg.className = "msg " + tipo; elMsg.textContent = txt; }
+
+function fmt(dt){ return dt || "—"; }
+
+function status(){
+  fetch("/api/status").then(r => r.json()).then(j => {
+    elStat.innerHTML =
+      "<span><b>" + (j.total || 0) + "</b>registros na base</span>" +
+      "<span><b>" + (j.dias || 0) + "</b>dias de chuva registrados</span>" +
+      "<span><b>" + (j.atualizando ? "em curso" : "ok") + "</b>servidor</span>" +
+      "<span><b style='font-size:13px'>" + fmt(j.geradoEm) + "</b>base gerada em</span>";
+    if (j.tokenPadrao) msg("Aviso: TOKEN_ATUALIZACAO não foi definido no NoCode — a senha muda a cada reinício do servidor.", "err");
+  }).catch(e => msg("Não foi possível consultar o estado: " + e.message, "err"));
+}
+
+btn.onclick = function(){
+  const t = elTok.value.trim();
+  if (!t) { msg("Informe a senha de atualização.", "err"); return; }
+  localStorage.setItem("tokenAtualizacao", t);
+  btn.disabled = true; btnStatus.disabled = true;
+  btn.textContent = "Atualizando… (pode levar alguns minutos)";
+  msg("Consultando a CGE dia a dia. Não feche esta aba.", "ok");
+  fetch("/api/atualizar", { method: "POST", headers: { "x-token": t } })
+    .then(r => r.json().then(j => ({ status: r.status, body: j })))
+    .then(function(res){
+      btn.disabled = false; btnStatus.disabled = false; btn.textContent = "↻ Atualizar agora (últimos 14 dias)";
+      const b = res.body || {};
+      if (res.status === 200 && b.ok){
+        msg("Concluído: " + b.periodo + " · " + b.totalRegistros + " registros em " + b.diasComChuva + " dias de chuva. GitHub: " + b.github, "ok");
+        elLog.textContent = b.log || "(sem log)";
+        status();
+      } else {
+        msg("Falha (" + res.status + "): " + (b.erro || "erro inesperado"), "err");
+        elLog.textContent = b.log || JSON.stringify(b, null, 2);
+      }
+    })
+    .catch(function(e){
+      btn.disabled = false; btnStatus.disabled = false; btn.textContent = "↻ Atualizar agora (últimos 14 dias)";
+      msg("Falha de comunicação: " + e.message, "err");
+    });
+};
+btnStatus.onclick = status;
+status();
+</script>
+</body>
+</html>
