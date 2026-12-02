@@ -563,39 +563,46 @@ function renderDefesa(){
 
 /* ---------- Avisos INMET (tempo real) ---------- */
 const INMET_TIPOS = { "Grande Perigo": 3, "Perigo": 2, "Perigo Potencial": 1 };
+let avisosAbertos = false;
 
+/* Mostra só o resumo do aviso mais grave; detalhes ficam atrás de um toque. */
 function renderAvisos(res){
   const box = document.getElementById("aviso-inmet");
   const avisos = (res && res.avisos) || [];
   if (!avisos.length){
     box.innerHTML = '<div class="inmet-ok">✅ Sem aviso meteorológico do INMET em vigor para São Paulo</div>';
+    const p0 = document.getElementById("p-inmet");
+    if (p0) p0.textContent = "INMET: sem aviso";
+    avisosAbertos = false;
     return;
   }
   const maisGrave = avisos.reduce(function(a, b){
     return (INMET_TIPOS[b.severidade] || 0) > (INMET_TIPOS[a.severidade] || 0) ? b : a;
   }, avisos[0]);
   box.innerHTML = "";
-  avisos.forEach(function(a, i){
-    const d = document.createElement("button");
-    d.type = "button";
-    d.className = "inmet-item" + (i === 0 ? " aberto" : "");
-    d.setAttribute("aria-expanded", i === 0 ? "true" : "false");
-    let h = '<span class="faixa" style="background:' + (a.cor || "#f2b705") + '"></span><span style="flex:1">';
-    h += "<b>" + esc(a.tipo || "Aviso") + " — " + esc(a.severidade || "") + "</b>";
-    h += "<small>" + fmtISO(a.inicio) + " a " + fmtISO(a.fim) + " · toque para detalhes</small>";
-    h += '<span class="detalhe">';
-    if (a.riscos) h += esc(a.riscos) + "<br>";
+  const d = document.createElement("button");
+  d.type = "button";
+  d.className = "inmet-item" + (avisosAbertos ? " aberto" : "");
+  d.setAttribute("aria-expanded", avisosAbertos ? "true" : "false");
+  let h = '<span class="faixa" style="background:' + (maisGrave.cor || "#f2b705") + '"></span><span style="flex:1;min-width:0">';
+  h += "<b>" + esc(maisGrave.tipo || "Aviso") + " · " + esc(maisGrave.severidade || "") +
+       (avisos.length > 1 ? " +" + (avisos.length - 1) : "") + "</b>";
+  h += "<small>" + fmtISO(maisGrave.inicio) + " a " + fmtISO(maisGrave.fim) + " · INMET</small>";
+  h += '<span class="detalhe">';
+  avisos.forEach(function(a){
+    if (a.riscos) h += "<div><b>" + esc(a.tipo || "") + ":</b> " + esc(a.riscos) + "</div>";
     if (a.instrucoes && a.instrucoes.length) h += "<ul>" + a.instrucoes.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
-    h += "</span></span>";
-    d.innerHTML = h;
-    d.onclick = function(){
-      d.classList.toggle("aberto");
-      d.setAttribute("aria-expanded", d.classList.contains("aberto") ? "true" : "false");
-    };
-    box.appendChild(d);
   });
+  h += "</span></span>";
+  d.innerHTML = h;
+  d.onclick = function(){
+    avisosAbertos = !avisosAbertos;
+    d.classList.toggle("aberto", avisosAbertos);
+    d.setAttribute("aria-expanded", avisosAbertos ? "true" : "false");
+  };
+  box.appendChild(d);
   const p = document.getElementById("p-inmet");
-  if (p && maisGrave) p.textContent = "INMET: " + maisGrave.severidade;
+  if (p) p.textContent = "INMET: " + maisGrave.severidade;
 }
 
 function fmtISO(s){
