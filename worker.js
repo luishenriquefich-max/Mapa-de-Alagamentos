@@ -257,6 +257,14 @@ async function ghFetch(env, url, init) {
   return await r.json();
 }
 
+// base64 -> texto UTF-8 (atob puro quebra acentos: 'Praça' vira 'PraÃ§a')
+function decodificaBase64(b64) {
+  const bin = atob(String(b64).replace(/\s/g, ""));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder("utf-8").decode(bytes);
+}
+
 // base64 seguro para UTF-8 (btoa puro quebra com acentos)
 function b64utf8(txt) {
   const bytes = new TextEncoder().encode(txt);
@@ -600,7 +608,14 @@ async function atualizar(env, dias, normalizaSub, datasExatas) {
 
   // base e cache hospedados no proprio repositorio (o Worker nao tem disco)
   const baseAtual = await ghGet(env, "base.json");
-  const base = baseAtual ? JSON.parse(atob(baseAtual.content.replace(/\n/g, ""))) : [];
+  let base = [];
+  if (baseAtual) {
+    const conteudoBase = decodificaBase64(baseAtual.content);
+    if (conteudoBase.trim().charAt(0) !== "[") {
+      throw new Error("base.json nao e um JSON valido (conteudo inicia com: " + conteudoBase.trim().slice(0, 60) + ")");
+    }
+    base = JSON.parse(conteudoBase);
+  }
   const cacheAtual = await ghGet(env, "geocache.json");
   const cache = cacheAtual ? JSON.parse(atob(cacheAtual.content.replace(/\n/g, ""))) : {};
   const cacheAtualObj = JSON.parse(JSON.stringify(cache));
@@ -666,7 +681,7 @@ async function atualizar(env, dias, normalizaSub, datasExatas) {
       registros: baseFinal
     }) + ";\n";
 
-  const msg = "Atualizacao " + hoje + " (CGE, " + dias + " dias)";
+  const msg = "Atualizacao " + hoje + " (" + datas[0] + " a " + datas[datas.length - 1] + ")";
   // UM commit para os 3 arquivos: evita rajada de builds no GitHub Pages
   let infoCommit = null;
   try {
@@ -693,7 +708,28 @@ async function atualizar(env, dias, normalizaSub, datasExatas) {
     }
   }
 
-  return {
+  // ---- verificacao pos-gravacao: a base no repositorio precisa conter o que foi coletado ----
+  const conferencia = { gravado: false, registrosNoRepo: null, falta: [], erro: null };
+  try {
+    const baseDepois = await ghGet(env, "base.json");
+    const regsRepo = baseDepois ? JSON.parse(decodificaBase64(baseDepois.content)) : [];
+    const chavesRepo = new Set(regsRepo.map((r) => chaveUnica(r)));
+    conferencia.registrosNoRepo = regsRepo.length;
+    conferencia.gravado = regsRepo.length === baseFinal.length;
+    conferencia.falta = novos.filter((r) => !chavesRepo.has(chaveUnica(r))).map((r) => r.data + " " + r.via);
+    if (!conferencia.gravado || conferencia.falta.length) {
+      return new Response(JSON.stringify({
+        ok: false,
+        erro: "gravacao incompleta: base no repositorio com " + regsRepo.length + " registros (esperado " + baseFinal.length + ")",
+        conferencia: conferencia, log: log
+      }), { status: 502, headers: CORS });
+    }
+  } catch (e) {
+    conferencia.erro = e.message;
+    log.push("nao foi possivel reler a base (" + e.message + ")");
+  }
+
+  const resumo = {
     ok: true,
     periodo: datas[0] + " a " + datas[datas.length - 1],
     diasVerificados: datas.length,
@@ -705,8 +741,14 @@ async function atualizar(env, dias, normalizaSub, datasExatas) {
     semCoordenada: baseFinal.filter((r) => r.lat == null).length,
     commit: infoCommit ? infoCommit.commit.slice(0, 7) : "multi",
     cacheGravado: cacheGravado,
+    conferencia: conferencia,
+    build: typeof VERSAO_WORKER !== "undefined" ? VERSAO_WORKER : "",
     log: log
   };
+  if (!conferencia.gravado) {
+    return new Response(JSON.stringify(resumo), { status: 502, headers: CORS });
+  }
+  return new Response(JSON.stringify(resumo), { headers: CORS });
 }
 
 /* ---------- INMET: avisos ativos para Sao Paulo ----------
@@ -846,6 +888,50 @@ async function regenerarDefesaCivil(env, normalizaSub) {
   };
 }
 
+/* ---------- verificacao automatica da base publicada ----------
+   Confere o que o navegador vai realmente carregar (public/dados_alagamentos.js) contra a base.
+   Retorna { ok, problemas: [] } — usado pelo /status, pelo /verificar e pelo cron. */
+async function verificarPublicacao(env) {
+  const problemas = [];
+  let base = null, dados = null;
+  try {
+    const a = await ghGet(env, "base.json");
+    base = a ? JSON.parse(decodificaBase64(a.content)) : null;
+    if (!base) problemas.push("base.json nao encontrado");
+  } catch (e) {
+    problemas.push("base.json ilegivel: " + e.message);
+  }
+  try {
+    const d = await ghGet(env, "public/dados_alagamentos.js");
+    if (!d) problemas.push("public/dados_alagamentos.js nao encontrado");
+    else {
+      const txt = decodificaBase64(d.content);
+      dados = JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("};") + 1));
+      if (/[\u00c3\u00c2][\u0080-\u00bf]/.test(txt)) problemas.push("texto corrompido (mojibake) em dados_alagamentos.js");
+    }
+  } catch (e) {
+    problemas.push("dados_alagamentos.js ilegivel: " + e.message);
+  }
+  if (base && dados) {
+    const regs = dados.registros || [];
+    if (base.length !== regs.length) problemas.push("base com " + base.length + " registros, pagina com " + regs.length);
+    const naBase = new Set(base.map((r) => chaveUnica(r)));
+    const naPagina = new Set(regs.map((r) => chaveUnica(r)));
+    const faltando = [...naBase].filter((k) => !naPagina.has(k));
+    if (faltando.length) problemas.push(faltando.length + " registro(s) da base nao estao na pagina (ex.: " + faltando[0] + ")");
+    const ultimaBase = base.map((r) => r.data).sort().pop();
+    const ultimaPagina = regs.map((r) => r.data).sort().pop();
+    if (ultimaBase !== ultimaPagina) problemas.push("ultima data diferente: base " + ultimaBase + " / pagina " + ultimaPagina);
+  }
+  return {
+    ok: problemas.length === 0,
+    problemas: problemas,
+    base: base ? { total: base.length, dias: new Set(base.map((r) => r.data)).size, ultimaData: base.map((r) => r.data).sort().pop() } : null,
+    pagina: dados ? { total: (dados.registros || []).length, geradoEm: dados.geradoEm } : null,
+    verificadoEm: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })
+  };
+}
+
 /* ---------- worker ---------- */
 /* Cron Trigger (Settings > Trigger Events > Cron Triggers, ex.: "0 22 * * *").
    Atualiza os 3 dias mais recentes sem precisar de clique. */
@@ -883,7 +969,15 @@ async function executarCron(event, env, deps) {
   } catch (e) {
     console.log("cron defesa civil falhou: " + (e && e.message));
   }
-  return { cge: res, defesa: defesa };
+  // verificacao final: se a pagina nao refletir a base, o /status passa a acusar
+  let verificacao = null;
+  try {
+    verificacao = await verificarPublicacao(env);
+    console.log("cron verificacao: " + (verificacao.ok ? "ok" : verificacao.problemas.join(" ; ")));
+  } catch (e) {
+    console.log("cron verificacao falhou: " + (e && e.message));
+  }
+  return { cge: res, defesa: defesa, verificacao: verificacao };
 }
 
 // mantido tambem como export nomeado (compatibilidade)
@@ -947,21 +1041,66 @@ export default {
 
       // status da base
       if (url.pathname === "/" || url.pathname === "/status") {
-        const baseArq = await ghGet(env, "base.json");
-        let total = 0, dias = 0;
-        if (baseArq) {
-          const b = JSON.parse(atob(baseArq.content.replace(/\n/g, "")));
-          total = b.length;
-          dias = new Set(b.map((r) => r.data)).size;
-        }
-        return new Response(JSON.stringify({
+        // diagnostico honesto: qualquer falha aparece aqui, nao fica silenciosa
+        const diag = {
           ok: true,
-          total: total,
-          dias: dias,
+          build: typeof VERSAO_WORKER !== "undefined" ? VERSAO_WORKER : "",
           tokenConfigurado: !!env.TOKEN_ATUALIZACAO,
           githubConfigurado: !!env.GITHUB_TOKEN,
-          build: typeof VERSAO_WORKER !== "undefined" ? VERSAO_WORKER : ""
-        }), { headers: Object.assign({ "Content-Type": "application/json" }, CORS) });
+          base: { arquivo: "base.json", total: null, dias: null, ultimaData: null, erro: null },
+          dados: { arquivo: "public/dados_alagamentos.js", existe: null, erro: null }
+        };
+        try {
+          const baseArq = await ghGet(env, "base.json");
+          if (baseArq) {
+            const txt = decodificaBase64(baseArq.content);
+            const b = JSON.parse(txt);
+            diag.base.total = b.length;
+            diag.base.dias = new Set(b.map((r) => r.data)).size;
+            const datas = b.map((r) => r.data).filter(Boolean).sort();
+            diag.base.ultimaData = datas[datas.length - 1] || null;
+            diag.base.mojibake = /[\u00c3\u00c2][\u0080-\u00bf]/.test(txt);
+            diag.base.escapesDuplos = (txt.match(/\\u00c3|\\u00c2/g) || []).length;
+          } else {
+            diag.base.erro = "arquivo nao encontrado no repositorio";
+          }
+        } catch (e) {
+          diag.base.erro = String(e && e.message);
+        }
+        try {
+          const dadosArq = await ghGet(env, "public/dados_alagamentos.js");
+          diag.dados.existe = !!dadosArq;
+          if (dadosArq) {
+            const txt = decodificaBase64(dadosArq.content);
+            const m = txt.match(/geradoEm\W+([^"]+)"/);
+            diag.dados.geradoEm = m ? m[1] : null;
+            const q = txt.match(/\"totalBase\":(\d+)/);
+            diag.dados.registros = q ? Number(q[1]) : null;
+            diag.dados.mojibake = /[\u00c3\u00c2][\u0080-\u00bf]/.test(txt);
+          }
+        } catch (e) {
+          diag.dados.erro = String(e && e.message);
+        }
+        // base e dados precisam estar coerentes
+        diag.sincronizado = diag.base.total != null && diag.dados.registros != null && diag.base.total === diag.dados.registros;
+        if (diag.base.erro || diag.dados.erro || !diag.sincronizado) diag.ok = false;
+        // resumo legivel para conferir de relance
+        let ver = null;
+        try { ver = await verificarPublicacao(env); } catch (e) { ver = { ok: false, problemas: ["verificacao falhou: " + e.message] }; }
+        diag.verificacao = ver;
+        if (!ver.ok) { diag.ok = false; diag.sincronizado = false; }
+        diag.resumo = (ver.ok ? "OK: " : "ATENCAO: ") + (ver.base ? ver.base.total + " registros / " + ver.base.dias + " dias, ate " + ver.base.ultimaData : "base ilegivel") +
+          " | pagina " + (ver.pagina ? ver.pagina.total + " registros (gerado " + ver.pagina.geradoEm + ")" : "ilegivel") +
+          (ver.problemas.length ? " | " + ver.problemas.join(" ; ") : " | tudo sincronizado");
+        diag.total = diag.base.total;
+        diag.dias = diag.base.dias;
+        return new Response(JSON.stringify(diag), { headers: Object.assign({ "Content-Type": "application/json" }, CORS) });
+      }
+
+      // verificacao manual (e usada pelo cron)
+      if (url.pathname === "/verificar") {
+        const ver = await verificarPublicacao(env);
+        return new Response(JSON.stringify(ver), { status: ver.ok ? 200 : 500, headers: Object.assign({ "Content-Type": "application/json" }, CORS) });
       }
 
       // atualizacao
@@ -978,6 +1117,7 @@ export default {
         }
         let dias = 3;
         let datasExatas = null;
+        let log_corpo = null;
         try {
           const corpo = await request.json();
           if (corpo && corpo.dias) dias = Math.max(1, Math.min(60, Number(corpo.dias)));
@@ -1001,9 +1141,11 @@ export default {
             }
             datasExatas = datasAte(fim, n);   // do mais antigo para o mais recente
           }
-        } catch (e) { /* sem corpo: usa padrao */ }
+        } catch (e) { log_corpo = String((e && e.message) || e); }
 
         const res = await atualizar(env, dias, null, datasExatas);
+        if (res instanceof Response) return res;
+        if (log_corpo) res.avisoCorpo = log_corpo;
         return new Response(JSON.stringify(res), { headers: Object.assign({ "Content-Type": "application/json" }, CORS) });
       }
 
