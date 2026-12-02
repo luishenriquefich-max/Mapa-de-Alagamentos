@@ -331,7 +331,8 @@ const VIAS = {
 // Tipos de via que viram a palavra completa
 const TIPOS = {
   PC: "Praça", VD: "Viaduto", TN: "Túnel", PTE: "Ponte", AC: "Acesso",
-  LGO: "Largo", PQ: "Parque", MARG: "Marginal"
+  LGO: "Largo", PQ: "Parque", MARG: "Marginal",
+  ASCB: "Ascb", CBAS: "Cbas"
 };
 
 // Titulos que viram abreviacao com ponto
@@ -372,8 +373,16 @@ const MINUSCULAS = ["DE", "DA", "DO", "DAS", "DOS", "E"];
 // Preposicoes minusculas tambem na primeira posicao ("R. do Bosque")
 const MINUSCULAS_INICIO = ["DE", "DA", "DO", "DAS", "DOS"];
 
-// Palavras conhecidas escritas juntas que ganham hifen
-const COMPOSTAS = { GUIRAACANGATARA: "Guira-Acangatara", GUIRA: "Guira" };
+// Grandes vias: o trecho/sentido que vem depois do nome continua colado ao nome
+// ("MARGINAL TIETE ASCB EXPRESSA" -> "Marginal Tietê Ascb Expressa")
+const GRANDES_VIAS = ["MARGINAL", "AVENIDA", "AV", "RODOVIA", "ESTRADA", "VIA"];
+
+// Trechos conhecidos obtem o hifen: "CASTELO B A SENNA - CENTRAL" -> "Castelo B/A Senna - Central"
+const TRECHOS = [
+  ["CASTELO B", "CASTELO B"], ["A SENNA", "A Senna"], ["C BANDEIRA", "C Bandeira"],
+  ["CBANDEIRA", "C Bandeira"], ["CENTRAL", "Central"], ["EXPRESSA", "Expressa"],
+  ["LOCAL", "Local"], ["ASC B", "Ascb"], ["CBAS", "Cbas"]
+];
 
 function titulo(w) {
   if (SIGLAS[w]) return SIGLAS[w];
@@ -396,6 +405,11 @@ function normalizaNomeMaiusculo(maiusculo) {
     .map((palavra) => {
       const abre = palavra.match(/^\((.+?)\)([,;.:]*)$/);
       if (abre) return "(" + normalizaNomeMaiusculo(abre[1]) + ")" + abre[2];
+      // "(JD" / "PAULISTA)" colados: trata o parentese como separador
+      const abreColada = palavra.match(/^\((.+)$/);
+      if (abreColada) return "(" + normalizaNomeMaiusculo(abreColada[1]);
+      const fechaColada = palavra.match(/^(.+)\)([,;.:]*)$/);
+      if (fechaColada) return normalizaNomeMaiusculo(fechaColada[1]) + ")" + fechaColada[2];
       const limpo = palavra.replace(/[,;.:]+$/, "");
       if (MINUSCULAS.indexOf(limpo) >= 0) return limpo.toLowerCase();
       // "Casa Verde-Jorn.Walter": trata o hifen como separador de palavras
@@ -413,25 +427,42 @@ function normalizaNomeMaiusculo(maiusculo) {
 function normalizaVia(s) {
   if (!s) return "";
   const t = String(s).trim().replace(/\s+/g, " ");
-  // ja escrito a mao ("Avenida Marechal Tito"): so padroniza a inicial
+  const partes0 = t.split(" ");
+  // ja escrito a mao ("Avenida Marechal Tito"): mantem o texto e padroniza o trecho entre parenteses
   if (/[a-z]/.test(t.replace(/\([^)]*\)/g, ""))) {
-    return t.charAt(0).toUpperCase() + t.slice(1);
+    return t.charAt(0).toUpperCase() + t.slice(1)
+      .replace(/\((?:[^)]*)\)/g, (m) => "(" + m.slice(1, -1).replace(/^\s*jd\.?\s+/i, "Jd. ") + ")")
+      .replace(/^(R|AV|PC|AL|EST|RDV|TRAV|TV) (?=\S)/, "$1. ");
   }
-  const partes = t.split(" ");
+  const partes = partes0.slice();
   const tipo = partes.shift();
-  const nome = normalizaNomeMaiusculo(partes.join(" "));
+  let nome = normalizaNomeMaiusculo(partes.join(" "));
+  // o primeiro nome proprio volta para maiuscula (nao e preposicao)
+  nome = nome.replace(/^([a-zà-ú])/, (m) =>
+    MINUSCULAS_INICIO.indexOf(nome.split(" ")[0].toUpperCase()) >= 0 ? m : m.toUpperCase()
+  );
   let pref;
   if (VIAS[tipo]) pref = VIAS[tipo];
   else if (TIPOS[tipo]) pref = TIPOS[tipo];
   else if (TITULOS[tipo]) pref = TITULOS[tipo];
   else pref = tipo.charAt(0) + tipo.slice(1).toLowerCase();
-  // o primeiro nome proprio volta para maiuscula (nao e preposicao)
-  const corrigido = nome.replace(/^([a-zà-ú])/, (m) =>
-    MINUSCULAS_INICIO.indexOf(nome.split(" ")[0].toUpperCase()) >= 0 ? m : m.toUpperCase()
-  );
-  return (pref + " " + corrigido).trim()
+  let saida = (pref + " " + nome).trim()
     .replace(/\bGuira Acangatara\b/, "Guira-Acangatara")
     .replace(/\b(Jd|Jd\.) Paulista\b/g, "Jd. Paulista");
+
+  // trecho artificial das marginais: "Marginal Tietê Ascb Expressa"
+  if (GRANDES_VIAS.indexOf(tipo) >= 0) {
+    // o trecho ja vem depois do nome conhecido; evita duplicar
+    const nomesBase = ["TIETE", "PINHEIROS", "TIETÊ"];
+    let resto = partes.slice();
+    if (resto.length > 1) resto = resto.slice(1);
+    let trecho = resto.join(" ").toUpperCase();
+    if (trecho.length && /\d/.test(resto[resto.length - 1])) trecho = ""; // "MARGINAL T 500" = altura
+    if (trecho && trecho.split(" ").length <= 3 && saida.toUpperCase().indexOf(normalizaNomeMaiusculo(trecho).toUpperCase()) < 0) {
+      saida = saida + " " + normalizaNomeMaiusculo(trecho);
+    }
+  }
+  return saida;
 }
 
 // "Aricanduva/ Vila Formosa" -> "Aricanduva/Vila Formosa"
@@ -465,13 +496,21 @@ function normalizaSentido(s) {
   if (!s) return "";
   const t = String(s).trim().replace(/\s+/g, " ").toUpperCase();
   if (t === "UNICO" || t === "ÚNICO") return "Único";
+  const arruma = (w) => w.split(" ").map((x) => titulo(x)).join(" ");
+  const formatarTrecho = (w) => {
+    // trechos compostos: "CASTELO B A SENNA" -> "Castelo B/A Senna"
+    let r = arruma(w);
+    const pares = [["Castelo B", "A Senna"], ["C Bandeira", "A Senna"], ["Cbandeira", "A Senna"]];
+    for (const [a, b] of pares) r = r.replace(new RegExp(a + " " + b, "g"), a + "/" + b);
+    return r;
+  };
   return t
     .split("/")
     .map((p) => {
       const w = p.trim().replace(/\s+/g, " ");
       if (!w) return w;
       // "CASTELO B - CENTRAL": mantem o hifen, arruma cada parte
-      return w.split(" - ").map((d) => d.split(" ").map((x) => titulo(x)).join(" ")).join(" - ");
+      return w.split(" - ").map(formatarTrecho).join(" - ");
     })
     .join("/");
 }
