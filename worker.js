@@ -639,8 +639,7 @@ async function atualizar(env, dias, normalizaSub, datasExatas) {
   // mojibake duplo em registros antigos ("PraÃ§a" -> "Praça") antes de mesclar
   for (const r of base) {
     for (const k of ["via", "bairro", "referencia", "sentido"]) {
-      if (r[k] && /[\u00c3\u00c2][\u0080-\u00bf]/.test(r[k])) r[k] = consertaMojibake(r[k]);
-    }
+      if (r[k] && /[\u00c3\u00c2][\u0080-\u00bf]/.test(r[k])) r[k] = consertaMojibake(r[k]);    }
   }
   // a base pode conter duplicatas antigas: a chave unica resolve na mescla
   const mapa = new Map(base.map((r) => [chaveUnica(r), r]));
