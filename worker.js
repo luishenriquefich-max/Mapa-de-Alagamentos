@@ -496,6 +496,8 @@ function jsonEscapado(obj, espa) {
   return escapaUnicode(JSON.stringify(obj, null, espa));
 }
 
+const VERSAO_WORKER = '2026-12-02T08:15Z';
+
 async function buscarTexto(url) {
   const r = await fetch(url, {
     headers: {
@@ -903,7 +905,8 @@ export default {
           total: total,
           dias: dias,
           tokenConfigurado: !!env.TOKEN_ATUALIZACAO,
-          githubConfigurado: !!env.GITHUB_TOKEN
+          githubConfigurado: !!env.GITHUB_TOKEN,
+          build: typeof VERSAO_WORKER !== "undefined" ? VERSAO_WORKER : ""
         }), { headers: Object.assign({ "Content-Type": "application/json" }, CORS) });
       }
 
