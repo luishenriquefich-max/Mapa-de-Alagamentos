@@ -8,13 +8,13 @@
   "situacao": "transitavel",
   "zona": "Zona Oeste",
   "bairro": "Lapa",
-  "via": "PraÃ§a Pascoal Martins",
+  "via": "PraÃÂ§a Pascoal Martins",
   "sentido": "Bairro/Centro",
-  "referencia": "Av. Marq. de SÃ£o Vicente",
+  "referencia": "Av. Marq. de SÃÂ£o Vicente",
   "lat": -23.5191249,
   "lon": -46.6745914,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=25%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -26,13 +26,13 @@
   "situacao": "transitavel",
   "zona": "Zona Leste",
   "bairro": "Itaquera",
-  "via": "R. VictÃ³rio Santim",
+  "via": "R. VictÃÂ³rio Santim",
   "sentido": "Bairro/Centro",
   "referencia": "R. Italina",
   "lat": -23.5367154,
   "lon": -46.4540986,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=25%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -46,11 +46,11 @@
   "bairro": "Pinheiros",
   "via": "Av. Dra. Ruth Cardoso",
   "sentido": "Interlagos/Castelo",
-  "referencia": "PraÃ§a Arcip. Anselmo de Oliveira",
+  "referencia": "PraÃÂ§a Arcip. Anselmo de Oliveira",
   "lat": -23.5625566,
   "lon": -46.7042235,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=25%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -62,13 +62,13 @@
   "situacao": "transitavel",
   "zona": "Zona Oeste",
   "bairro": "Lapa",
-  "via": "PraÃ§a Pascoal Martins",
+  "via": "PraÃÂ§a Pascoal Martins",
   "sentido": "Ambos",
-  "referencia": "Av. Marq. de SÃ£o Vicente",
+  "referencia": "Av. Marq. de SÃÂ£o Vicente",
   "lat": -23.5191249,
   "lon": -46.6745914,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=25%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -86,7 +86,7 @@
   "lat": -23.6088055,
   "lon": -46.6978073,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=25%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -98,13 +98,13 @@
   "situacao": "intransitavel",
   "zona": "Zona Leste",
   "bairro": "Mooca",
-  "via": "Marginal TietÃª",
+  "via": "Marginal TietÃÂª",
   "sentido": "Castelo B/A Senna - Central",
-  "referencia": "Ponte Pres. JÃ¢nio Quadros",
+  "referencia": "Ponte Pres. JÃÂ¢nio Quadros",
   "lat": -23.5249076,
   "lon": -46.7497649,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -115,14 +115,14 @@
   "status": "inativo",
   "situacao": "intransitavel",
   "zona": "Centro",
-  "bairro": "SÃ©",
+  "bairro": "SÃÂ©",
   "via": "R. do Bosque",
   "sentido": "Ambos",
   "referencia": "R. dos Americanos",
   "lat": -23.8902148,
   "lon": -46.7778775,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -133,14 +133,14 @@
   "status": "inativo",
   "situacao": "transitavel",
   "zona": "Centro",
-  "bairro": "SÃ©",
-  "via": "R. GlÃ­cÃ©rio",
-  "sentido": "Ãnico",
+  "bairro": "SÃÂ©",
+  "via": "R. GlÃÂ­cÃÂ©rio",
+  "sentido": "ÃÂnico",
   "referencia": "R. S. Paulo",
   "lat": -23.5543428,
   "lon": -46.6282954,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -151,14 +151,14 @@
   "status": "inativo",
   "situacao": "transitavel",
   "zona": "Centro",
-  "bairro": "SÃ©",
+  "bairro": "SÃÂ©",
   "via": "Av. Pres. Castelo Branco",
   "sentido": "Castelo B/A Senna",
-  "referencia": "altura do nÂº 3911",
+  "referencia": "altura do nÃÂº 3911",
   "lat": -23.5210726,
   "lon": -46.6394771,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -170,13 +170,13 @@
   "situacao": "transitavel",
   "zona": "Zona Oeste",
   "bairro": "Lapa",
-  "via": "Marginal TietÃª",
+  "via": "Marginal TietÃÂª",
   "sentido": "Castelo B/A Senna - Central",
-  "referencia": "altura do nÂº 3511",
+  "referencia": "altura do nÃÂº 3511",
   "lat": -23.5085939,
   "lon": -46.6976998,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -188,13 +188,13 @@
   "situacao": "intransitavel",
   "zona": "Zona Leste",
   "bairro": "Penha",
-  "via": "R. BacaÃ­na",
+  "via": "R. BacaÃÂ­na",
   "sentido": "Ambos",
   "referencia": "R. Joaquim Vaz",
   "lat": -23.5146489,
   "lon": -46.5219833,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -205,14 +205,14 @@
   "status": "inativo",
   "situacao": "transitavel",
   "zona": "Zona Oeste",
-  "bairro": "ButantÃ£",
-  "via": "Av. Maj. Sylvio de MagalhÃ£es Padilha",
+  "bairro": "ButantÃÂ£",
+  "via": "Av. Maj. Sylvio de MagalhÃÂ£es Padilha",
   "sentido": "Castelo B/Interlagos",
   "referencia": "Ponte do Morumbi Caio Pompeu de Toledo",
   "lat": -23.5620325,
   "lon": -46.7069343,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -226,11 +226,11 @@
   "bairro": "Penha",
   "via": "Av. Conde de Frontin",
   "sentido": "Ambos",
-  "referencia": "altura do nÂº 542",
+  "referencia": "altura do nÃÂº 542",
   "lat": -23.5318405,
   "lon": -46.5252715,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -241,14 +241,14 @@
   "status": "inativo",
   "situacao": "transitavel",
   "zona": "Zona Oeste",
-  "bairro": "ButantÃ£",
-  "via": "Av. MagalhÃ£es de Castro",
+  "bairro": "ButantÃÂ£",
+  "via": "Av. MagalhÃÂ£es de Castro",
   "sentido": "Castelo/Interlagos",
   "referencia": "Ponte Eng. Ary Torres",
   "lat": -23.567391,
   "lon": -46.704238,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -262,11 +262,11 @@
   "bairro": "Mooca",
   "via": "Viaduto Bispa Keila Ferreira",
   "sentido": "Ambos",
-  "referencia": "altura do nÂº 682",
+  "referencia": "altura do nÃÂº 682",
   "lat": -23.5606808,
   "lon": -46.5971924,
   "precisao": "bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -280,11 +280,11 @@
   "bairro": "Penha",
   "via": "R. Guira-Acangatara",
   "sentido": "Ambos",
-  "referencia": "altura do nÂº 152",
+  "referencia": "altura do nÃÂº 152",
   "lat": -23.499127,
   "lon": -46.5275695,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -298,11 +298,11 @@
   "bairro": "Vila Maria/Vila Guilherme",
   "via": "Av. Morvan Dias de Figueiredo",
   "sentido": "A Senna/Castelo B",
-  "referencia": "Ponte Pres. JÃ¢nio Quadros",
+  "referencia": "Ponte Pres. JÃÂ¢nio Quadros",
   "lat": -23.526584,
   "lon": -46.5961619,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -314,13 +314,13 @@
   "situacao": "transitavel",
   "zona": "Zona Oeste",
   "bairro": "Pinheiros",
-  "via": "Av. das NaÃ§Ãµes Unidas",
+  "via": "Av. das NaÃÂ§ÃÂµes Unidas",
   "sentido": "Interlagos/Castelo",
   "referencia": "Ponte Eng. Roberto Rossi Zuccolo",
   "lat": -23.5861393,
   "lon": -46.690535,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -334,11 +334,11 @@
   "bairro": "Penha",
   "via": "Av. Tiquatira",
   "sentido": "Ambos",
-  "referencia": "Av. TarumÃ£",
+  "referencia": "Av. TarumÃÂ£",
   "lat": -23.5149047,
   "lon": -46.5271888,
   "precisao": "referencia+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -356,7 +356,7 @@
   "lat": -23.526584,
   "lon": -46.5961619,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -367,14 +367,14 @@
   "status": "inativo",
   "situacao": "intransitavel",
   "zona": "Centro",
-  "bairro": "SÃ©",
+  "bairro": "SÃÂ©",
   "via": "Av. Nove de Julho",
   "sentido": "Centro/Bairro",
-  "referencia": "PraÃ§a da Bandeira",
+  "referencia": "PraÃÂ§a da Bandeira",
   "lat": -23.5470144,
   "lon": -46.6377544,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -388,11 +388,11 @@
   "bairro": "Penha",
   "via": "R. Duarte Garcia",
   "sentido": "Ambos",
-  "referencia": "altura do nÂº 2",
+  "referencia": "altura do nÃÂº 2",
   "lat": -23.5141722,
   "lon": -46.5226041,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -404,13 +404,13 @@
   "situacao": "intransitavel",
   "zona": "Zona Leste",
   "bairro": "Mooca",
-  "via": "Av. CÃ´nego de Frontin",
+  "via": "Av. CÃÂ´nego de Frontin",
   "sentido": "Centro/Bairro",
   "referencia": "R. Pinhalzinho",
   "lat": -23.5322118,
   "lon": -46.5303578,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -422,13 +422,13 @@
   "situacao": "intransitavel",
   "zona": "Zona Leste",
   "bairro": "Penha",
-  "via": "R. SÃ£o JoÃ£o Cancio",
+  "via": "R. SÃÂ£o JoÃÂ£o Cancio",
   "sentido": "Ambos",
-  "referencia": "altura do nÂº 49",
+  "referencia": "altura do nÃÂº 49",
   "lat": -23.5150545,
   "lon": -46.520953,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -442,11 +442,11 @@
   "bairro": "Penha",
   "via": "Av. Dr. Bernardino Brito Fonseca de Carvalho",
   "sentido": "Ambos",
-  "referencia": "altura do nÂº 1661",
+  "referencia": "altura do nÃÂº 1661",
   "lat": -23.544955,
   "lon": -46.5069105,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -464,7 +464,7 @@
   "lat": -23.5375469,
   "lon": -46.4566202,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -478,11 +478,11 @@
   "bairro": "Mooca",
   "via": "Av. Condessa Elisabeth de Robiano",
   "sentido": "Castelo B/A Senna",
-  "referencia": "Ponte Pres. JÃ¢nio Quadros",
+  "referencia": "Ponte Pres. JÃÂ¢nio Quadros",
   "lat": -23.5262889,
   "lon": -46.563497,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -500,7 +500,7 @@
   "lat": -23.5790867,
   "lon": -46.5868412,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -511,14 +511,14 @@
   "status": "inativo",
   "situacao": "transitavel",
   "zona": "Centro",
-  "bairro": "SÃ©",
-  "via": "Av. Gal. OlÃ­mpio da Silveira",
+  "bairro": "SÃÂ©",
+  "via": "Av. Gal. OlÃÂ­mpio da Silveira",
   "sentido": "Bairro/Centro",
   "referencia": "R. Cons. Brotero",
   "lat": -23.5321136,
   "lon": -46.661554,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -536,7 +536,7 @@
   "lat": -23.5338936,
   "lon": -46.4572942,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -547,14 +547,14 @@
   "status": "inativo",
   "situacao": "intransitavel",
   "zona": "Zona Leste",
-  "bairro": "SÃ£o Miguel Paulista",
+  "bairro": "SÃÂ£o Miguel Paulista",
   "via": "Rua Cachoeira Itaguassava",
   "sentido": "Ambos",
   "referencia": "Rua Borboleta Amarela",
   "lat": -23.481396,
   "lon": -46.410734,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -565,14 +565,14 @@
   "status": "inativo",
   "situacao": "intransitavel",
   "zona": "Centro",
-  "bairro": "SÃ©",
+  "bairro": "SÃÂ©",
   "via": "Av. Santos Dumont",
   "sentido": "Aeroporto/Santana",
-  "referencia": "R. GuaporÃ©",
+  "referencia": "R. GuaporÃÂ©",
   "lat": -23.5249899,
   "lon": -46.6310005,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -585,12 +585,12 @@
   "zona": "Zona Norte",
   "bairro": "Vila Maria/Vila Guilherme",
   "via": "R. Chico Pontes",
-  "sentido": "Ãnico",
+  "sentido": "ÃÂnico",
   "referencia": "Av. Guilherme",
   "lat": -23.510034,
   "lon": -46.5949653,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -601,14 +601,14 @@
   "status": "inativo",
   "situacao": "intransitavel",
   "zona": "Centro",
-  "bairro": "SÃ©",
-  "via": "TÃºnel S. JoÃ£o Paulo II",
+  "bairro": "SÃÂ©",
+  "via": "TÃÂºnel S. JoÃÂ£o Paulo II",
   "sentido": "Santana/Aeroporto",
-  "referencia": "altura do nÂº 1",
+  "referencia": "altura do nÃÂº 1",
   "lat": -23.5451575,
   "lon": -46.6364657,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -620,13 +620,13 @@
   "situacao": "transitavel",
   "zona": "Zona Oeste",
   "bairro": "Lapa",
-  "via": "PraÃ§a Pascoal Martins",
-  "sentido": "Ãnico",
-  "referencia": "altura do nÂº 142",
+  "via": "PraÃÂ§a Pascoal Martins",
+  "sentido": "ÃÂnico",
+  "referencia": "altura do nÃÂº 142",
   "lat": -23.5191249,
   "lon": -46.6745914,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -644,7 +644,7 @@
   "lat": -23.526584,
   "lon": -46.5961619,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -656,13 +656,13 @@
   "situacao": "intransitavel",
   "zona": "Zona Leste",
   "bairro": "Mooca",
-  "via": "R. JosÃ© de Alencar",
+  "via": "R. JosÃÂ© de Alencar",
   "sentido": "Centro/Bairro",
   "referencia": "Av. Celso Garcia",
   "lat": -23.4321655,
   "lon": -46.7806319,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -673,14 +673,14 @@
   "status": "inativo",
   "situacao": "transitavel",
   "zona": "Zona Oeste",
-  "bairro": "ButantÃ£",
+  "bairro": "ButantÃÂ£",
   "via": "Av. Prof. Francisco Morato",
   "sentido": "Bairro/Centro",
-  "referencia": "altura do nÂº 3500",
+  "referencia": "altura do nÃÂº 3500",
   "lat": -23.5815268,
   "lon": -46.7120091,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -691,14 +691,14 @@
   "status": "inativo",
   "situacao": "intransitavel",
   "zona": "Zona Oeste",
-  "bairro": "ButantÃ£",
+  "bairro": "ButantÃÂ£",
   "via": "Av. Prof. Francisco Morato",
   "sentido": "Ambos",
-  "referencia": "altura do nÂº 4537",
+  "referencia": "altura do nÃÂº 4537",
   "lat": -23.5815268,
   "lon": -46.7120091,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -712,11 +712,11 @@
   "bairro": "Pinheiros",
   "via": "R. Olivia Feder",
   "sentido": "Bairro/Centro",
-  "referencia": "TÃºnel Dirce Camargo",
+  "referencia": "TÃÂºnel Dirce Camargo",
   "lat": -23.567249,
   "lon": -46.7019515,
   "precisao": "bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=18%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -728,13 +728,13 @@
   "situacao": "transitavel",
   "zona": "Zona Oeste",
   "bairro": "Lapa",
-  "via": "Av. SumarÃ© (Perdizes)",
-  "sentido": "SumarÃ©/LimÃ£o",
-  "referencia": "PraÃ§a Marrey JÃºnior",
+  "via": "Av. SumarÃÂ© (Perdizes)",
+  "sentido": "SumarÃÂ©/LimÃÂ£o",
+  "referencia": "PraÃÂ§a Marrey JÃÂºnior",
   "lat": -23.5402347,
   "lon": -46.675199,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=18%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -745,14 +745,14 @@
   "status": "inativo",
   "situacao": "intransitavel",
   "zona": "Zona Norte",
-  "bairro": "Pirituba/JaraguÃ¡",
-  "via": "Marginal TietÃª Ascb Expressa",
+  "bairro": "Pirituba/JaraguÃÂ¡",
+  "via": "Marginal TietÃÂª Ascb Expressa",
   "sentido": "A Senna/Castelo B",
-  "referencia": "Ponte Comunidade HÃºngara",
+  "referencia": "Ponte Comunidade HÃÂºngara",
   "lat": -23.5135539,
   "lon": -46.6757953,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=18%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -770,7 +770,7 @@
   "lat": -23.6088055,
   "lon": -46.6978073,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=18%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -782,13 +782,13 @@
   "situacao": "intransitavel",
   "zona": "Zona Oeste",
   "bairro": "Pinheiros",
-  "via": "Av. das NaÃ§Ãµes Unidas",
+  "via": "Av. das NaÃÂ§ÃÂµes Unidas",
   "sentido": "Castelo/Interlagos",
   "referencia": "Ponte Eng. Roberto Rossi Zuccolo",
   "lat": -23.5861393,
   "lon": -46.690535,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=18%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -806,7 +806,7 @@
   "lat": -23.5506401,
   "lon": -46.6005502,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=18%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -820,11 +820,11 @@
   "bairro": "Vila Maria/Vila Guilherme",
   "via": "Av. Edu Chaves",
   "sentido": "Ambos",
-  "referencia": "Av. SanatÃ³rio",
+  "referencia": "Av. SanatÃÂ³rio",
   "lat": -23.476486,
   "lon": -46.569339,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=18%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -836,13 +836,13 @@
   "situacao": "intransitavel",
   "zona": "Zona Oeste",
   "bairro": "Lapa",
-  "via": "PraÃ§a Pascoal Martins",
-  "sentido": "Ãnico",
+  "via": "PraÃÂ§a Pascoal Martins",
+  "sentido": "ÃÂnico",
   "referencia": "R. Adalberto Kemeny",
   "lat": -23.5191249,
   "lon": -46.6745914,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=18%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -856,11 +856,11 @@
   "bairro": "Pinheiros",
   "via": "Marginal Pinheiros INTCB",
   "sentido": "Interlagos/Castelo",
-  "referencia": "Ponte EusÃ©bio Matoso",
+  "referencia": "Ponte EusÃÂ©bio Matoso",
   "lat": -23.6088055,
   "lon": -46.6978073,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=18%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -878,7 +878,7 @@
   "lat": -23.526584,
   "lon": -46.5961619,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=18%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -890,13 +890,13 @@
   "situacao": "transitavel",
   "zona": "Zona Leste",
   "bairro": "Mooca",
-  "via": "Marginal TietÃª Cbas Central",
+  "via": "Marginal TietÃÂª Cbas Central",
   "sentido": "Castelo B/A Senna",
-  "referencia": "Ponte Pres. JÃ¢nio Quadros",
+  "referencia": "Ponte Pres. JÃÂ¢nio Quadros",
   "lat": -23.5606808,
   "lon": -46.5971924,
   "precisao": "bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=18%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -910,11 +910,11 @@
   "bairro": "Mooca",
   "via": "Av. Condessa Elisabeth de Robiano",
   "sentido": "Castelo B/A Senna",
-  "referencia": "Ponte Pres. JÃ¢nio Quadros",
+  "referencia": "Ponte Pres. JÃÂ¢nio Quadros",
   "lat": -23.5262889,
   "lon": -46.563497,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=18%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -926,13 +926,13 @@
   "situacao": "intransitavel",
   "zona": "Zona Leste",
   "bairro": "Mooca",
-  "via": "Av. AlcÃ¢ntara Machado",
+  "via": "Av. AlcÃÂ¢ntara Machado",
   "sentido": "Ambos",
   "referencia": "R. Silva Jardim",
   "lat": -23.5450975,
   "lon": -46.5958311,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=18%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -950,7 +950,7 @@
   "lat": -23.526584,
   "lon": -46.5961619,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=15%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -964,11 +964,11 @@
   "bairro": "Itaim Paulista",
   "via": "Avenida Marechal Tito",
   "sentido": "Ambos",
-  "referencia": "altura do nÂº 7557",
+  "referencia": "altura do nÃÂº 7557",
   "lat": -23.4955227,
   "lon": -46.4040595,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=15%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -982,11 +982,11 @@
   "bairro": "Santo Amaro",
   "via": "Acesso Raphael Potenza",
   "sentido": "Ambos",
-  "referencia": "Av. Roque Petroni JÃºnior",
+  "referencia": "Av. Roque Petroni JÃÂºnior",
   "lat": -23.6260317,
   "lon": -46.6916575,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=15%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -1000,11 +1000,11 @@
   "bairro": "Santo Amaro",
   "via": "R. Sto. Arcadio",
   "sentido": "Ambos",
-  "referencia": "Av. Roque Petroni JÃºnior",
+  "referencia": "Av. Roque Petroni JÃÂºnior",
   "lat": -23.6257952,
   "lon": -46.6914029,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=15%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -1016,13 +1016,13 @@
   "situacao": "transitavel",
   "zona": "Zona Norte",
   "bairro": "Casa Verde",
-  "via": "Marginal TietÃª Ascb Expressa",
+  "via": "Marginal TietÃÂª Ascb Expressa",
   "sentido": "A Senna/Castelo B",
-  "referencia": "Ponte da Casa Verde-Jorn Walter AbrahÃ£o",
+  "referencia": "Ponte da Casa Verde-Jorn Walter AbrahÃÂ£o",
   "lat": -23.5135539,
   "lon": -46.6757953,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=15%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -1035,12 +1035,12 @@
   "zona": "Zona Oeste",
   "bairro": "Pinheiros",
   "via": "R. Honduras (jd Paulista)",
-  "sentido": "Ãnico",
+  "sentido": "ÃÂnico",
   "referencia": "R. Canada (jd Paulista)",
   "lat": -23.5698729,
   "lon": -46.6675262,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=15%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -1054,11 +1054,11 @@
   "bairro": "Pinheiros",
   "via": "Marginal Pinheiros INTCB",
   "sentido": "Interlagos/Castelo",
-  "referencia": "Ponte EusÃ©bio Matoso",
+  "referencia": "Ponte EusÃÂ©bio Matoso",
   "lat": -23.6088055,
   "lon": -46.6978073,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=13%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -1072,11 +1072,11 @@
   "bairro": "Itaim Paulista",
   "via": "Av. Mal. Tito",
   "sentido": "Centro/Bairro",
-  "referencia": "altura do nÂº 5550",
+  "referencia": "altura do nÃÂº 5550",
   "lat": -23.4972914,
   "lon": -46.394625,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=13%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -1087,14 +1087,14 @@
   "status": "inativo",
   "situacao": "transitavel",
   "zona": "Centro",
-  "bairro": "SÃ©",
+  "bairro": "SÃÂ©",
   "via": "R. Roberto Simonsen",
   "sentido": "Centro/Bairro",
   "referencia": "R. Floriano Peixoto",
   "lat": -23.5490105,
   "lon": -46.6321937,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=13%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -1106,13 +1106,13 @@
   "situacao": "transitavel",
   "zona": "Zona Norte",
   "bairro": "Vila Maria/Vila Guilherme",
-  "via": "Av. SanatÃ³rio",
+  "via": "Av. SanatÃÂ³rio",
   "sentido": "Ambos",
   "referencia": "R. Francisco Alves Bezerra",
   "lat": -23.4729464,
   "lon": -46.5720599,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=13%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -1130,7 +1130,7 @@
   "lat": -23.5066778,
   "lon": -46.6238282,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=13%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -1144,11 +1144,11 @@
   "bairro": "Itaim Paulista",
   "via": "Av. Mal. Tito",
   "sentido": "Centro/Bairro",
-  "referencia": "altura do nÂº 2814",
+  "referencia": "altura do nÃÂº 2814",
   "lat": -23.4972914,
   "lon": -46.394625,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=13%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -1160,13 +1160,13 @@
   "situacao": "intransitavel",
   "zona": "Zona Oeste",
   "bairro": "Pinheiros",
-  "via": "TÃºnel Dirce Camargo",
-  "sentido": "Ãnico",
-  "referencia": "altura do nÂº 1",
+  "via": "TÃÂºnel Dirce Camargo",
+  "sentido": "ÃÂnico",
+  "referencia": "altura do nÃÂº 1",
   "lat": -23.5606746,
   "lon": -46.6827276,
   "precisao": "referencia+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=13%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -1178,13 +1178,13 @@
   "situacao": "intransitavel",
   "zona": "Zona Leste",
   "bairro": "Mooca",
-  "via": "Av. AlcÃ¢ntara Machado",
+  "via": "Av. AlcÃÂ¢ntara Machado",
   "sentido": "Centro/Bairro",
-  "referencia": "Viaduto Guadalajara-JoÃ£o Behisnelian",
+  "referencia": "Viaduto Guadalajara-JoÃÂ£o Behisnelian",
   "lat": -23.5450975,
   "lon": -46.5958311,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=13%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -1197,12 +1197,12 @@
   "zona": "Zona Leste",
   "bairro": "Vila Prudente",
   "via": "Av. Salim Farah Maluf",
-  "sentido": "NÃ£o Informado",
+  "sentido": "NÃÂ£o Informado",
   "referencia": "Av. Vila Ema",
   "lat": -23.5831053,
   "lon": -46.5746096,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=13%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -1214,13 +1214,13 @@
   "situacao": "transitavel",
   "zona": "Zona Oeste",
   "bairro": "Pinheiros",
-  "via": "Av. das NaÃ§Ãµes Unidas",
+  "via": "Av. das NaÃÂ§ÃÂµes Unidas",
   "sentido": "Interlagos/Castelo",
-  "referencia": "altura do nÂº 10077",
+  "referencia": "altura do nÃÂº 10077",
   "lat": -23.5861393,
   "lon": -46.690535,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=13%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -1232,13 +1232,13 @@
   "situacao": "intransitavel",
   "zona": "Zona Leste",
   "bairro": "Mooca",
-  "via": "Av. CÃ´nego de Frontin",
-  "sentido": "NÃ£o Informado",
+  "via": "Av. CÃÂ´nego de Frontin",
+  "sentido": "NÃÂ£o Informado",
   "referencia": "Av. Aricanduva",
   "lat": -23.5322118,
   "lon": -46.5303578,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=13%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -1251,12 +1251,12 @@
   "zona": "Zona Leste",
   "bairro": "Aricanduva/Vila Formosa",
   "via": "R. Carlos Silva",
-  "sentido": "Ãnico",
+  "sentido": "ÃÂnico",
   "referencia": "R. Acangatara",
   "lat": -23.5374432,
   "lon": -46.5500696,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=13%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -1270,11 +1270,11 @@
   "bairro": "Vila Prudente",
   "via": "Av. Professor Luiz Anhaia Mello",
   "sentido": "Ambos",
-  "referencia": "Rua Pinheiro GuimarÃ£es",
+  "referencia": "Rua Pinheiro GuimarÃÂ£es",
   "lat": -23.5818675,
   "lon": -46.5611911,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=13%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -1292,7 +1292,7 @@
   "lat": -23.5870948,
   "lon": -46.6195436,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=12%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -1304,13 +1304,13 @@
   "situacao": "transitavel",
   "zona": "Zona Sudeste",
   "bairro": "Vila Mariana",
-  "via": "Av. Vinte e TrÃªs de Maio",
+  "via": "Av. Vinte e TrÃÂªs de Maio",
   "sentido": "Santana/Aeroporto",
   "referencia": "Viaduto Gal. Euclides de Figueiredo",
   "lat": -23.5705394,
   "lon": -46.6410046,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=12%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -1321,14 +1321,14 @@
   "status": "inativo",
   "situacao": "transitavel",
   "zona": "Centro",
-  "bairro": "SÃ©",
-  "via": "Viaduto do ChÃ¡",
-  "sentido": "NÃ£o Informado",
-  "referencia": "altura do nÂº 15",
+  "bairro": "SÃÂ©",
+  "via": "Viaduto do ChÃÂ¡",
+  "sentido": "NÃÂ£o Informado",
+  "referencia": "altura do nÃÂº 15",
   "lat": -23.5467551,
   "lon": -46.637669,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=5%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -1346,7 +1346,7 @@
   "lat": -23.5221691,
   "lon": -46.4949133,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de SÃÂ£o Paulo",
+  "fonte": "CGE / Prefeitura de SÃÂÃÂ£o Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=1%2F11%2F2026&enviaBusca=Buscar"
  }
 ]
