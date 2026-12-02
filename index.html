@@ -4,121 +4,234 @@
   <base href="/Mapa-de-Alagamentos/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
-<title>Mapa de Alagamentos — São Paulo (CGE)</title>
+<meta name="description" content="Mapa de alagamentos de S\u00e3o Paulo com registro hist\u00f3rico dos pontos informados pela CGE, por dia de chuva, e avisos do INMET.">
+<meta name="theme-color" content="#0b2a45">
+<title>Mapa de Alagamentos \u2014 S\u00e3o Paulo (CGE)</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>\ud83c\udf0a</text></svg>">
 <style>
-
+:root{
+  --azul:#0b2a45; --azul2:#12395c; --azul3:#1c4f7c;
+  --texto:#16212b; --texto2:#5a6b7b; --linha:#e3e9ef; --fundo:#f4f7fa;
+  --vermelho:#d64545; --laranja:#e08a2e; --roxo:#7d4bc4; --azul-ponto:#2f7bd6;
+  --sombra:0 1px 2px rgba(16,36,56,.06),0 6px 18px rgba(16,36,56,.08);
+  --raio:14px;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;overflow:hidden;background:#dfe8ef}
+body{font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;color:var(--texto);background:var(--fundo);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+:focus-visible{outline:3px solid #5aa9ff;outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
 #app{display:flex;height:100vh;height:100dvh}
-#painel{width:350px;min-width:320px;background:#fff;border-right:1px solid #ddd;display:flex;flex-direction:column;z-index:500}
-#topo{background:#0b3d62;color:#fff;padding:14px 16px}
-#topo h1{font-size:16px;font-weight:600;line-height:1.3}
-#subtitulo{font-size:11px;opacity:.85;margin-top:4px}
-#filtros{padding:12px 16px;border-bottom:1px solid #eee;font-size:12px}
-.filtro-linha{margin-bottom:10px}
-.filtro-linha b{display:block;margin-bottom:5px;font-size:11px;color:#333;text-transform:uppercase;letter-spacing:.4px}
-label.chk{margin-right:12px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
-input[type=date],input[type=text]{width:100%;padding:7px;border:1px solid #ccc;border-radius:5px;font-size:12.5px;font-family:inherit}
-.duo{display:flex;gap:6px}
-.acoes{display:flex;gap:6px;flex-wrap:wrap}
-#stats{padding:9px 16px;font-size:12px;background:#f6f8fa;border-bottom:1px solid #eee;color:#333;line-height:1.6}
-#lista{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.card{padding:10px 16px;border-bottom:1px solid #eee;cursor:pointer;font-size:12px;line-height:1.5}
-.card:hover,.card.ativo{background:#eef4fb}
-.card b{font-size:12.5px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
-.badge{display:inline-block;padding:1px 7px;border-radius:9px;font-size:10px;color:#fff;margin-left:6px;vertical-align:middle}
+
+/* ---------- painel ---------- */
+#painel{width:396px;min-width:340px;background:#fff;border-right:1px solid var(--linha);display:flex;flex-direction:column;z-index:500;box-shadow:2px 0 16px rgba(16,36,56,.05)}
+
+#topo{background:linear-gradient(140deg,#0b2a45 0%,#12395c 55%,#1a4a75 100%);color:#fff;padding:18px 20px 16px}
+.marca{display:flex;align-items:center;gap:10px}
+.marca .ico{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:19px;flex:none}
+#topo h1{font-size:17px;font-weight:600;line-height:1.25;letter-spacing:.1px}
+#topo h1 small{display:block;font-size:11.5px;font-weight:400;opacity:.78;margin-top:2px;letter-spacing:.2px}
+#btn-fechar{margin-left:auto;display:none;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.14);font-size:13px}
+
+/* faixa de situa\u00e7\u00e3o */
+.situacao{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
+.situacao .kpi{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 10px}
+.situacao .kpi b{display:block;font-size:20px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.situacao .kpi span{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;opacity:.78}
+.situacao .kpi.alerta b{color:#ffb4a8}
+#subtitulo{font-size:11px;opacity:.72;margin-top:10px;line-height:1.5}
+
+/* INMET */
+#aviso-inmet{margin-top:12px;font-size:12px;line-height:1.45}
+.inmet-item{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);color:#fff}
+.inmet-item .faixa{width:4px;align-self:stretch;border-radius:4px;flex:none;background:#f2b705}
+.inmet-item b{display:block;font-size:12px;font-weight:600}
+.inmet-item small{display:block;font-size:10.5px;opacity:.8;margin-top:2px}
+.inmet-item .detalhe{display:none;margin-top:6px;font-size:11px;opacity:.92}
+.inmet-item.aberto .detalhe{display:block}
+.inmet-item .detalhe ul{margin:4px 0 0 15px}
+.inmet-ok{padding:9px 11px;border-radius:11px;background:rgba(76,175,110,.18);border:1px solid rgba(120,220,150,.35);color:#e4ffe9;font-size:11.5px}
+.inmet-erro{padding:9px 11px;border-radius:11px;background:rgba(255,196,80,.16);border:1px solid rgba(255,196,80,.35);color:#ffe9c2;font-size:11px}
+
+/* corpo do painel */
+#corpo{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.bloco{padding:14px 20px;border-bottom:1px solid var(--linha)}
+.bloco h2{font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--texto2);font-weight:700;margin-bottom:9px}
+
+/* dia */
+.dia-nav{display:flex;gap:6px;align-items:center}
+.dia-nav select{flex:1;min-width:0;padding:10px 11px;border:1px solid var(--linha);border-radius:11px;background:#fff;font-size:13px;font-family:inherit;color:var(--texto)}
+.dia-nav .seta{width:40px;height:40px;border-radius:11px;background:#eef3f8;color:var(--azul);font-size:17px;line-height:1;display:grid;place-items:center;flex:none}
+.dia-nav .seta:hover{background:#e2ebf4}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.chips button{padding:6px 11px;font-size:11.5px;border-radius:999px;background:#eef3f8;color:var(--azul);border:1px solid transparent;white-space:nowrap}
+.chips button:hover{background:#e2ebf4}
+.chips button.sel{background:var(--azul);color:#fff}
+
+/* filtros */
+.toggle{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 11px;border:1px solid var(--linha);border-radius:11px;font-size:12.5px;background:#fff}
+.toggle .pastilha{width:34px;height:20px;border-radius:999px;background:#d6dfe8;position:relative;flex:none;transition:.18s}
+.toggle .pastilha::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:.18s}
+.toggle[aria-checked="true"] .pastilha{background:#2f7bd6}
+.toggle[aria-checked="true"] .pastilha::after{transform:translateX(14px)}
+.toggle small{display:block;color:var(--texto2);font-size:10.5px;margin-top:2px}
+
+.seg{display:inline-flex;background:#eef3f8;border-radius:11px;padding:3px;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;font-size:12px;color:#41556a}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--azul);font-weight:600;box-shadow:0 1px 3px rgba(16,36,56,.14)}
+
+.busca{position:relative;margin-top:10px}
+.busca input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--linha);border-radius:11px;font-size:13px;font-family:inherit;color:var(--texto);background:#fff}
+.busca input::placeholder{color:#93a3b3}
+.busca .lupa{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#93a3b3;font-size:13px;pointer-events:none}
+
+#btn-atualizar{width:100%;margin-top:12px;padding:11px 14px;border-radius:11px;background:var(--azul);color:#fff;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
+#btn-atualizar:hover{background:var(--azul2)}
+#btn-atualizar:disabled{opacity:.65;cursor:progress}
+.dica{font-size:10.5px;color:var(--texto2);margin-top:7px;line-height:1.5}
+
+/* abas + lista */
+#abas{display:flex;gap:6px;padding:12px 20px 0;position:sticky;top:0;background:#fff;z-index:2}
+#abas .aba{flex:1;padding:9px 8px;border-radius:10px;font-size:12px;color:#41556a;background:#f1f5f9;border:1px solid transparent}
+#abas .aba[aria-selected="true"]{background:#e7f0fa;color:var(--azul);border-color:#cfe0f2;font-weight:600}
+#abas .aba span{font-size:10.5px;opacity:.7;margin-left:4px}
+#stats{padding:11px 20px 5px;font-size:12px;color:var(--texto2);line-height:1.5}
+#stats b{color:var(--texto)}
+
+#lista{padding:4px 12px 20px}
+.card{display:block;width:100%;text-align:left;padding:12px 13px;border-radius:12px;background:#fff;border:1px solid var(--linha);margin:8px 0;transition:.15s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,#8aa)}
+.card:hover{border-color:#c9d8e6;box-shadow:var(--sombra);transform:translateY(-1px)}
+.card .via{font-size:13.5px;font-weight:600;padding-right:66px;line-height:1.35}
+.card .meta{font-size:11.5px;color:var(--texto2);margin-top:4px;line-height:1.5}
+.card .tags{position:absolute;top:11px;right:11px;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:9.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#fff;white-space:nowrap}
+.card.dia-item{padding:13px 14px}
+.card.dia-item .diaNome{font-size:13.5px;font-weight:600;text-transform:capitalize}
+.card.dia-item .ir{font-size:11px;color:var(--azul3);font-weight:600}
+.card.vazio{cursor:default;background:#fbfdff;border-style:dashed;color:var(--texto2);font-size:12.5px;line-height:1.6}
+.card.vazio::before{display:none}
+.card.vazio b{color:var(--texto)}
+
+/* mapa */
 main{flex:1;position:relative;min-width:0}
 #mapa{height:100%;width:100%;background:#dfe8ef}
-#legenda{position:absolute;bottom:18px;right:10px;z-index:1000;background:#fff;padding:8px 12px;border-radius:6px;box-shadow:0 1px 5px rgba(0,0,0,.3);font-size:11px}
-#legenda div{margin:3px 0}
-/* ---------- painel de aviso INMET ---------- */
-#aviso-inmet{font-size:11.5px;line-height:1.45;border-bottom:1px solid #eee}
-#aviso-inmet .inmet-item{padding:8px 16px;border-left:5px solid #999;background:#fafafa;cursor:pointer}
-#aviso-inmet .inmet-item + .inmet-item{border-top:1px solid #eee}
-#aviso-inmet .inmet-item b{display:block;font-size:12px}
-#aviso-inmet .inmet-item small{color:#555;display:block}
-#aviso-inmet .inmet-detalhe{display:none;margin-top:5px;color:#333}
-#aviso-inmet .inmet-item.aberto .inmet-detalhe{display:block}
-#aviso-inmet .inmet-ok{padding:8px 16px;background:#eef7ee;color:#256029;border-left:5px solid #2e7d32}
-#aviso-inmet .inmet-erro{padding:8px 16px;background:#fff4e5;color:#8a5300;border-left:5px solid #f0a000;font-size:10.5px}
-.filtro-linha label.bloco{display:flex;align-items:flex-start;gap:6px;padding:4px 0;cursor:pointer;line-height:1.35}
-.filtro-linha label.bloco small{color:#666;font-size:10.5px;display:block}
+#btn-abrir{display:none;position:absolute;top:12px;left:12px;z-index:1200;background:#fff;color:var(--azul);padding:10px 14px;border-radius:11px;font-size:12.5px;font-weight:600;box-shadow:var(--sombra)}
 
-button{padding:7px 11px;border:none;border-radius:5px;background:#0b3d62;color:#fff;cursor:pointer;font-size:12px;font-family:inherit}
-button:hover{opacity:.9}
-button.sec{background:#e9eef3;color:#0b3d62}
-#btn-abrir{display:none;position:absolute;top:10px;left:10px;z-index:1200;box-shadow:0 1px 5px rgba(0,0,0,.3)}
-#btn-fechar{display:none;padding:2px 8px;font-size:11px;background:#3d6f96;margin-left:8px}
-@media (max-width:820px){
+/* legenda */
+#legenda{position:absolute;bottom:16px;right:12px;z-index:1000;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);padding:11px 13px;border-radius:12px;box-shadow:var(--sombra);font-size:11px;line-height:1.7;color:#33465a}
+#legenda b{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--texto2);margin-bottom:4px}
+#legenda .linha{display:flex;align-items:center;gap:7px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+#legenda .quad{width:10px;height:10px;border-radius:3px;flex:none}
+
+/* p\u00edlulas sobre o mapa */
+#resumo-mapa{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:1000;display:flex;gap:8px;pointer-events:none}
+#resumo-mapa .p{background:rgba(255,255,255,.96);border-radius:999px;padding:7px 14px;font-size:12px;box-shadow:var(--sombra);color:#33465a;white-space:nowrap}
+#resumo-mapa b{color:var(--texto)}
+
+#rodape{padding:12px 20px 18px;font-size:10.5px;color:var(--texto2);line-height:1.6;border-top:1px solid var(--linha);background:#fafcfe}
+#rodape a{color:var(--azul3)}
+
+/* popup */
+.leaflet-popup-content-wrapper{border-radius:12px!important;box-shadow:var(--sombra)!important}
+.leaflet-popup-content{font-size:12.5px;line-height:1.55;margin:12px 14px!important}
+.pop-via{font-size:14px;font-weight:700;margin-bottom:2px}
+.pop-meta{color:var(--texto2);font-size:11.5px}
+.pop-linha{padding:6px 0;border-top:1px solid var(--linha);margin-top:6px;font-size:12px}
+.pop-linha i{color:var(--texto2);font-style:normal;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;display:block}
+.pop-acao{display:inline-block;margin-top:8px;font-size:12px;color:#fff;background:var(--azul3);padding:7px 11px;border-radius:9px;text-decoration:none}
+.leaflet-tooltip{font-size:11.5px;border-radius:8px;border:none;box-shadow:var(--sombra)}
+
+@media (max-width:860px){
   #app{flex-direction:column}
-  #painel{position:absolute;top:0;left:0;bottom:0;width:88%;max-width:360px;transform:translateX(-100%);transition:transform .25s ease;box-shadow:2px 0 12px rgba(0,0,0,.25)}
+  #painel{position:absolute;inset:0 auto 0 0;width:92%;max-width:400px;transform:translateX(-100%);transition:transform .25s ease}
   #painel.aberto{transform:translateX(0)}
-  #btn-abrir{display:block}
+  #btn-abrir{display:flex;align-items:center;gap:6px}
   #btn-fechar{display:inline-block}
-  main{flex:1;height:100%}
-  #legenda{font-size:10px;bottom:10px}
+  main{height:100%}
+  #resumo-mapa{left:auto;right:12px;transform:none;top:12px;flex-direction:column;align-items:flex-end}
+  #resumo-mapa .p{padding:6px 11px;font-size:11px}
+  #legenda{max-width:52vw}
 }
-
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-contrast:more){
+  body{background:#fff}
+  .card,.toggle,.busca input,.dia-nav select{border-color:#6b7a88}
+  #stats{color:#33465a}
+}
 </style>
 </head>
 <body>
 <div id="app">
- <div id="btn-abrir" class="leaflet-control"><button onclick="document.getElementById('painel').classList.add('aberto')">☰ Filtros e lista</button></div>
- <aside id="painel">
+ <div id="btn-abrir" role="button" tabindex="0" aria-controls="painel" aria-expanded="false">\u2630 Filtros e lista</div>
+ <aside id="painel" aria-label="Filtros e lista de pontos">
   <header id="topo">
-   <h1>🌊 Mapa de Alagamentos — São Paulo <button id="btn-fechar" onclick="document.getElementById('painel').classList.remove('aberto')">✕</button></h1>
-   <div id="subtitulo">Carregando base…</div>
-   <div id="aviso-inmet"><div class="inmet-erro">Consultando avisos do INMET…</div></div>
+   <div class="marca">
+     <div class="ico" aria-hidden="true">\ud83c\udf0a</div>
+     <h1>Alagamentos \u00b7 S\u00e3o Paulo<small id="subtitulo">Carregando base\u2026</small></h1>
+     <button id="btn-fechar" aria-label="Fechar painel">\u2715</button>
+   </div>
+   <div class="situacao" role="group" aria-label="Situa\u00e7\u00e3o do dia no mapa">
+     <div class="kpi alerta"><b id="kpi-total">\u2013</b><span>no mapa</span></div>
+     <div class="kpi"><b id="kpi-intrans">\u2013</b><span>intransit.</span></div>
+     <div class="kpi"><b id="kpi-trans">\u2013</b><span>transit\u00e1veis</span></div>
+   </div>
+   <div id="aviso-inmet" aria-live="polite"><div class="inmet-erro">Consultando avisos do INMET\u2026</div></div>
   </header>
-  <div id="filtros">
-   <div class="filtro-linha"><b>Dia</b>
+  <div id="corpo">
+   <div class="bloco">
+    <h2>Dia no mapa</h2>
     <div class="dia-nav">
-     <button class="sec seta" id="btn-ontem-dia" title="Dia anterior">‹</button>
-     <select id="f-dia"></select>
-     <button class="sec seta" id="btn-prox-dia" title="Dia seguinte">›</button>
+     <button class="seta" id="btn-ontem" title="Dia anterior" aria-label="Dia anterior">\u2039</button>
+     <select id="f-dia" aria-label="Escolher o dia"></select>
+     <button class="seta" id="btn-prox-dia" title="Pr\u00f3ximo dia" aria-label="Pr\u00f3ximo dia">\u203a</button>
     </div>
-    <div class="chips" id="chips-dias"></div>
+    <div class="chips" id="chips-dias" aria-label="Dias recentes"></div>
    </div>
-   <div class="filtro-linha"><b>Situação do ponto (CGE)</b>
-    <label class="chk"><input type="checkbox" class="f-sit" value="intransitavel" checked> Intransitável</label>
-    <label class="chk"><input type="checkbox" class="f-sit" value="transitavel" checked> Transitável</label>
+
+   <div class="bloco">
+    <h2>Filtros</h2>
+    <div class="seg" role="group" aria-label="Situa\u00e7\u00e3o do ponto">
+     <button class="f-sit" data-sit="intransitavel" aria-pressed="true">Intransit\u00e1vel</button>
+     <button class="f-sit" data-sit="transitavel" aria-pressed="true">Transit\u00e1vel</button>
+    </div>
+    <div class="busca">
+     <span class="lupa" aria-hidden="true">\u2315</span>
+     <input type="search" id="f-busca" placeholder="Via, bairro, zona ou refer\u00eancia" aria-label="Buscar por via, bairro, zona ou refer\u00eancia">
+    </div>
+    <button class="toggle" id="f-defesa" role="switch" aria-checked="false">
+      <span class="pastilha" aria-hidden="true"></span>
+      <span>Pontos recorrentes (Defesa Civil)<small id="defesa-info">carregando\u2026</small></span>
+    </button>
+    <button id="btn-atualizar"><span aria-hidden="true">\u21bb</span> Atualizar dados</button>
+    <div class="dica">Busca no CGE o dia escolhido, hoje e ontem.</div>
    </div>
-   <div class="filtro-linha"><b>Pontos recorrentes (Defesa Civil)</b>
-    <label class="bloco"><input type="checkbox" class="f-defesa" value="mostrar">
-      <span>Mostrar pontos recorrentes<small id="defesa-info">carregando…</small></span></label>
+
+   <div id="abas" role="tablist" aria-label="Listas">
+    <button class="aba" role="tab" data-aba="dia" aria-selected="true">Dia no mapa</button>
+    <button class="aba" role="tab" data-aba="historico" aria-selected="false">Hist\u00f3rico<span id="aba-hist-n"></span></button>
    </div>
-   <div class="filtro-linha"><b>Buscar via / bairro / zona / referência</b>
-    <input type="text" id="f-busca" placeholder="ex.: Aricanduva, Marginal Tietê, zona sul...">
-   </div>
-   <div class="filtro-linha acoes">
-    <button id="btn-limpar" class="sec">Limpar filtros</button>
-    <button id="btn-ontem" class="sec">Dia anterior</button>
-    <button id="btn-hoje" class="sec">Hoje</button>
-    <button id="btn-prox-dia" class="sec">Próximo dia</button>
-    <button id="btn-atualizar" title="Busca no CGE o dia escolhido, hoje e ontem">↻ Atualizar dados</button>
-   </div>
-   <small style="color:#666;display:block;margin-top:-4px">A atualização busca no CGE o dia escolhido, hoje e ontem.</small>
+   <div id="stats" aria-live="polite"></div>
+   <div id="lista"></div>
+   <div id="rodape">Fonte: <a href="https://www.cgesp.org/v3/alagamentos.jsp" target="_blank" rel="noopener">CGE / Prefeitura de S\u00e3o Paulo</a> \u00b7 coordenadas por geocodifica\u00e7\u00e3o OpenStreetMap; locais sem endere\u00e7o exato usam o centro do bairro.</div>
   </div>
-  <div id="abas">
-   <button class="aba sel" data-aba="dia">Dia selecionado</button>
-   <button class="aba" data-aba="historico">Histórico<span id="aba-hist-n"></span></button>
-  </div>
-  <div id="stats"></div>
-  <div id="lista"></div>
-  <div id="aviso">Fonte: CGE / Prefeitura de São Paulo (cgesp.org). Coordenadas por geocodificação OpenStreetMap — pontos marcados como aproximados usam o centro do bairro.</div>
  </aside>
  <main>
-  <div id="mapa"></div>
+  <div id="mapa" role="application" aria-label="Mapa de alagamentos de S\u00e3o Paulo"></div>
+  <div id="resumo-mapa">
+   <div class="p" id="p-dia" aria-hidden="true">\u2013</div>
+   <div class="p" id="p-inmet" aria-hidden="true"></div>
+  </div>
   <div id="legenda">
-   <b>Situação</b>
-   <div><span class="dot" style="background:#e74c3c"></span> Intransitável</div>
-   <div><span class="dot" style="background:#e67e22"></span> Transitável</div>
-   <div><span class="dot" style="background:#8e44ad"></span> Ativo agora</div>
-   <div><span class="dot" style="background:#1f78b4;border:2px solid #0b3d62"></span> Recorrente (Defesa Civil)</div>
+   <b>Situa\u00e7\u00e3o</b>
+   <div class="linha"><span class="dot" style="background:#d64545"></span> Intransit\u00e1vel</div>
+   <div class="linha"><span class="dot" style="background:#e08a2e"></span> Transit\u00e1vel</div>
+   <div class="linha"><span class="dot" style="background:#7d4bc4;box-shadow:0 0 0 2px #e2d4f7"></span> Ativo agora</div>
+   <div class="linha"><span class="quad" style="background:rgba(47,123,214,.35);border:1.5px solid #0b2a45"></span> Recorrente (Defesa Civil)</div>
   </div>
  </main>
 </div>
@@ -127,37 +240,38 @@ button.sec{background:#e9eef3;color:#0b3d62}
 <script src="public/pontos_defesa_civil.js" onerror="window.PONTOS_DEFESA_CIVIL=null"></script>
 <script src="public/config.js"></script>
 <script>
-/* ================= APLICAÇÃO ================= */
-const CORES = { intransitavel: "#e74c3c", transitavel: "#e67e22" };
-const SIT_LABEL = { intransitavel: "Intransitável", transitavel: "Transitável" };
+/* ================= APLICA\u00c7\u00c3O ================= */
+const CORES = { intransitavel: "#d64545", transitavel: "#e08a2e" };
+const SIT_LABEL = { intransitavel: "Intransit\u00e1vel", transitavel: "Transit\u00e1vel" };
+const COR_HEX = { intransitavel: "#d64545", transitavel: "#e08a2e", outro: "#8aa3b8" };
 
-const map = L.map("mapa", { zoomControl: true }).setView([-23.5505, -46.6333], 11);
-/* Fundos gratuitos (Esri/ArcGIS, sem chave de API) */
-const ATTR_ESRI_IMG = "Imagens &copy; Esri — Esri, Maxar, Earthstar Geographics";
-const ATTR_ESRI_MAP = "Tiles &copy; Esri — Esri, Maxar, Earthstar Geographics";
+const map = L.map("mapa", { zoomControl: false, maxZoom: 19 }).setView([-23.5505, -46.6333], 11);
+L.control.zoom({ position: "topright" }).addTo(map);
+const ATTR_ESRI_IMG = "Imagens &copy; Esri \u2014 Esri, Maxar, Earthstar Geographics";
+const ATTR_ESRI_MAP = "Tiles &copy; Esri \u2014 Esri, Maxar, Earthstar Geographics";
 const baseRuas = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: ATTR_ESRI_MAP }).addTo(map);
 const baseSatelite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: ATTR_ESRI_IMG });
 const baseHibrido = L.layerGroup([
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: ATTR_ESRI_IMG }),
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 })
 ]);
-L.control.layers({ "Ruas": baseRuas, "Satélite": baseSatelite, "Satélite + ruas": baseHibrido }, null, { position: "topright", collapsed: true }).addTo(map);
+L.control.layers({ "Ruas": baseRuas, "Sat\u00e9lite": baseSatelite, "Sat\u00e9lite + ruas": baseHibrido }, null, { position: "topright", collapsed: true }).addTo(map);
 L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
 const camada = L.layerGroup().addTo(map);
-/* Pontos recorrentes da Defesa Civil (GeoSampa) — camada separada, ligada/desligada no painel */
 const camadaDefesa = L.layerGroup();
+
 let marcadores = {};
 let dados = [];
 
 function badge(i){
-  return '<span class="badge" style="background:' + (CORES[i] || "#888") + '">' + (SIT_LABEL[i] || i || "?") + "</span>";
+  return '<span class="badge" style="background:' + (CORES[i] || "#8aa3b8") + '">' + (SIT_LABEL[i] || i || "?") + "</span>";
 }
 function fmtDataBR(iso){
   const p = (iso || "").split("-");
   return p.length === 3 ? (p[2] + "/" + p[1] + "/" + p[0]) : (iso || "");
 }
 function fmtData(r){
-  const h = r.horaInicio ? (" · " + r.horaInicio + (r.horaFim ? "–" + r.horaFim : "")) : "";
+  const h = r.horaInicio ? (" \u00b7 " + r.horaInicio + (r.horaFim ? "\u2013" + r.horaFim : "")) : "";
   return fmtDataBR(r.data) + h;
 }
 function hojeISO(){
@@ -167,33 +281,40 @@ function diaLongo(iso){
   const p = (iso || "").split("-");
   if (p.length !== 3) return iso || "";
   const d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
-  const ds = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+  const ds = ["domingo", "segunda-feira", "ter\u00e7a-feira", "quarta-feira", "quinta-feira", "sexta-feira", "s\u00e1bado"];
   return ds[d.getUTCDay()] + ", " + fmtDataBR(iso);
 }
+function diaCurto(iso){
+  const p = (iso || "").split("-");
+  return p.length === 3 ? (p[2] + "/" + p[1]) : (iso || "");
+}
+function esc(t){
+  return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; });
+}
 function popupHTML(r){
-  let h = "<b>" + (r.via || "Ponto de alagamento") + "</b>" + badge(r.situacao);
-  if (r.status === "ativo") h += ' <span class="badge" style="background:#8e44ad">ATIVO</span>';
-  h += "<br>" + fmtData(r) + "<br>" + (r.bairro || "") + (r.zona ? " — " + r.zona : "") + "<br>";
-  if (r.sentido) h += "Sentido: " + r.sentido + "<br>";
-  if (r.referencia) h += "Referência: " + r.referencia + "<br>";
-  if (r.precisao === "bairro") h += '<br><small>⚠ Localização aproximada (centro do bairro)</small>';
-  if (r.lat != null && r.lon != null) h += '<br><a href="https://www.google.com/maps/search/?api=1&query=' + r.lat + ',' + r.lon + '" target="_blank" rel="noopener">📍 Abrir no Google Maps</a>';
-  if (r.fonte) h += '<br><small>Fonte: ' + (r.link ? '<a href="' + r.link + '" target="_blank" rel="noopener">' + r.fonte + "</a>" : r.fonte) + "</small>";
+  let h = '<div class="pop-via">' + esc(r.via || "Ponto de alagamento") + "</div>";
+  h += '<div class="pop-meta">' + badge(r.situacao) + (r.status === "ativo" ? ' <span class="badge" style="background:#7d4bc4">Ativo agora</span>' : "") + "</div>";
+  h += '<div class="pop-linha"><i>Quando</i>' + esc(fmtData(r)) + "</div>";
+  const local = esc(r.bairro || "") + (r.zona ? " \u2014 " + esc(r.zona) : "");
+  if (local) h += '<div class="pop-linha"><i>Bairro</i>' + local + "</div>";
+  if (r.sentido) h += '<div class="pop-linha"><i>Sentido</i>' + esc(r.sentido) + "</div>";
+  if (r.referencia) h += '<div class="pop-linha"><i>Refer\u00eancia</i>' + esc(r.referencia) + "</div>";
+  if (r.precisao === "bairro") h += '<small style="display:block;margin-top:6px;color:#8a5a00">\u26a0 Localiza\u00e7\u00e3o aproximada (centro do bairro)</small>';
+  if (r.lat != null && r.lon != null) h += '<a class="pop-acao" href="https://www.google.com/maps/search/?api=1&query=' + r.lat + "," + r.lon + '" target="_blank" rel="noopener">\ud83d\udccd Abrir no Google Maps</a>';
   return h;
 }
 
-/* ---------- Seleção por dia ---------- */
-let diaSel = null;          /* ISO YYYY-MM-DD */
+/* ---------- sele\u00e7\u00e3o por dia ---------- */
+let diaSel = null;
 let abaSel = "dia";
-let dias = [];              /* dias com registro, decrescente */
+let dias = [];
+let sitsAtivas = { intransitavel: true, transitavel: true };
 
-/* Mostra apenas os registros do dia escolhido, respeitando situação e busca. */
 function registrosDoDia(){
-  const sits = Array.prototype.map.call(document.querySelectorAll(".f-sit:checked"), function(c){ return c.value; });
   const q = document.getElementById("f-busca").value.toLowerCase().trim();
   return dados.filter(function(r){
     if (r.data !== diaSel) return false;
-    if (sits.indexOf(r.situacao) === -1) return false;
+    if (!sitsAtivas[r.situacao]) return false;
     if (q && ((r.via + " " + r.bairro + " " + r.zona + " " + r.referencia + " " + (r.sentido || "")).toLowerCase().indexOf(q) === -1)) return false;
     return true;
   });
@@ -216,10 +337,11 @@ function desloca(d, n){
 function renderChips(){
   const box = document.getElementById("chips-dias");
   box.innerHTML = "";
-  datasDisponiveis().slice(0, 6).forEach(function(d){
+  datasDisponiveis().slice(0, 5).forEach(function(d){
     const b = document.createElement("button");
     b.type = "button";
-    b.textContent = fmtDataBR(d) + " (" + contarDia(d) + ")";
+    b.textContent = diaCurto(d) + " \u00b7 " + contarDia(d);
+    b.setAttribute("aria-pressed", d === diaSel ? "true" : "false");
     if (d === diaSel) b.className = "sel";
     b.onclick = function(){ irPara(d); };
     box.appendChild(b);
@@ -228,9 +350,18 @@ function renderChips(){
 
 function renderAbas(){
   document.querySelectorAll(".aba").forEach(function(el){
-    el.classList.toggle("sel", el.getAttribute("data-aba") === abaSel);
+    const on = el.getAttribute("data-aba") === abaSel;
+    el.setAttribute("aria-selected", on ? "true" : "false");
   });
   document.getElementById("aba-hist-n").textContent = "(" + dias.length + ")";
+}
+
+function atualizaResumo(rs){
+  const intrans = rs.filter(function(r){ return r.situacao === "intransitavel"; }).length;
+  document.getElementById("kpi-total").textContent = rs.length;
+  document.getElementById("kpi-intrans").textContent = intrans;
+  document.getElementById("kpi-trans").textContent = rs.length - intrans;
+  document.getElementById("p-dia").innerHTML = "<b>" + esc(diaLongo(diaSel)) + "</b> \u00b7 " + rs.length + " ponto(s)";
 }
 
 function render(){
@@ -241,20 +372,21 @@ function render(){
   const c = function(rs, i){ return rs.filter(function(r){ return r.situacao === i; }).length; };
 
   if (abaSel === "historico"){
-    document.getElementById("stats").innerHTML =
-      "<b>Histórico</b> — " + dados.length + " registros em <b>" + dias.length + "</b> dia(s) de chuva.<br>Toque em um dia para ver só aqueles pontos no mapa.";
+    document.getElementById("stats").innerHTML = dados.length + " registros em <b>" + dias.length + "</b> dias de chuva. Toque em um dia para v\u00ea-lo no mapa.";
     const lista = document.getElementById("lista");
     lista.innerHTML = "";
     dias.forEach(function(d){
       const rs = dados.filter(function(r){ return r.data === d; });
-      const item = document.createElement("div");
+      const item = document.createElement("button");
+      item.type = "button";
       item.className = "card dia-item" + (d === diaSel ? " ativo" : "");
-      item.innerHTML = "<b>" + diaLongo(d) + "</b><br>" + rs.length + " ponto(s)" +
-        (c(rs, "intransitavel") ? " · <span style='color:#c0392b'>" + c(rs, "intransitavel") + " intransitável(is)</span>" : "") +
-        '<span class="ir">ver no mapa →</span>';
+      item.innerHTML = '<div class="diaNome">' + esc(diaLongo(d)) + '</div><div class="meta">' + rs.length + " ponto(s)" +
+        (c(rs, "intransitavel") ? " \u00b7 " + c(rs, "intransitavel") + " intransit\u00e1vel(is)" : "") +
+        ' \u00b7 <span class="ir">ver no mapa \u2192</span></div>';
       item.onclick = function(){ irPara(d); };
       lista.appendChild(item);
     });
+    atualizaResumo(registrosDoDia());
     return;
   }
 
@@ -265,42 +397,46 @@ function render(){
     if (r.lat == null || r.lon == null) return;
     const ativo = r.status === "ativo";
     const m = L.circleMarker([r.lat, r.lon], {
-      radius: ativo ? 10 : 8,
-      color: ativo ? "#8e44ad" : "#333",
-      weight: ativo ? 2.5 : 1,
-      fillColor: CORES[r.situacao] || "#888", fillOpacity: 0.9
+      radius: ativo ? 10 : 7,
+      color: ativo ? "#ffffff" : "#ffffff",
+      weight: ativo ? 3 : 2,
+      fillColor: CORES[r.situacao] || "#8aa3b8", fillOpacity: 0.95,
+      className: ativo ? "marcador-ativo" : ""
     }).addTo(camada);
     m.bindPopup(popupHTML(r), { maxWidth: 300 });
-    m.bindTooltip((r.via || "") + (r.bairro ? " — " + r.bairro : ""), { direction: "top" });
+    m.bindTooltip(esc(r.via || "") + (r.bairro ? " \u2014 " + esc(r.bairro) : ""), { direction: "top" });
     marcadores[r.id] = m;
   });
 
-  document.getElementById("stats").innerHTML =
-    "<b>" + rs.length + "</b> ponto(s) em <b>" + diaLongo(diaSel) + "</b><br>Intransitáveis " + c(rs, "intransitavel") + " · Transitáveis " + c(rs, "transitavel");
+  document.getElementById("stats").innerHTML = "<b>" + rs.length + "</b> ponto(s) \u00b7 Intransit\u00e1veis " + c(rs, "intransitavel") + " \u00b7 Transit\u00e1veis " + c(rs, "transitavel");
+  atualizaResumo(rs);
 
   const lista = document.getElementById("lista");
   lista.innerHTML = "";
   if (!rs.length){
     const v = document.createElement("div");
     v.className = "card vazio";
-    v.innerHTML = "Nenhum ponto de alagamento registrado pela CGE em <b>" + diaLongo(diaSel) + "</b>." +
-      '<br><small>Para hoje ou ontem, use "↻ Atualizar dados" para buscar na CGE.</small>';
+    v.innerHTML = "Nenhum ponto de alagamento registrado pela CGE em <b>" + esc(diaLongo(diaSel)) + "</b>." +
+      '<br>Para hoje ou ontem, use "Atualizar dados" para buscar na CGE.';
     lista.appendChild(v);
     return;
   }
   rs.forEach(function(r){
-    const d = document.createElement("div");
+    const d = document.createElement("button");
+    d.type = "button";
     d.className = "card";
-    d.innerHTML = '<span class="dot" style="background:' + (CORES[r.situacao] || "#888") + '"></span><b>' +
-      (r.via || "—") + "</b>" + badge(r.situacao) +
-      (r.status === "ativo" ? ' <span class="badge" style="background:#8e44ad">ATIVO</span>' : "") +
-      "<br>" + fmtData(r) + " · " + (r.bairro || "") + (r.zona ? " (" + r.zona + ")" : "");
+    d.style.setProperty("--c", COR_HEX[r.situacao] || COR_HEX.outro);
+    let tags = badge(r.situacao);
+    if (r.status === "ativo") tags += '<span class="badge" style="background:#7d4bc4">Ativo</span>';
+    d.innerHTML = '<div class="tags">' + tags + "</div>" +
+      '<div class="via">' + esc(r.via || "\u2014") + "</div>" +
+      '<div class="meta">' + esc(fmtData(r)) + " \u00b7 " + esc(r.bairro || "") + (r.zona ? " (" + esc(r.zona) + ")" : "") + "</div>";
     d.onclick = function(){
       const mk = marcadores[r.id];
       if (mk){
         document.getElementById("painel").classList.remove("aberto");
         map.flyTo([r.lat, r.lon], 15);
-        setTimeout(function(){ mk.openPopup(); }, 700);
+        setTimeout(function(){ mk.openPopup(); }, 650);
       }
     };
     lista.appendChild(d);
@@ -325,7 +461,7 @@ function montarSelecaoDia(manter){
     const n = contarDia(d);
     const o = document.createElement("option");
     o.value = d;
-    o.textContent = diaLongo(d) + (d === hoje ? " · hoje" : "") + (n ? " — " + n + " ponto(s)" : " — sem registro");
+    o.textContent = diaLongo(d) + (d === hoje ? " \u00b7 hoje" : "") + (n ? " \u00b7 " + n + " ponto(s)" : " \u00b7 sem registro");
     sel.appendChild(o);
   });
   if (manter && datas.indexOf(manter) !== -1) diaSel = manter;
@@ -334,20 +470,28 @@ function montarSelecaoDia(manter){
 }
 
 function carregarBase(){
+  const sub = document.getElementById("subtitulo");
   if (window.DADOS_ALAGAMENTOS && window.DADOS_ALAGAMENTOS.registros && window.DADOS_ALAGAMENTOS.registros.length){
     dados = window.DADOS_ALAGAMENTOS.registros.slice();
-    document.getElementById("subtitulo").textContent =
-      "Base: " + (window.DADOS_ALAGAMENTOS.totalBase || dados.length) + " registros · CGE · atualizada em " + window.DADOS_ALAGAMENTOS.geradoEm;
+    sub.textContent = (window.DADOS_ALAGAMENTOS.totalBase || dados.length) + " registros \u00b7 CGE \u00b7 atualizado em " + window.DADOS_ALAGAMENTOS.geradoEm;
   } else {
     dados = [];
-    document.getElementById("subtitulo").textContent = "Base não carregada — verifique public/dados_alagamentos.js";
+    sub.textContent = "Base n\u00e3o carregada \u2014 verifique public/dados_alagamentos.js";
   }
   dias = Array.from(new Set(dados.map(function(r){ return r.data; }).filter(Boolean))).sort().reverse();
   montarSelecaoDia();
 }
 
 function bindFiltros(){
-  document.querySelectorAll(".f-sit").forEach(function(el){ el.addEventListener("change", render); });
+  document.querySelectorAll(".f-sit").forEach(function(el){
+    el.addEventListener("click", function(){
+      const s = el.getAttribute("data-sit");
+      if (sitsAtivas[s] && document.querySelectorAll('.f-sit[aria-pressed="true"]').length === 1) return; // mantem pelo menos uma
+      sitsAtivas[s] = !sitsAtivas[s];
+      el.setAttribute("aria-pressed", sitsAtivas[s] ? "true" : "false");
+      render();
+    });
+  });
   document.getElementById("f-busca").addEventListener("input", render);
   document.getElementById("f-dia").addEventListener("change", function(){ irPara(this.value); });
   document.querySelectorAll(".aba").forEach(function(el){
@@ -355,14 +499,17 @@ function bindFiltros(){
   });
   document.getElementById("btn-ontem").onclick = function(){ irPara(desloca(diaSel || hojeISO(), -1)); };
   document.getElementById("btn-prox-dia").onclick = function(){ irPara(desloca(diaSel || hojeISO(), 1)); };
-  document.getElementById("btn-hoje").onclick = function(){ irPara(hojeISO()); };
-  document.getElementById("btn-limpar").onclick = function(){
-    document.querySelectorAll(".f-sit").forEach(function(c){ c.checked = true; });
-    document.getElementById("f-busca").value = "";
-    render();
+  document.getElementById("btn-abrir").onclick = function(){
+    document.getElementById("painel").classList.add("aberto");
+    this.setAttribute("aria-expanded", "true");
+  };
+  document.getElementById("btn-fechar").onclick = function(){
+    document.getElementById("painel").classList.remove("aberto");
+    document.getElementById("btn-abrir").setAttribute("aria-expanded", "false");
   };
 }
 
+// Modulos reaproveitados (Defesa Civil, INMET, atualizacao) para o novo layout.
 /* ---------- Pontos recorrentes da Defesa Civil (GeoSampa) ---------- */
 const DADOS_DEFESA = window.PONTOS_DEFESA_CIVIL || null;
 
@@ -371,38 +518,34 @@ function raioRecorrente(n){
 }
 
 function popupDefesa(p){
-  let h = "<b>Ponto recorrente de alagamento</b>";
-  h += "<br>Registros da Defesa Civil neste local: <b>" + p.n + "</b>";
-  if (p.sub) h += "<br>Subprefeitura: " + p.sub;
-  if (p.inicio && p.fim) h += "<br>Ocorrências de " + fmtDataBR(p.inicio) + " a " + fmtDataBR(p.fim);
-  h += '<br><small>Fonte: GeoSampa — Defesa Civil / SIGRC. Base histórica com carga periódica; ' +
-       "não indica alagamento em tempo real.</small>";
-  h += '<br><a href="https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lon +
-       '" target="_blank" rel="noopener">📍 Abrir no Google Maps</a>';
+  let h = '<div class="pop-via">Ponto recorrente de alagamento</div>';
+  h += '<div class="pop-linha"><i>Registros da Defesa Civil</i><b>' + p.n + "</b></div>";
+  if (p.sub) h += '<div class="pop-linha"><i>Subprefeitura</i>' + esc(p.sub) + "</div>";
+  if (p.inicio && p.fim) h += '<div class="pop-linha"><i>Per\u00edodo</i>' + fmtDataBR(p.inicio) + " a " + fmtDataBR(p.fim) + "</div>";
+  h += '<small style="display:block;margin-top:6px;color:#5a6b7b">Base hist\u00f3rica (GeoSampa \u2014 Defesa Civil / SIGRC); n\u00e3o indica alagamento em tempo real.</small>';
+  h += '<a class="pop-acao" href="https://www.google.com/maps/search/?api=1&query=' + p.lat + "," + p.lon + '" target="_blank" rel="noopener">\ud83d\udccd Abrir no Google Maps</a>';
   return h;
 }
 
 function renderDefesa(){
   camadaDefesa.clearLayers();
   const info = document.getElementById("defesa-info");
-  const chk = document.querySelector(".f-defesa");
+  const chk = document.getElementById("f-defesa");
   if (!DADOS_DEFESA || !DADOS_DEFESA.pontos || !DADOS_DEFESA.pontos.length){
-    info.textContent = "base não disponível";
+    info.textContent = "base n\u00e3o dispon\u00edvel";
     chk.disabled = true;
     return;
   }
   info.textContent = DADOS_DEFESA.totalRegistros + " registros em " + DADOS_DEFESA.totalLocais +
-    " locais · atualizado até " + fmtDataBR(DADOS_DEFESA.atualizadoAte || "") +
-    (DADOS_DEFESA.geradoEm ? " · verificado em " + DADOS_DEFESA.geradoEm : "");
-  if (!chk.checked){ map.removeLayer(camadaDefesa); return; }
+    " locais \u00b7 at\u00e9 " + fmtDataBR(DADOS_DEFESA.atualizadoAte || "");
+  if (chk.getAttribute("aria-checked") !== "true"){ map.removeLayer(camadaDefesa); return; }
   map.addLayer(camadaDefesa);
   DADOS_DEFESA.pontos.forEach(function(p){
     L.circleMarker([p.lat, p.lon], {
-      radius: raioRecorrente(p.n),
-      color: "#0b3d62", weight: 1.5,
-      fillColor: "#1f78b4", fillOpacity: 0.35
+      radius: raioRecorrente(p.n), color: "#0b2a45", weight: 1.5,
+      fillColor: "#2f7bd6", fillOpacity: 0.35
     }).addTo(camadaDefesa).bindPopup(popupDefesa(p), { maxWidth: 300 })
-      .bindTooltip("Recorrente · " + p.n + "x" + (p.sub ? " — " + p.sub : ""), { direction: "top" });
+      .bindTooltip("Recorrente \u00b7 " + p.n + "x" + (p.sub ? " \u2014 " + esc(p.sub) : ""), { direction: "top" });
   });
 }
 
@@ -413,8 +556,7 @@ function renderAvisos(res){
   const box = document.getElementById("aviso-inmet");
   const avisos = (res && res.avisos) || [];
   if (!avisos.length){
-    box.innerHTML = '<div class="inmet-ok">✅ Sem aviso meteorológico do INMET em vigor para São Paulo' +
-      (res && res.consultadoEm ? ' <small style="display:block;color:#4b7a4e">INMET consultado ' + res.consultadoEm + "</small>" : "") + "</div>";
+    box.innerHTML = '<div class="inmet-ok">\u2705 Sem aviso meteorol\u00f3gico do INMET em vigor para S\u00e3o Paulo</div>';
     return;
   }
   const maisGrave = avisos.reduce(function(a, b){
@@ -422,27 +564,26 @@ function renderAvisos(res){
   }, avisos[0]);
   box.innerHTML = "";
   avisos.forEach(function(a, i){
-    const d = document.createElement("div");
+    const d = document.createElement("button");
+    d.type = "button";
     d.className = "inmet-item" + (i === 0 ? " aberto" : "");
-    d.style.borderLeftColor = a.cor || "#999";
-    d.style.background = i === 0 ? (a.cor ? a.cor + "14" : "#fafafa") : "#fafafa";
-    let h = "<b>" + (a.tipo || "Aviso") + " — " + (a.severidade || "") + "</b>";
-    h += "<small>" + fmtISO(a.inicio) + " a " + fmtISO(a.fim) + "</small>";
-    h += '<div class="inmet-detalhe">';
-    if (a.riscos) h += a.riscos + "<br>";
-    if (a.instrucoes && a.instrucoes.length) h += "<ul style='margin:4px 0 0 14px'>" + a.instrucoes.map(function(t){ return "<li>" + t + "</li>"; }).join("") + "</ul>";
-    h += "</div>";
+    d.setAttribute("aria-expanded", i === 0 ? "true" : "false");
+    let h = '<span class="faixa" style="background:' + (a.cor || "#f2b705") + '"></span><span style="flex:1">';
+    h += "<b>" + esc(a.tipo || "Aviso") + " \u2014 " + esc(a.severidade || "") + "</b>";
+    h += "<small>" + fmtISO(a.inicio) + " a " + fmtISO(a.fim) + " \u00b7 toque para detalhes</small>";
+    h += '<span class="detalhe">';
+    if (a.riscos) h += esc(a.riscos) + "<br>";
+    if (a.instrucoes && a.instrucoes.length) h += "<ul>" + a.instrucoes.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+    h += "</span></span>";
     d.innerHTML = h;
-    d.onclick = function(){ d.classList.toggle("aberto"); };
+    d.onclick = function(){
+      d.classList.toggle("aberto");
+      d.setAttribute("aria-expanded", d.classList.contains("aberto") ? "true" : "false");
+    };
     box.appendChild(d);
   });
-  const rodape = document.createElement("div");
-  rodape.className = "inmet-erro";
-  rodape.style.cssText = "background:#f4f8fc;color:#456;border-left-color:#8ab";
-  rodape.textContent = "INMET consultado " + (res.consultadoEm || "") + " · toque para ver detalhes";
-  box.appendChild(rodape);
-  const sub = document.getElementById("subtitulo");
-  if (sub && maisGrave) sub.textContent = sub.textContent + " · INMET: " + maisGrave.severidade;
+  const p = document.getElementById("p-inmet");
+  if (p && maisGrave) p.textContent = "INMET: " + maisGrave.severidade;
 }
 
 function fmtISO(s){
@@ -461,57 +602,51 @@ function carregarAvisos(){
     .then(function(r){ return r.json(); })
     .then(function(j){
       if (j && j.ok) renderAvisos(j);
-      else box.innerHTML = '<div class="inmet-erro">INMET indisponível' + (j && j.erro ? ": " + j.erro : "") + "</div>";
+      else box.innerHTML = '<div class="inmet-erro">INMET indispon\u00edvel' + (j && j.erro ? ": " + esc(j.erro) : "") + "</div>";
     })
     .catch(function(e){
-      box.innerHTML = '<div class="inmet-erro">Não foi possível consultar o INMET (' + e.message + ").</div>";
+      box.innerHTML = '<div class="inmet-erro">N\u00e3o foi poss\u00edvel consultar o INMET (' + esc(e.message) + ").</div>";
     });
 }
 
-/* URL do Worker que coleta na CGE e publica no GitHub.
-   Deixe vazio para esconder o botao quando nao houver backend. */
+/* ---------- URL do Worker / atualizacao ---------- */
 const API_ATUALIZAR = window.API_ATUALIZAR || "";
 
-/* Busca no CGE o dia escolhido, hoje e ontem. */
 document.getElementById("btn-atualizar").onclick = function(){
   if (!API_ATUALIZAR){
-    window.alert("Atualizacao automatica nao configurada neste site.\nUse o script atualizar.js ou configure o Worker.");
+    window.alert("Atualizacao automatica nao configurada neste site.\\nUse o script atualizar.js ou configure o Worker.");
     return;
   }
   var token = sessionStorage.getItem("tokenAtualizacao");
   if (!token){
-    token = window.prompt("Senha de atualização. A busca na CGE pode levar alguns segundos; a página será recarregada ao final.") || "";
+    token = window.prompt("Senha de atualiza\u00e7\u00e3o. A busca na CGE leva apenas alguns segundos.") || "";
     if (!token) return;
     sessionStorage.setItem("tokenAtualizacao", token);
   }
   const btn = this;
-  btn.disabled = true; btn.textContent = "Atualizando…";
-  const diaTexto = diaSel;
-  fetch(API_ATUALIZAR + "/atualizar", { method: "POST", headers: { "x-token": token, "Content-Type": "application/json" }, body: JSON.stringify({ dataInicio: diaSel, dataFim: hojeISO() }) })
+  btn.disabled = true; btn.innerHTML = "Atualizando\u2026";
+  fetch(API_ATUALIZAR + "/atualizar", { method: "POST", headers: { "x-token": token, "Content-Type": "application/json" }, body: JSON.stringify({ dataInicio: diaSel || hojeISO(), dataFim: hojeISO() }) })
     .then(function(r){
       return r.text().then(function(t){
         var j = null;
         try { j = JSON.parse(t); } catch (e) {
-          j = { erro: r.status === 200
-            ? "O servidor demorou demais para responder (" + r.status + "). Tente novamente em alguns minutos."
-            : "Servidor indisponível (HTTP " + r.status + "). Tente novamente." };
+          j = { erro: r.status === 200 ? "O servidor demorou demais para responder. Tente novamente em alguns minutos." : "Servidor indispon\u00edvel (HTTP " + r.status + ")." };
         }
         return { status: r.status, body: j || {} };
       });
     })
     .then(function(res){
-      btn.disabled = false; btn.textContent = "↻ Atualizar dados";
+      btn.disabled = false; btn.innerHTML = '<span aria-hidden="true">\u21bb</span> Atualizar dados';
       if (res.status === 200 && res.body.ok){
-        window.alert("Atualização concluída.\nPeríodo verificado: " + res.body.periodo +
-          "\nTotal na base: " + res.body.totalRegistros + " registros em " + res.body.diasComChuva + " dias de chuva.");
+        window.alert("Atualiza\u00e7\u00e3o conclu\u00edda.\\nPer\u00edodo verificado: " + res.body.periodo + "\\nTotal na base: " + res.body.totalRegistros + " registros em " + res.body.diasComChuva + " dias de chuva.");
         location.reload();
       } else {
         if (res.status === 401) sessionStorage.removeItem("tokenAtualizacao");
-        window.alert("Não foi possível atualizar:\n" + (res.body.erro || "erro " + res.status));
+        window.alert("N\u00e3o foi poss\u00edvel atualizar:\\n" + (res.body.erro || "erro " + res.status));
       }
     })
     .catch(function(e){
-      btn.disabled = false; btn.textContent = "↻ Atualizar dados";
+      btn.disabled = false; btn.innerHTML = '<span aria-hidden="true">\u21bb</span> Atualizar dados';
       window.alert("Falha ao falar com o servidor: " + e.message);
     });
 };
@@ -521,7 +656,10 @@ carregarBase();
 render();
 renderDefesa();
 carregarAvisos();
-document.querySelector(".f-defesa").addEventListener("change", renderDefesa);
+document.getElementById("f-defesa").addEventListener("click", function(){
+  this.setAttribute("aria-checked", this.getAttribute("aria-checked") === "true" ? "false" : "true");
+  renderDefesa();
+});
 </script>
 </body>
 </html>
