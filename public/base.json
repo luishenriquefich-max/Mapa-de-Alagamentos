@@ -1,5 +1,23 @@
 [
  {
+  "id": "cge-2026-12-02-1",
+  "data": "2026-12-02",
+  "horaInicio": "11:06",
+  "horaFim": "12:44",
+  "status": "inativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Leste",
+  "bairro": "Mooca",
+  "via": "Viaduto Bispa Keila Ferreira",
+  "sentido": "Ambos",
+  "referencia": "altura do n\u00ba 2",
+  "lat": -23.5606808,
+  "lon": -46.5971924,
+  "precisao": "bairro",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=02%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
   "id": "cge-2026-11-25-2",
   "data": "2026-11-25",
   "horaInicio": "19:13",
