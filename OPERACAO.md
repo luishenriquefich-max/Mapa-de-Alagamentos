@@ -34,3 +34,20 @@
 ## Contatos e credenciais
 - Token do GitHub do Worker: secret `GITHUB_TOKEN` (não revogar).
 - Senha de atualização: secret `TOKEN_ATUALIZACAO`.
+
+## Fontes testadas em 02/12/2026 (resultado real, nÃ£o teoria)
+
+| Fonte | Estado | ObservaÃ§Ã£o |
+|---|---|---|
+| CGE alagamentos | OK (em uso) | Ponto digitado por agente de trÃ¢nsito; cobre **vias principais** |
+| INMET avisos `/avisos/ativos` | OK (em uso) | Aviso para o municÃ­pio inteiro, nÃ£o por bairro |
+| INMET estaÃ§Ãµes (`apitempo`) | 401 | Exige chave gratuita; dÃ¡ chuva observada por estaÃ§Ã£o (Mirante, Interlagos) |
+| Open-Meteo | OK, sem chave | PrevisÃ£o e chuva horÃ¡ria por coordenada; resposta em ~0,4 s |
+| GeoSampa / Defesa Civil SIGRC | OK (em uso) | HistÃ³rico de ocorrÃªncias, carga mensal |
+| CEMADEN alertas | nÃ£o acessÃ­vel por mÃ¡quina | PÃ¡gina por formulÃ¡rio; sem API pÃºblica estÃ¡vel |
+| CET TrÃ¢nsito Agora | pÃ¡gina renderizada por JS | NÃ£o expÃµe alagamento; mostra condiÃ§Ã£o de via |
+| Climatempo / OpenWeather / Waze | exigem chave ou contrato | Waze responde 403 para leitura automÃ¡tica |
+| Defesa Civil SP (estado) | portal sem fonte JSON | Avisos chegam por SMS 40199 e app |
+
+**ConclusÃ£o:** o gargalo nÃ£o Ã© a falta de fonte, Ã© a **latÃªncia de publicaÃ§Ã£o**. Para "saber na hora", o caminho Ã© usar chuva observada (Open-Meteo / INMET) para antecipar onde o CGE deve registrar ponto em 20â€“40 min, marcando essas localidades como **previsÃ£o**, nunca como **alagamento confirmado**.
+
