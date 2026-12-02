@@ -274,6 +274,16 @@ function fmtData(r){
   const h = r.horaInicio ? (" · " + r.horaInicio + (r.horaFim ? "–" + r.horaFim : "")) : "";
   return fmtDataBR(r.data) + h;
 }
+/* Local do ponto em linguagem natural: "Lapa · Av. Marq. de São Vicente · sent. Bairro/Centro" */
+function localCurto(r){
+  const partes = [];
+  if (r.bairro) partes.push(r.bairro);
+  if (r.referencia) partes.push(r.referencia);
+  if (r.zona) partes.push(r.zona);
+  let s = partes.join(" · ");
+  if (r.sentido && r.sentido !== "Único" && r.sentido !== "Não Informado") s += " · sent. " + r.sentido;
+  return s;
+}
 function hojeISO(){
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
 }
@@ -442,7 +452,7 @@ function render(){
     if (r.status === "ativo") tags += '<span class="badge" style="background:#7d4bc4">Ativo</span>';
     d.innerHTML = '<div class="tags">' + tags + "</div>" +
       '<div class="via">' + esc(r.via || "—") + "</div>" +
-      '<div class="meta">' + esc(fmtData(r)) + " · " + esc(r.bairro || "") + (r.zona ? " (" + esc(r.zona) + ")" : "") + "</div>";
+      '<div class="meta">' + esc(fmtData(r)) + " · " + esc(localCurto(r)) + "</div>";
     d.onclick = function(){
       const mk = marcadores[r.id];
       if (mk){
