@@ -517,25 +517,34 @@ function normalizaSentido(s) {
 /* TEXTOS-FIM */
 
 /* ---------- coleta ---------- */
-// Desfaz o escape literal de acentos ("Pra\u00e7a" -> "Praça").
+// Desfaz escape literal de acentos (texto com \u00e7 volta a ser 'ç').
 function desescapaUnicode(txt) {
   return String(txt).replace(/\\u([0-9a-fA-F]{4})/g, (m, h) =>
     String.fromCharCode(parseInt(h, 16)));
 }
 
-// A CGE responde UTF-8 mas nem sempre informa o charset; nesse caso o runtime
-// do Worker decodifica como latin-1 e "Praça" vira "PraÃ§a". Aqui os bytes sao
-// lidos explicitamente como UTF-8.
-// Serializa JSON deixando todo caractere fora do ASCII como escape \\uXXXX.
-// Sem isso o corpo do request ao GitHub pode chegar corrompido (ex.: "ç" -> "Ã§").
+// A CGE responde UTF-8 mas nem sempre informa o charset; sem isso o runtime do
+// Worker decodifica como latin-1 e 'Praça' vira 'PraÃ§a'. Aqui os bytes sao lidos
+// explicitamente como UTF-8.
+// Serializa JSON com escape SIMPLES (\uXXXX): o JSON continua valido e o
+// arquivo gravado nao recebe \u00c3\u00a7 literal (mojibake duplo).
 function escapaUnicode(s) {
-  return String(s).replace(/[^\x00-\x7f]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
+  return String(s).replace(/[^\x00-\x7f]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
 }
 function jsonEscapado(obj, espa) {
   return escapaUnicode(JSON.stringify(obj, null, espa));
 }
 
-const VERSAO_WORKER = '2026-12-02T08:15Z';
+// Desfaz mojibake duplo: texto gravado como UTF-8 lido em latin-1 ("PraÃ§a" -> "Praça").
+function consertaMojibake(txt) {
+  const um = String(txt);
+  if (!/[\u00c3\u00c2][\u0080-\u00bf]/.test(um)) return um;
+  const bytes = [];
+  for (let i = 0; i < um.length; i++) bytes.push(um.charCodeAt(i) & 0xff);
+  const dec = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
+  return dec.indexOf("\ufffd") >= 0 ? um : dec;
+}
+const VERSAO_WORKER = '2026-12-02T18:00Z';
 
 async function buscarTexto(url) {
   const r = await fetch(url, {
@@ -590,7 +599,7 @@ async function atualizar(env, dias, normalizaSub, datasExatas) {
   const datas = Array.isArray(datasExatas) && datasExatas.length ? datasExatas : datasBR(dias);
 
   // base e cache hospedados no proprio repositorio (o Worker nao tem disco)
-  const baseAtual = await ghGet(env, "public/base.json");
+  const baseAtual = await ghGet(env, "base.json");
   const base = baseAtual ? JSON.parse(atob(baseAtual.content.replace(/\n/g, ""))) : [];
   const cacheAtual = await ghGet(env, "geocache.json");
   const cache = cacheAtual ? JSON.parse(atob(cacheAtual.content.replace(/\n/g, ""))) : {};
@@ -627,6 +636,13 @@ async function atualizar(env, dias, normalizaSub, datasExatas) {
     novos.push(...registros);
   }
 
+  // mojibake duplo em registros antigos ("PraÃ§a" -> "Praça") antes de mesclar
+  for (const r of base) {
+    for (const k of ["via", "bairro", "referencia", "sentido"]) {
+      if (r[k] && /[\u00c3\u00c2][\u0080-\u00bf]/.test(r[k])) r[k] = consertaMojibake(r[k]);
+    }
+  }
+  // a base pode conter duplicatas antigas: a chave unica resolve na mescla
   const mapa = new Map(base.map((r) => [chaveUnica(r), r]));
   let inseridos = 0, atualizados = 0;
   for (const r of novos) {
@@ -657,13 +673,13 @@ async function atualizar(env, dias, normalizaSub, datasExatas) {
   try {
     infoCommit = await ghCommitArquivos(env, [
       { caminho: "public/dados_alagamentos.js", conteudo: escapaUnicode(dadosJs) },
-      { caminho: "public/base.json", conteudo: jsonEscapado(baseFinal, 1) }
+      { caminho: "base.json", conteudo: jsonEscapado(baseFinal, 1) }
     ], msg);
   } catch (e) {
     // fallback: se a API Git falhar, grava arquivo por arquivo (comportamento antigo)
     log.push("commit unico falhou (" + e.message + "); usando gravacao arquivo-a-arquivo");
     await ghPut(env, "public/dados_alagamentos.js", escapaUnicode(dadosJs), msg);
-    await ghPut(env, "public/base.json", jsonEscapado(baseFinal, 1), "Base: " + msg);
+    await ghPut(env, "base.json", jsonEscapado(baseFinal, 1), "Base: " + msg);
   }
 
   // O cache de geocodificacao so e gravado quando mudou, e DEPOIS da base.
@@ -932,7 +948,7 @@ export default {
 
       // status da base
       if (url.pathname === "/" || url.pathname === "/status") {
-        const baseArq = await ghGet(env, "public/base.json");
+        const baseArq = await ghGet(env, "base.json");
         let total = 0, dias = 0;
         if (baseArq) {
           const b = JSON.parse(atob(baseArq.content.replace(/\n/g, "")));
