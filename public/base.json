@@ -14,7 +14,7 @@
   "lat": -23.5191249,
   "lon": -46.6745914,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de S\u00e3o Paulo",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=25%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -32,7 +32,7 @@
   "lat": -23.5367154,
   "lon": -46.4540986,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de S\u00e3o Paulo",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=25%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -47,10 +47,10 @@
   "via": "Av. Dra. Ruth Cardoso",
   "sentido": "Interlagos/Castelo",
   "referencia": "Pra\u00e7a Arcip. Anselmo de Oliveira",
-  "lat": -23.5625566,
-  "lon": -46.7042235,
+  "lat": -23.5695088,
+  "lon": -46.7014711,
   "precisao": "via+bairro",
-  "fonte": "CGE / Prefeitura de S\u00e3o Paulo",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=25%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -68,7 +68,7 @@
   "lat": -23.5191249,
   "lon": -46.6745914,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de S\u00e3o Paulo",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=25%2F11%2F2026&enviaBusca=Buscar"
  },
  {
@@ -86,7 +86,7 @@
   "lat": -23.6088055,
   "lon": -46.6978073,
   "precisao": "via",
-  "fonte": "CGE / Prefeitura de S\u00e3o Paulo",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=25%2F11%2F2026&enviaBusca=Buscar"
  },
  {
