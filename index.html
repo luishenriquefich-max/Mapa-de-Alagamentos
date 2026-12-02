@@ -4,11 +4,11 @@
   <base href="/Mapa-de-Alagamentos/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
-<meta name="description" content="Mapa de alagamentos de S\u00e3o Paulo com registro hist\u00f3rico dos pontos informados pela CGE, por dia de chuva, e avisos do INMET.">
+<meta name="description" content="Mapa de alagamentos de São Paulo com registro histórico dos pontos informados pela CGE, por dia de chuva, e avisos do INMET.">
 <meta name="theme-color" content="#0b2a45">
-<title>Mapa de Alagamentos \u2014 S\u00e3o Paulo (CGE)</title>
+<title>Mapa de Alagamentos — São Paulo (CGE)</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>\ud83c\udf0a</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>">
 <style>
 :root{
   --azul:#0b2a45; --azul2:#12395c; --azul3:#1c4f7c;
@@ -36,7 +36,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 #topo h1 small{display:block;font-size:11.5px;font-weight:400;opacity:.78;margin-top:2px;letter-spacing:.2px}
 #btn-fechar{margin-left:auto;display:none;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.14);font-size:13px}
 
-/* faixa de situa\u00e7\u00e3o */
+/* faixa de situação */
 .situacao{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
 .situacao .kpi{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 10px}
 .situacao .kpi b{display:block;font-size:20px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -128,7 +128,7 @@ main{flex:1;position:relative;min-width:0}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
 #legenda .quad{width:10px;height:10px;border-radius:3px;flex:none}
 
-/* p\u00edlulas sobre o mapa */
+/* pílulas sobre o mapa */
 #resumo-mapa{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:1000;display:flex;gap:8px;pointer-events:none}
 #resumo-mapa .p{background:rgba(255,255,255,.96);border-radius:999px;padding:7px 14px;font-size:12px;box-shadow:var(--sombra);color:#33465a;white-space:nowrap}
 #resumo-mapa b{color:var(--texto)}
@@ -167,69 +167,69 @@ main{flex:1;position:relative;min-width:0}
 </head>
 <body>
 <div id="app">
- <div id="btn-abrir" role="button" tabindex="0" aria-controls="painel" aria-expanded="false">\u2630 Filtros e lista</div>
+ <div id="btn-abrir" role="button" tabindex="0" aria-controls="painel" aria-expanded="false">☰ Filtros e lista</div>
  <aside id="painel" aria-label="Filtros e lista de pontos">
   <header id="topo">
    <div class="marca">
-     <div class="ico" aria-hidden="true">\ud83c\udf0a</div>
-     <h1>Alagamentos \u00b7 S\u00e3o Paulo<small id="subtitulo">Carregando base\u2026</small></h1>
-     <button id="btn-fechar" aria-label="Fechar painel">\u2715</button>
+     <div class="ico" aria-hidden="true">🌊</div>
+     <h1>Alagamentos · São Paulo<small id="subtitulo">Carregando base…</small></h1>
+     <button id="btn-fechar" aria-label="Fechar painel">✕</button>
    </div>
-   <div class="situacao" role="group" aria-label="Situa\u00e7\u00e3o do dia no mapa">
-     <div class="kpi alerta"><b id="kpi-total">\u2013</b><span>no mapa</span></div>
-     <div class="kpi"><b id="kpi-intrans">\u2013</b><span>intransit.</span></div>
-     <div class="kpi"><b id="kpi-trans">\u2013</b><span>transit\u00e1veis</span></div>
+   <div class="situacao" role="group" aria-label="Situação do dia no mapa">
+     <div class="kpi alerta"><b id="kpi-total">–</b><span>no mapa</span></div>
+     <div class="kpi"><b id="kpi-intrans">–</b><span>intransit.</span></div>
+     <div class="kpi"><b id="kpi-trans">–</b><span>transitáveis</span></div>
    </div>
-   <div id="aviso-inmet" aria-live="polite"><div class="inmet-erro">Consultando avisos do INMET\u2026</div></div>
+   <div id="aviso-inmet" aria-live="polite"><div class="inmet-erro">Consultando avisos do INMET…</div></div>
   </header>
   <div id="corpo">
    <div class="bloco">
     <h2>Dia no mapa</h2>
     <div class="dia-nav">
-     <button class="seta" id="btn-ontem" title="Dia anterior" aria-label="Dia anterior">\u2039</button>
+     <button class="seta" id="btn-ontem" title="Dia anterior" aria-label="Dia anterior">‹</button>
      <select id="f-dia" aria-label="Escolher o dia"></select>
-     <button class="seta" id="btn-prox-dia" title="Pr\u00f3ximo dia" aria-label="Pr\u00f3ximo dia">\u203a</button>
+     <button class="seta" id="btn-prox-dia" title="Próximo dia" aria-label="Próximo dia">›</button>
     </div>
     <div class="chips" id="chips-dias" aria-label="Dias recentes"></div>
    </div>
 
    <div class="bloco">
     <h2>Filtros</h2>
-    <div class="seg" role="group" aria-label="Situa\u00e7\u00e3o do ponto">
-     <button class="f-sit" data-sit="intransitavel" aria-pressed="true">Intransit\u00e1vel</button>
-     <button class="f-sit" data-sit="transitavel" aria-pressed="true">Transit\u00e1vel</button>
+    <div class="seg" role="group" aria-label="Situação do ponto">
+     <button class="f-sit" data-sit="intransitavel" aria-pressed="true">Intransitável</button>
+     <button class="f-sit" data-sit="transitavel" aria-pressed="true">Transitável</button>
     </div>
     <div class="busca">
-     <span class="lupa" aria-hidden="true">\u2315</span>
-     <input type="search" id="f-busca" placeholder="Via, bairro, zona ou refer\u00eancia" aria-label="Buscar por via, bairro, zona ou refer\u00eancia">
+     <span class="lupa" aria-hidden="true">⌕</span>
+     <input type="search" id="f-busca" placeholder="Via, bairro, zona ou referência" aria-label="Buscar por via, bairro, zona ou referência">
     </div>
     <button class="toggle" id="f-defesa" role="switch" aria-checked="false">
       <span class="pastilha" aria-hidden="true"></span>
-      <span>Pontos recorrentes (Defesa Civil)<small id="defesa-info">carregando\u2026</small></span>
+      <span>Pontos recorrentes (Defesa Civil)<small id="defesa-info">carregando…</small></span>
     </button>
-    <button id="btn-atualizar"><span aria-hidden="true">\u21bb</span> Atualizar dados</button>
+    <button id="btn-atualizar"><span aria-hidden="true">↻</span> Atualizar dados</button>
     <div class="dica">Busca no CGE o dia escolhido, hoje e ontem.</div>
    </div>
 
    <div id="abas" role="tablist" aria-label="Listas">
     <button class="aba" role="tab" data-aba="dia" aria-selected="true">Dia no mapa</button>
-    <button class="aba" role="tab" data-aba="historico" aria-selected="false">Hist\u00f3rico<span id="aba-hist-n"></span></button>
+    <button class="aba" role="tab" data-aba="historico" aria-selected="false">Histórico<span id="aba-hist-n"></span></button>
    </div>
    <div id="stats" aria-live="polite"></div>
    <div id="lista"></div>
-   <div id="rodape">Fonte: <a href="https://www.cgesp.org/v3/alagamentos.jsp" target="_blank" rel="noopener">CGE / Prefeitura de S\u00e3o Paulo</a> \u00b7 coordenadas por geocodifica\u00e7\u00e3o OpenStreetMap; locais sem endere\u00e7o exato usam o centro do bairro.</div>
+   <div id="rodape">Fonte: <a href="https://www.cgesp.org/v3/alagamentos.jsp" target="_blank" rel="noopener">CGE / Prefeitura de São Paulo</a> · coordenadas por geocodificação OpenStreetMap; locais sem endereço exato usam o centro do bairro.</div>
   </div>
  </aside>
  <main>
-  <div id="mapa" role="application" aria-label="Mapa de alagamentos de S\u00e3o Paulo"></div>
+  <div id="mapa" role="application" aria-label="Mapa de alagamentos de São Paulo"></div>
   <div id="resumo-mapa">
-   <div class="p" id="p-dia" aria-hidden="true">\u2013</div>
+   <div class="p" id="p-dia" aria-hidden="true">–</div>
    <div class="p" id="p-inmet" aria-hidden="true"></div>
   </div>
   <div id="legenda">
-   <b>Situa\u00e7\u00e3o</b>
-   <div class="linha"><span class="dot" style="background:#d64545"></span> Intransit\u00e1vel</div>
-   <div class="linha"><span class="dot" style="background:#e08a2e"></span> Transit\u00e1vel</div>
+   <b>Situação</b>
+   <div class="linha"><span class="dot" style="background:#d64545"></span> Intransitável</div>
+   <div class="linha"><span class="dot" style="background:#e08a2e"></span> Transitável</div>
    <div class="linha"><span class="dot" style="background:#7d4bc4;box-shadow:0 0 0 2px #e2d4f7"></span> Ativo agora</div>
    <div class="linha"><span class="quad" style="background:rgba(47,123,214,.35);border:1.5px solid #0b2a45"></span> Recorrente (Defesa Civil)</div>
   </div>
@@ -240,22 +240,22 @@ main{flex:1;position:relative;min-width:0}
 <script src="public/pontos_defesa_civil.js" onerror="window.PONTOS_DEFESA_CIVIL=null"></script>
 <script src="public/config.js"></script>
 <script>
-/* ================= APLICA\u00c7\u00c3O ================= */
+/* ================= APLICAÇÃO ================= */
 const CORES = { intransitavel: "#d64545", transitavel: "#e08a2e" };
-const SIT_LABEL = { intransitavel: "Intransit\u00e1vel", transitavel: "Transit\u00e1vel" };
+const SIT_LABEL = { intransitavel: "Intransitável", transitavel: "Transitável" };
 const COR_HEX = { intransitavel: "#d64545", transitavel: "#e08a2e", outro: "#8aa3b8" };
 
 const map = L.map("mapa", { zoomControl: false, maxZoom: 19 }).setView([-23.5505, -46.6333], 11);
 L.control.zoom({ position: "topright" }).addTo(map);
-const ATTR_ESRI_IMG = "Imagens &copy; Esri \u2014 Esri, Maxar, Earthstar Geographics";
-const ATTR_ESRI_MAP = "Tiles &copy; Esri \u2014 Esri, Maxar, Earthstar Geographics";
+const ATTR_ESRI_IMG = "Imagens &copy; Esri — Esri, Maxar, Earthstar Geographics";
+const ATTR_ESRI_MAP = "Tiles &copy; Esri — Esri, Maxar, Earthstar Geographics";
 const baseRuas = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: ATTR_ESRI_MAP }).addTo(map);
 const baseSatelite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: ATTR_ESRI_IMG });
 const baseHibrido = L.layerGroup([
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: ATTR_ESRI_IMG }),
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 })
 ]);
-L.control.layers({ "Ruas": baseRuas, "Sat\u00e9lite": baseSatelite, "Sat\u00e9lite + ruas": baseHibrido }, null, { position: "topright", collapsed: true }).addTo(map);
+L.control.layers({ "Ruas": baseRuas, "Satélite": baseSatelite, "Satélite + ruas": baseHibrido }, null, { position: "topright", collapsed: true }).addTo(map);
 L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
 const camada = L.layerGroup().addTo(map);
 const camadaDefesa = L.layerGroup();
@@ -271,7 +271,7 @@ function fmtDataBR(iso){
   return p.length === 3 ? (p[2] + "/" + p[1] + "/" + p[0]) : (iso || "");
 }
 function fmtData(r){
-  const h = r.horaInicio ? (" \u00b7 " + r.horaInicio + (r.horaFim ? "\u2013" + r.horaFim : "")) : "";
+  const h = r.horaInicio ? (" · " + r.horaInicio + (r.horaFim ? "–" + r.horaFim : "")) : "";
   return fmtDataBR(r.data) + h;
 }
 function hojeISO(){
@@ -281,7 +281,7 @@ function diaLongo(iso){
   const p = (iso || "").split("-");
   if (p.length !== 3) return iso || "";
   const d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
-  const ds = ["domingo", "segunda-feira", "ter\u00e7a-feira", "quarta-feira", "quinta-feira", "sexta-feira", "s\u00e1bado"];
+  const ds = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
   return ds[d.getUTCDay()] + ", " + fmtDataBR(iso);
 }
 function diaCurto(iso){
@@ -295,16 +295,16 @@ function popupHTML(r){
   let h = '<div class="pop-via">' + esc(r.via || "Ponto de alagamento") + "</div>";
   h += '<div class="pop-meta">' + badge(r.situacao) + (r.status === "ativo" ? ' <span class="badge" style="background:#7d4bc4">Ativo agora</span>' : "") + "</div>";
   h += '<div class="pop-linha"><i>Quando</i>' + esc(fmtData(r)) + "</div>";
-  const local = esc(r.bairro || "") + (r.zona ? " \u2014 " + esc(r.zona) : "");
+  const local = esc(r.bairro || "") + (r.zona ? " — " + esc(r.zona) : "");
   if (local) h += '<div class="pop-linha"><i>Bairro</i>' + local + "</div>";
   if (r.sentido) h += '<div class="pop-linha"><i>Sentido</i>' + esc(r.sentido) + "</div>";
-  if (r.referencia) h += '<div class="pop-linha"><i>Refer\u00eancia</i>' + esc(r.referencia) + "</div>";
-  if (r.precisao === "bairro") h += '<small style="display:block;margin-top:6px;color:#8a5a00">\u26a0 Localiza\u00e7\u00e3o aproximada (centro do bairro)</small>';
-  if (r.lat != null && r.lon != null) h += '<a class="pop-acao" href="https://www.google.com/maps/search/?api=1&query=' + r.lat + "," + r.lon + '" target="_blank" rel="noopener">\ud83d\udccd Abrir no Google Maps</a>';
+  if (r.referencia) h += '<div class="pop-linha"><i>Referência</i>' + esc(r.referencia) + "</div>";
+  if (r.precisao === "bairro") h += '<small style="display:block;margin-top:6px;color:#8a5a00">⚠ Localização aproximada (centro do bairro)</small>';
+  if (r.lat != null && r.lon != null) h += '<a class="pop-acao" href="https://www.google.com/maps/search/?api=1&query=' + r.lat + "," + r.lon + '" target="_blank" rel="noopener">📍 Abrir no Google Maps</a>';
   return h;
 }
 
-/* ---------- sele\u00e7\u00e3o por dia ---------- */
+/* ---------- seleção por dia ---------- */
 let diaSel = null;
 let abaSel = "dia";
 let dias = [];
@@ -340,7 +340,7 @@ function renderChips(){
   datasDisponiveis().slice(0, 5).forEach(function(d){
     const b = document.createElement("button");
     b.type = "button";
-    b.textContent = diaCurto(d) + " \u00b7 " + contarDia(d);
+    b.textContent = diaCurto(d) + " · " + contarDia(d);
     b.setAttribute("aria-pressed", d === diaSel ? "true" : "false");
     if (d === diaSel) b.className = "sel";
     b.onclick = function(){ irPara(d); };
@@ -354,7 +354,7 @@ function renderAbas(){
     el.setAttribute("aria-selected", on ? "true" : "false");
   });
 }
-/* O numero da aba "Hist\u00f3rico" fica em um span pr\u00f3prio (render n\u00e3o deve reescrever o bot\u00e3o). */
+/* O numero da aba "Histórico" fica em um span próprio (render não deve reescrever o botão). */
 function atualizaAbaHist(){
   const el = document.getElementById("aba-hist-n");
   if (el && el.textContent !== "(" + dias.length + ")") el.textContent = "(" + dias.length + ")";
@@ -363,7 +363,7 @@ function atualizaAbasTexto(){
   const a = document.querySelector('.aba[data-aba="dia"]');
   const b = document.querySelector('.aba[data-aba="historico"]');
   if (a && a.childNodes[0] && a.childNodes[0].nodeType === 3 && a.childNodes[0].nodeValue !== "Dia no mapa") a.childNodes[0].nodeValue = "Dia no mapa";
-  if (b && b.childNodes[0] && b.childNodes[0].nodeType === 3 && b.childNodes[0].nodeValue !== "Hist\u00f3rico") b.childNodes[0].nodeValue = "Hist\u00f3rico";
+  if (b && b.childNodes[0] && b.childNodes[0].nodeType === 3 && b.childNodes[0].nodeValue !== "Histórico") b.childNodes[0].nodeValue = "Histórico";
   atualizaAbaHist();
 }
 
@@ -372,7 +372,7 @@ function atualizaResumo(rs){
   document.getElementById("kpi-total").textContent = rs.length;
   document.getElementById("kpi-intrans").textContent = intrans;
   document.getElementById("kpi-trans").textContent = rs.length - intrans;
-  document.getElementById("p-dia").innerHTML = "<b>" + esc(diaLongo(diaSel)) + "</b> \u00b7 " + rs.length + " ponto(s)";
+  document.getElementById("p-dia").innerHTML = "<b>" + esc(diaLongo(diaSel)) + "</b> · " + rs.length + " ponto(s)";
 }
 
 function render(){
@@ -384,7 +384,7 @@ function render(){
   const c = function(rs, i){ return rs.filter(function(r){ return r.situacao === i; }).length; };
 
   if (abaSel === "historico"){
-    document.getElementById("stats").innerHTML = dados.length + " registros em <b>" + dias.length + "</b> dias de chuva. Toque em um dia para v\u00ea-lo no mapa.";
+    document.getElementById("stats").innerHTML = dados.length + " registros em <b>" + dias.length + "</b> dias de chuva. Toque em um dia para vê-lo no mapa.";
     const lista = document.getElementById("lista");
     lista.innerHTML = "";
     dias.forEach(function(d){
@@ -393,8 +393,8 @@ function render(){
       item.type = "button";
       item.className = "card dia-item" + (d === diaSel ? " ativo" : "");
       item.innerHTML = '<div class="diaNome">' + esc(diaLongo(d)) + '</div><div class="meta">' + rs.length + " ponto(s)" +
-        (c(rs, "intransitavel") ? " \u00b7 " + c(rs, "intransitavel") + " intransit\u00e1vel(is)" : "") +
-        ' \u00b7 <span class="ir">ver no mapa \u2192</span></div>';
+        (c(rs, "intransitavel") ? " · " + c(rs, "intransitavel") + " intransitável(is)" : "") +
+        ' · <span class="ir">ver no mapa →</span></div>';
       item.onclick = function(){ irPara(d); };
       lista.appendChild(item);
     });
@@ -416,11 +416,11 @@ function render(){
       className: ativo ? "marcador-ativo" : ""
     }).addTo(camada);
     m.bindPopup(popupHTML(r), { maxWidth: 300 });
-    m.bindTooltip(esc(r.via || "") + (r.bairro ? " \u2014 " + esc(r.bairro) : ""), { direction: "top" });
+    m.bindTooltip(esc(r.via || "") + (r.bairro ? " — " + esc(r.bairro) : ""), { direction: "top" });
     marcadores[r.id] = m;
   });
 
-  document.getElementById("stats").innerHTML = "<b>" + rs.length + "</b> ponto(s) \u00b7 Intransit\u00e1veis " + c(rs, "intransitavel") + " \u00b7 Transit\u00e1veis " + c(rs, "transitavel");
+  document.getElementById("stats").innerHTML = "<b>" + rs.length + "</b> ponto(s) · Intransitáveis " + c(rs, "intransitavel") + " · Transitáveis " + c(rs, "transitavel");
   atualizaResumo(rs);
 
   const lista = document.getElementById("lista");
@@ -441,8 +441,8 @@ function render(){
     let tags = badge(r.situacao);
     if (r.status === "ativo") tags += '<span class="badge" style="background:#7d4bc4">Ativo</span>';
     d.innerHTML = '<div class="tags">' + tags + "</div>" +
-      '<div class="via">' + esc(r.via || "\u2014") + "</div>" +
-      '<div class="meta">' + esc(fmtData(r)) + " \u00b7 " + esc(r.bairro || "") + (r.zona ? " (" + esc(r.zona) + ")" : "") + "</div>";
+      '<div class="via">' + esc(r.via || "—") + "</div>" +
+      '<div class="meta">' + esc(fmtData(r)) + " · " + esc(r.bairro || "") + (r.zona ? " (" + esc(r.zona) + ")" : "") + "</div>";
     d.onclick = function(){
       const mk = marcadores[r.id];
       if (mk){
@@ -473,7 +473,7 @@ function montarSelecaoDia(manter){
     const n = contarDia(d);
     const o = document.createElement("option");
     o.value = d;
-    o.textContent = diaLongo(d) + (d === hoje ? " \u00b7 hoje" : "") + (n ? " \u00b7 " + n + " ponto(s)" : " \u00b7 sem registro");
+    o.textContent = diaLongo(d) + (d === hoje ? " · hoje" : "") + (n ? " · " + n + " ponto(s)" : " · sem registro");
     sel.appendChild(o);
   });
   if (manter && datas.indexOf(manter) !== -1) diaSel = manter;
@@ -485,10 +485,10 @@ function carregarBase(){
   const sub = document.getElementById("subtitulo");
   if (window.DADOS_ALAGAMENTOS && window.DADOS_ALAGAMENTOS.registros && window.DADOS_ALAGAMENTOS.registros.length){
     dados = window.DADOS_ALAGAMENTOS.registros.slice();
-    sub.textContent = (window.DADOS_ALAGAMENTOS.totalBase || dados.length) + " registros \u00b7 CGE \u00b7 atualizado em " + window.DADOS_ALAGAMENTOS.geradoEm;
+    sub.textContent = (window.DADOS_ALAGAMENTOS.totalBase || dados.length) + " registros · CGE · atualizado em " + window.DADOS_ALAGAMENTOS.geradoEm;
   } else {
     dados = [];
-    sub.textContent = "Base n\u00e3o carregada \u2014 verifique public/dados_alagamentos.js";
+    sub.textContent = "Base não carregada — verifique public/dados_alagamentos.js";
   }
   dias = Array.from(new Set(dados.map(function(r){ return r.data; }).filter(Boolean))).sort().reverse();
   montarSelecaoDia();
@@ -533,9 +533,9 @@ function popupDefesa(p){
   let h = '<div class="pop-via">Ponto recorrente de alagamento</div>';
   h += '<div class="pop-linha"><i>Registros da Defesa Civil</i><b>' + p.n + "</b></div>";
   if (p.sub) h += '<div class="pop-linha"><i>Subprefeitura</i>' + esc(p.sub) + "</div>";
-  if (p.inicio && p.fim) h += '<div class="pop-linha"><i>Per\u00edodo</i>' + fmtDataBR(p.inicio) + " a " + fmtDataBR(p.fim) + "</div>";
-  h += '<small style="display:block;margin-top:6px;color:#5a6b7b">Base hist\u00f3rica (GeoSampa \u2014 Defesa Civil / SIGRC); n\u00e3o indica alagamento em tempo real.</small>';
-  h += '<a class="pop-acao" href="https://www.google.com/maps/search/?api=1&query=' + p.lat + "," + p.lon + '" target="_blank" rel="noopener">\ud83d\udccd Abrir no Google Maps</a>';
+  if (p.inicio && p.fim) h += '<div class="pop-linha"><i>Período</i>' + fmtDataBR(p.inicio) + " a " + fmtDataBR(p.fim) + "</div>";
+  h += '<small style="display:block;margin-top:6px;color:#5a6b7b">Base histórica (GeoSampa — Defesa Civil / SIGRC); não indica alagamento em tempo real.</small>';
+  h += '<a class="pop-acao" href="https://www.google.com/maps/search/?api=1&query=' + p.lat + "," + p.lon + '" target="_blank" rel="noopener">📍 Abrir no Google Maps</a>';
   return h;
 }
 
@@ -544,12 +544,12 @@ function renderDefesa(){
   const info = document.getElementById("defesa-info");
   const chk = document.getElementById("f-defesa");
   if (!DADOS_DEFESA || !DADOS_DEFESA.pontos || !DADOS_DEFESA.pontos.length){
-    info.textContent = "base n\u00e3o dispon\u00edvel";
+    info.textContent = "base não disponível";
     chk.disabled = true;
     return;
   }
   info.textContent = DADOS_DEFESA.totalRegistros + " registros em " + DADOS_DEFESA.totalLocais +
-    " locais \u00b7 at\u00e9 " + fmtDataBR(DADOS_DEFESA.atualizadoAte || "");
+    " locais · até " + fmtDataBR(DADOS_DEFESA.atualizadoAte || "");
   if (chk.getAttribute("aria-checked") !== "true"){ map.removeLayer(camadaDefesa); return; }
   map.addLayer(camadaDefesa);
   DADOS_DEFESA.pontos.forEach(function(p){
@@ -557,7 +557,7 @@ function renderDefesa(){
       radius: raioRecorrente(p.n), color: "#0b2a45", weight: 1.5,
       fillColor: "#2f7bd6", fillOpacity: 0.35
     }).addTo(camadaDefesa).bindPopup(popupDefesa(p), { maxWidth: 300 })
-      .bindTooltip("Recorrente \u00b7 " + p.n + "x" + (p.sub ? " \u2014 " + esc(p.sub) : ""), { direction: "top" });
+      .bindTooltip("Recorrente · " + p.n + "x" + (p.sub ? " — " + esc(p.sub) : ""), { direction: "top" });
   });
 }
 
@@ -568,7 +568,7 @@ function renderAvisos(res){
   const box = document.getElementById("aviso-inmet");
   const avisos = (res && res.avisos) || [];
   if (!avisos.length){
-    box.innerHTML = '<div class="inmet-ok">\u2705 Sem aviso meteorol\u00f3gico do INMET em vigor para S\u00e3o Paulo</div>';
+    box.innerHTML = '<div class="inmet-ok">✅ Sem aviso meteorológico do INMET em vigor para São Paulo</div>';
     return;
   }
   const maisGrave = avisos.reduce(function(a, b){
@@ -581,8 +581,8 @@ function renderAvisos(res){
     d.className = "inmet-item" + (i === 0 ? " aberto" : "");
     d.setAttribute("aria-expanded", i === 0 ? "true" : "false");
     let h = '<span class="faixa" style="background:' + (a.cor || "#f2b705") + '"></span><span style="flex:1">';
-    h += "<b>" + esc(a.tipo || "Aviso") + " \u2014 " + esc(a.severidade || "") + "</b>";
-    h += "<small>" + fmtISO(a.inicio) + " a " + fmtISO(a.fim) + " \u00b7 toque para detalhes</small>";
+    h += "<b>" + esc(a.tipo || "Aviso") + " — " + esc(a.severidade || "") + "</b>";
+    h += "<small>" + fmtISO(a.inicio) + " a " + fmtISO(a.fim) + " · toque para detalhes</small>";
     h += '<span class="detalhe">';
     if (a.riscos) h += esc(a.riscos) + "<br>";
     if (a.instrucoes && a.instrucoes.length) h += "<ul>" + a.instrucoes.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
@@ -614,10 +614,10 @@ function carregarAvisos(){
     .then(function(r){ return r.json(); })
     .then(function(j){
       if (j && j.ok) renderAvisos(j);
-      else box.innerHTML = '<div class="inmet-erro">INMET indispon\u00edvel' + (j && j.erro ? ": " + esc(j.erro) : "") + "</div>";
+      else box.innerHTML = '<div class="inmet-erro">INMET indisponível' + (j && j.erro ? ": " + esc(j.erro) : "") + "</div>";
     })
     .catch(function(e){
-      box.innerHTML = '<div class="inmet-erro">N\u00e3o foi poss\u00edvel consultar o INMET (' + esc(e.message) + ").</div>";
+      box.innerHTML = '<div class="inmet-erro">Não foi possível consultar o INMET (' + esc(e.message) + ").</div>";
     });
 }
 
@@ -631,34 +631,34 @@ document.getElementById("btn-atualizar").onclick = function(){
   }
   var token = sessionStorage.getItem("tokenAtualizacao");
   if (!token){
-    token = window.prompt("Senha de atualiza\u00e7\u00e3o. A busca na CGE leva apenas alguns segundos.") || "";
+    token = window.prompt("Senha de atualização. A busca na CGE leva apenas alguns segundos.") || "";
     if (!token) return;
     sessionStorage.setItem("tokenAtualizacao", token);
   }
   const btn = this;
-  btn.disabled = true; btn.innerHTML = "Atualizando\u2026";
+  btn.disabled = true; btn.innerHTML = "Atualizando…";
   fetch(API_ATUALIZAR + "/atualizar", { method: "POST", headers: { "x-token": token, "Content-Type": "application/json" }, body: JSON.stringify({ dataInicio: diaSel || hojeISO(), dataFim: hojeISO() }) })
     .then(function(r){
       return r.text().then(function(t){
         var j = null;
         try { j = JSON.parse(t); } catch (e) {
-          j = { erro: r.status === 200 ? "O servidor demorou demais para responder. Tente novamente em alguns minutos." : "Servidor indispon\u00edvel (HTTP " + r.status + ")." };
+          j = { erro: r.status === 200 ? "O servidor demorou demais para responder. Tente novamente em alguns minutos." : "Servidor indisponível (HTTP " + r.status + ")." };
         }
         return { status: r.status, body: j || {} };
       });
     })
     .then(function(res){
-      btn.disabled = false; btn.innerHTML = '<span aria-hidden="true">\u21bb</span> Atualizar dados';
+      btn.disabled = false; btn.innerHTML = '<span aria-hidden="true">↻</span> Atualizar dados';
       if (res.status === 200 && res.body.ok){
-        window.alert("Atualiza\u00e7\u00e3o conclu\u00edda.\\nPer\u00edodo verificado: " + res.body.periodo + "\\nTotal na base: " + res.body.totalRegistros + " registros em " + res.body.diasComChuva + " dias de chuva.");
+        window.alert("Atualização concluída.\\nPeríodo verificado: " + res.body.periodo + "\\nTotal na base: " + res.body.totalRegistros + " registros em " + res.body.diasComChuva + " dias de chuva.");
         location.reload();
       } else {
         if (res.status === 401) sessionStorage.removeItem("tokenAtualizacao");
-        window.alert("N\u00e3o foi poss\u00edvel atualizar:\\n" + (res.body.erro || "erro " + res.status));
+        window.alert("Não foi possível atualizar:\\n" + (res.body.erro || "erro " + res.status));
       }
     })
     .catch(function(e){
-      btn.disabled = false; btn.innerHTML = '<span aria-hidden="true">\u21bb</span> Atualizar dados';
+      btn.disabled = false; btn.innerHTML = '<span aria-hidden="true">↻</span> Atualizar dados';
       window.alert("Falha ao falar com o servidor: " + e.message);
     });
 };
