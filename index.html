@@ -353,7 +353,18 @@ function renderAbas(){
     const on = el.getAttribute("data-aba") === abaSel;
     el.setAttribute("aria-selected", on ? "true" : "false");
   });
-  document.getElementById("aba-hist-n").textContent = "(" + dias.length + ")";
+}
+/* O numero da aba "Hist\u00f3rico" fica em um span pr\u00f3prio (render n\u00e3o deve reescrever o bot\u00e3o). */
+function atualizaAbaHist(){
+  const el = document.getElementById("aba-hist-n");
+  if (el && el.textContent !== "(" + dias.length + ")") el.textContent = "(" + dias.length + ")";
+}
+function atualizaAbasTexto(){
+  const a = document.querySelector('.aba[data-aba="dia"]');
+  const b = document.querySelector('.aba[data-aba="historico"]');
+  if (a && a.childNodes[0] && a.childNodes[0].nodeType === 3 && a.childNodes[0].nodeValue !== "Dia no mapa") a.childNodes[0].nodeValue = "Dia no mapa";
+  if (b && b.childNodes[0] && b.childNodes[0].nodeType === 3 && b.childNodes[0].nodeValue !== "Hist\u00f3rico") b.childNodes[0].nodeValue = "Hist\u00f3rico";
+  atualizaAbaHist();
 }
 
 function atualizaResumo(rs){
@@ -368,6 +379,7 @@ function render(){
   camada.clearLayers();
   marcadores = {};
   renderAbas();
+  atualizaAbasTexto();
   renderChips();
   const c = function(rs, i){ return rs.filter(function(r){ return r.situacao === i; }).length; };
 
