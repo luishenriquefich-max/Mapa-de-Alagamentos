@@ -487,6 +487,15 @@ function desescapaUnicode(txt) {
 // A CGE responde UTF-8 mas nem sempre informa o charset; nesse caso o runtime
 // do Worker decodifica como latin-1 e "Praça" vira "PraÃ§a". Aqui os bytes sao
 // lidos explicitamente como UTF-8.
+// Serializa JSON deixando todo caractere fora do ASCII como escape \\uXXXX.
+// Sem isso o corpo do request ao GitHub pode chegar corrompido (ex.: "ç" -> "Ã§").
+function escapaUnicode(s) {
+  return String(s).replace(/[^\x00-\x7f]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
+}
+function jsonEscapado(obj, espa) {
+  return escapaUnicode(JSON.stringify(obj, null, espa));
+}
+
 async function buscarTexto(url) {
   const r = await fetch(url, {
     headers: {
@@ -606,14 +615,14 @@ async function atualizar(env, dias, normalizaSub, datasExatas) {
   let infoCommit = null;
   try {
     infoCommit = await ghCommitArquivos(env, [
-      { caminho: "public/dados_alagamentos.js", conteudo: dadosJs },
-      { caminho: "public/base.json", conteudo: JSON.stringify(baseFinal, null, 1) }
+      { caminho: "public/dados_alagamentos.js", conteudo: escapaUnicode(dadosJs) },
+      { caminho: "public/base.json", conteudo: jsonEscapado(baseFinal, 1) }
     ], msg);
   } catch (e) {
     // fallback: se a API Git falhar, grava arquivo por arquivo (comportamento antigo)
     log.push("commit unico falhou (" + e.message + "); usando gravacao arquivo-a-arquivo");
-    await ghPut(env, "public/dados_alagamentos.js", dadosJs, msg);
-    await ghPut(env, "public/base.json", JSON.stringify(baseFinal, null, 1), "Base: " + msg);
+    await ghPut(env, "public/dados_alagamentos.js", escapaUnicode(dadosJs), msg);
+    await ghPut(env, "public/base.json", jsonEscapado(baseFinal, 1), "Base: " + msg);
   }
 
   // O cache de geocodificacao so e gravado quando mudou, e DEPOIS da base.
