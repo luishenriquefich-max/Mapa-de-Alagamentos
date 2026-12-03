@@ -62,6 +62,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .bloco h2{font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--texto2);font-weight:700;margin-bottom:9px}
 
 /* dia */
+.dia-cabeca{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.dia-cabeca label{font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--texto2);font-weight:700;cursor:pointer}
+.dia-cabeca .mini{padding:5px 11px;border-radius:999px;background:#eef3f8;color:var(--azul);font-size:11px;font-weight:600;border:1px solid transparent}
+.dia-cabeca .mini:hover{background:#e2ebf4}
 .dia-nav{display:flex;gap:6px;align-items:center}
 .dia-nav select{flex:1;min-width:0;padding:10px 11px;border:1px solid var(--linha);border-radius:11px;background:#fff;font-size:13px;font-family:inherit;color:var(--texto)}
 .dia-nav .seta{width:40px;height:40px;border-radius:11px;background:#eef3f8;color:var(--azul);font-size:17px;line-height:1;display:grid;place-items:center;flex:none}
@@ -70,6 +74,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .chips button{padding:6px 11px;font-size:11.5px;border-radius:999px;background:#eef3f8;color:var(--azul);border:1px solid transparent;white-space:nowrap}
 .chips button:hover{background:#e2ebf4}
 .chips button.sel{background:var(--azul);color:#fff}
+.chips button.hoje{border-color:#9cc4e6}
+.chips button.hoje::after{content:"hoje";font-size:8.5px;vertical-align:super;margin-left:3px;opacity:.75}
+.chips button.sel.hoje::after{color:#cfe3f5;opacity:1}
 
 /* filtros */
 .toggle{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 11px;border:1px solid var(--linha);border-radius:11px;font-size:12.5px;background:#fff}
@@ -215,10 +222,13 @@ main{flex:1;position:relative;min-width:0}
   </header>
   <div id="corpo">
    <div class="bloco">
-    <h2>Dia no mapa</h2>
+    <div class="dia-cabeca">
+      <label for="f-dia">Dia no mapa</label>
+      <button class="mini" id="btn-hoje" type="button" title="Ver os pontos de hoje">Hoje</button>
+    </div>
     <div class="dia-nav">
      <button class="seta" id="btn-ontem" title="Dia anterior" aria-label="Dia anterior">‹</button>
-     <select id="f-dia" aria-label="Escolher o dia"></select>
+     <select id="f-dia"></select>
      <button class="seta" id="btn-prox-dia" title="Próximo dia" aria-label="Próximo dia">›</button>
     </div>
     <div class="chips" id="chips-dias" aria-label="Dias recentes"></div>
@@ -339,6 +349,14 @@ function diaCurto(iso){
   const p = (iso || "").split("-");
   return p.length === 3 ? (p[2] + "/" + p[1]) : (iso || "");
 }
+/* "2026-12-03" -> "qua 03/12" (rotulo curto do seletor) */
+function diaSemanaCurto(iso){
+  const p = (iso || "").split("-");
+  if (p.length !== 3) return iso || "";
+  const d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  const ds = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+  return ds[d.getUTCDay()] + " " + p[2] + "/" + p[1];
+}
 function esc(t){
   return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; });
 }
@@ -391,9 +409,11 @@ function renderChips(){
   datasDisponiveis().slice(0, 5).forEach(function(d){
     const b = document.createElement("button");
     b.type = "button";
+    const hoje = hojeISO();
     b.textContent = diaCurto(d) + " · " + contarDia(d);
     b.setAttribute("aria-pressed", d === diaSel ? "true" : "false");
-    if (d === diaSel) b.className = "sel";
+    b.title = diaLongo(d) + (contarDia(d) ? " · " + contarDia(d) + " ponto(s)" : " · sem registro");
+    b.className = (d === diaSel ? "sel " : "") + (d === hoje ? "hoje" : "");
     b.onclick = function(){ irPara(d); };
     box.appendChild(b);
   });
@@ -577,7 +597,7 @@ function montarSelecaoDia(manter){
     const n = contarDia(d);
     const o = document.createElement("option");
     o.value = d;
-    o.textContent = diaLongo(d) + (d === hoje ? " · hoje" : "") + (n ? " · " + n + " ponto(s)" : " · sem registro");
+    o.textContent = diaSemanaCurto(d) + (d === hoje ? " · hoje" : "") + (n ? " · " + n + (n === 1 ? " ponto" : " pontos") : " · sem registro");
     sel.appendChild(o);
   });
   if (manter && datas.indexOf(manter) !== -1) diaSel = manter;
@@ -613,6 +633,7 @@ function bindFiltros(){
   document.querySelectorAll(".aba").forEach(function(el){
     el.addEventListener("click", function(){ abaSel = el.getAttribute("data-aba"); render(); });
   });
+  document.getElementById("btn-hoje").onclick = function(){ irPara(hojeISO()); };
   document.getElementById("btn-ontem").onclick = function(){ irPara(desloca(diaSel || hojeISO(), -1)); };
   document.getElementById("btn-prox-dia").onclick = function(){ irPara(desloca(diaSel || hojeISO(), 1)); };
   document.getElementById("btn-abrir").onclick = function(){
