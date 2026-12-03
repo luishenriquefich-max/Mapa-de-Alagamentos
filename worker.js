@@ -21,7 +21,8 @@ const HOSTS_PERMITIDOS = [
   "www.cgesp.org",
   "nominatim.openstreetmap.org",
   "apiprevmet3.inmet.gov.br",
-  "wfs.geosampa.prefeitura.sp.gov.br"
+  "wfs.geosampa.prefeitura.sp.gov.br",
+  "api.open-meteo.com"
 ];
 
 /* INMET — avisos meteorologicos ativos (sem chave de API, sem CORS) */
@@ -586,7 +587,8 @@ async function geocode(r, cache, bairros) {
       const url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=br&accept-language=pt-BR&q=" + encodeURIComponent(q);
       try {
         const arr = JSON.parse(await buscarTexto(url));
-        cache[q] = arr && arr.length ? { lat: +arr[0].lat, lon: +arr[0].lon, display: arr[0].display_name } : { lat: null, lon: null };
+        // NAO guardar display_name: campo informativo que explodiu o arquivo com mojibake.
+        cache[q] = arr && arr.length ? { lat: +arr[0].lat, lon: +arr[0].lon } : { lat: null, lon: null };
       } catch (e) {
         continue; // sem cache negativo quando a rede falha
       }
@@ -616,8 +618,28 @@ async function atualizar(env, dias, normalizaSub, datasExatas) {
     }
     base = JSON.parse(conteudoBase);
   }
+  // geocache: arquivo grande pode nao vir inline pela API (>1MB) ou estar ilegivel.
+  // Nesse caso comeca vazio (a coleta reconsulta o Nominatim) em vez de falhar tudo.
+  let cache = {};
   const cacheAtual = await ghGet(env, "geocache.json");
-  const cache = cacheAtual ? JSON.parse(atob(cacheAtual.content.replace(/\n/g, ""))) : {};
+  if (cacheAtual && cacheAtual.content) {
+    try {
+      const txtCache = decodificaBase64(cacheAtual.content);
+      cache = JSON.parse(txtCache);
+      // remove eventuais displays antigos e mojibake nas chaves
+      for (const k of Object.keys(cache)) {
+        const v = cache[k];
+        if (v && v.display) delete v.display;
+        const kOk = consertaMojibake(k);
+        if (kOk !== k) { if (cache[kOk] === undefined) cache[kOk] = v; delete cache[k]; }
+      }
+    } catch (e) {
+      log.push("geocache ilegivel (" + e.message + "); recomecando vazio");
+      cache = {};
+    }
+  } else if (cacheAtual) {
+    log.push("geocache grande demais para ler pela API; recomecando vazio");
+  }
   const cacheAtualObj = JSON.parse(JSON.stringify(cache));
   const bairros = centrosDeBairro(base);
 
@@ -699,10 +721,15 @@ async function atualizar(env, dias, normalizaSub, datasExatas) {
   // O cache de geocodificacao so e gravado quando mudou, e DEPOIS da base.
   // Assim uma falha aqui nao desfaz a coleta e nao empurra o Worker para o limite.
   let cacheGravado = false;
-  if (JSON.stringify(cache) !== JSON.stringify(cacheAtualObj)) {
+  const cacheTxt = JSON.stringify(cache, null, 1);
+  if (cacheTxt !== JSON.stringify(cacheAtualObj, null, 1)) {
     try {
-      await ghPut(env, "geocache.json", JSON.stringify(cache, null, 1), "Cache: " + msg);
+      if (cacheTxt.length > 900000) {
+        log.push("geocache com " + Math.round(cacheTxt.length / 1024) + "KB: NAO gravado (limite de seguranca)");
+      } else {
+      await ghPut(env, "geocache.json", cacheTxt, "Cache: " + msg);
       cacheGravado = true;
+      }
     } catch (e) {
       log.push("geocache nao gravado (" + e.message + ")");
     }
@@ -888,6 +915,139 @@ async function regenerarDefesaCivil(env, normalizaSub) {
   };
 }
 
+
+/* ---------- RISCO (antecipacao com base na chuva do Open-Meteo) ----------
+   A CGE so publica depois que o agente de transito ve o ponto. Aqui usamos a chuva
+   recente (ultima 1h e 2h) e a prevista (proximas 1h) em 8 pontos da cidade para
+   estimar onde um ponto historico tem maior chance de alagar nos proximos minutos.
+   NUNCA substitui o ponto confirmado: e exibido como previsao. */
+const OPEN_METEO = "https://api.open-meteo.com/v1/forecast";
+const GRADE_ESTACOES = [
+  { nome: "Norte (Santana)", lat: -23.44464, lon: -46.65616 },
+  { nome: "Centro-Sul (Vila Mariana)", lat: -23.58523, lon: -46.63800 },
+  { nome: "Leste (Itaquera)", lat: -23.53500, lon: -46.46000 },
+  { nome: "Leste 2 (São Mateus)", lat: -23.59500, lon: -46.45500 },
+  { nome: "Centro (Sé)", lat: -23.55050, lon: -46.63330 },
+  { nome: "Oeste (Perdizes)", lat: -23.53500, lon: -46.69000 },
+  { nome: "Oeste 2 (Butantã)", lat: -23.56500, lon: -46.72000 },
+  { nome: "Sul (Santo Amaro)", lat: -23.65554, lon: -46.70886 }
+];
+// quanto de chuva em 1h ja costuma produzir alagamento de via principal
+const LIMIAR_MM_1H = 15;
+const LIMIAR_MM_2H = 22;
+
+function haversineKm(a, b) {
+  const R = 6371, rad = Math.PI / 180;
+  const dLat = (b[0] - a[0]) * rad, dLon = (b[1] - a[1]) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+async function chuvaGrade() {
+  const lat = GRADE_ESTACOES.map((e) => e.lat).join(",");
+  const lon = GRADE_ESTACOES.map((e) => e.lon).join(",");
+  const u = OPEN_METEO + "?latitude=" + lat + "&longitude=" + lon +
+    "&minutely_15=precipitation&forecast_days=1&past_days=1&timezone=America%2FSao_Paulo";
+  const r = await fetch(u, { headers: { "User-Agent": "MapaAlagamentosSP/1.0" }, cf: { cacheTtl: 600 } });
+  if (!r.ok) throw new Error("Open-Meteo HTTP " + r.status);
+  const d = await r.json();
+  const lista = Array.isArray(d) ? d : [d];
+  const agora = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" })
+    .format(new Date()).replace(" ", "T").slice(0, 16);
+  return lista.map((p, i) => {
+    const t = p.minutely_15.time, v = p.minutely_15.precipitation.map((x) => x || 0);
+    let idx = -1;
+    for (let k = t.length - 1; k >= 0; k--) if (t[k] <= agora) { idx = k; break; }
+    if (idx < 0) idx = 0;
+    const ultimas = (n) => v.slice(Math.max(0, idx - n + 1), idx + 1).reduce((a, b) => a + b, 0);
+    const proximas = v.slice(idx + 1, idx + 5).reduce((a, b) => a + b, 0); // 1h
+    return {
+      nome: GRADE_ESTACOES[i].nome, lat: GRADE_ESTACOES[i].lat, lon: GRADE_ESTACOES[i].lon,
+      mm1h: +ultimas(4).toFixed(1), mm2h: +ultimas(8).toFixed(1), previsto1h: +proximas.toFixed(1)
+    };
+  });
+}
+
+/* Score 0-100 para um ponto: chuva na regiao (peso maior) + peso do historico.
+   historicos: quantas vezes o local alagou na base (recorrencia). */
+function calculaRisco(lat, lon, estacoes, historicos) {
+  if (!estacoes.length) return null;
+  const perto = estacoes.map((e) => ({ e: e, km: haversineKm([lat, lon], [e.lat, e.lon]) }))
+    .sort((a, b) => a.km - b.km).slice(0, 2);
+  // media ponderada por distancia (1/d^2)
+  let somaP = 0, somaW = 0;
+  for (const p of perto) { const w = 1 / Math.max(p.km, 0.5) ** 2; somaP += w; }
+  const mm1h = perto.reduce((a, p) => a + p.e.mm1h * (1 / Math.max(p.km, 0.5) ** 2), 0) / somaP;
+  const mm2h = perto.reduce((a, p) => a + p.e.mm2h * (1 / Math.max(p.km, 0.5) ** 2), 0) / somaP;
+  const prev = perto.reduce((a, p) => a + p.e.previsto1h * (1 / Math.max(p.km, 0.5) ** 2), 0) / somaP;
+  const chuva = Math.max(mm1h / LIMIAR_MM_1H, mm2h / LIMIAR_MM_2H, 0);
+  const hist = Math.min(1, Math.log1p(historicos || 0) / Math.log(40)); // ~40 registros -> 1
+  // quando a chuva esta acima do limiar em toda a cidade, o historico deixa de ser
+  // discriminante (tudo tende ao maximo): reduz o peso dele para nao saturar o mapa
+  const uniforme = chuva > 1.0;
+  const pesoHist = uniforme ? 5 : 30;
+  let score = Math.round(Math.min(1, chuva) * (100 - pesoHist) + hist * pesoHist);
+  if (uniforme) score = Math.min(score, 96);
+  if (prev >= 5 && chuva < 0.35) score = Math.round(score * 0.6); // so previsao: rebaixa
+  return {
+    score: score,
+    mm1h: +mm1h.toFixed(1), mm2h: +mm2h.toFixed(1), previsto1h: +prev.toFixed(1),
+    regiao: perto[0].e.nome, historicos: historicos || 0,
+    nivel: score >= 65 ? "alto" : score >= 40 ? "medio" : "baixo"
+  };
+}
+
+/* Monta a lista de locais com risco alto a partir dos pontos historicos (Defesa Civil)
+   e da base CGE (recorrencia por via). Recalculado a cada chamada. */
+async function calcularRiscoGeral(env) {
+  const estacoes = await chuvaGrade();
+  const chuvaBairro = estacoes.some((e) => e.mm2h > 2 || e.previsto1h > 2);
+  if (!chuvaBairro) {
+    return { atualizadoEm: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }), estacoes: estacoes, locais: [], resumo: "sem chuva relevante nas proximas horas" };
+  }
+  // recorrencia a partir do arquivo da Defesa Civil e da base CGE
+  const contagens = new Map();
+  const NOME_LOCAL = new Map();
+  const addChave = (lat, lon) => { const k = lat.toFixed(3) + "|" + lon.toFixed(3); contagens.set(k, (contagens.get(k) || 0) + 1); };
+  try {
+    const def = await ghGet(env, "public/pontos_defesa_civil.js");
+    if (def) {
+      const txt = decodificaBase64(def.content);
+      const obj = JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1));      (obj.pontos || []).forEach((p) => {
+        const k = p.lat.toFixed(3) + "|" + p.lon.toFixed(3);
+        contagens.set(k, (contagens.get(k) || 0) + (p.n || 1));
+        NOME_LOCAL.set(k, (p.sub ? String(p.sub) : "Ponto recorrente") + " · " + (p.n || 1) + " registro(s)");
+      });
+    }
+  } catch (e) { /* segue so com a base CGE */ }
+  let base = [];
+  try {
+    const b = await ghGet(env, "base.json");
+    if (b) base = JSON.parse(decodificaBase64(b.content));
+  } catch (e) { /* sem base: usa so a defesa civil */ }
+
+  const locais = [];
+  for (const [k, n] of contagens) {
+    const [lat, lon] = k.split("|").map(Number);
+    const r = calculaRisco(lat, lon, estacoes, n);
+    if (r && r.nivel === "alto") locais.push(Object.assign({ lat: lat, lon: lon, local: NOME_LOCAL.get(k) || "Ponto recorrente", fonte: "Defesa Civil (historico)" }, r));
+  }
+  for (const b of base) {
+    if (b.lat == null) continue;
+    const r = calculaRisco(b.lat, b.lon, estacoes, 1);
+    if (r && r.nivel === "alto") locais.push(Object.assign({ lat: b.lat, lon: b.lon, via: b.via, bairro: b.bairro, fonte: "CGE (historico)" }, r));
+  }
+  locais.sort((a, b) => b.score - a.score);
+  const cortados = locais.filter((l, i, arr) => !arr.some((o) => o !== l && haversineKm([l.lat, l.lon], [o.lat, o.lon]) < 0.15 && o.score >= l.score));
+  const maxChuva = estacoes.reduce((a, e) => (e.mm2h > a.mm2h ? e : a), estacoes[0]);
+  return {
+    atualizadoEm: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }),
+    estacoes: estacoes,
+    locais: cortados.slice(0, 120),
+    resumo: "chuva de " + maxChuva.mm2h + " mm em 2h — " + maxChuva.nome + " · " + cortados.length + " local(is) com risco alto"
+  };
+}
+
 /* ---------- verificacao automatica da base publicada ----------
    Confere o que o navegador vai realmente carregar (public/dados_alagamentos.js) contra a base.
    Retorna { ok, problemas: [] } — usado pelo /status, pelo /verificar e pelo cron. */
@@ -935,12 +1095,42 @@ async function verificarPublicacao(env) {
 /* ---------- worker ---------- */
 /* Cron Trigger (Settings > Trigger Events > Cron Triggers, ex.: "0 22 * * *").
    Atualiza os 3 dias mais recentes sem precisar de clique. */
+/* Ha risco de chuva agora? Usado para decidir se o ciclo de 10 min deve coletar.
+   Evita gastar fetch no CGE em dias secos e mantem o ritmo quando chove. */
+async function estaChovendo(env) {
+  const motivos = [];
+  try {
+    const avisos = await buscarAvisosInmet();
+    const graves = (avisos || []).filter((a) => a.severidade === "Perigo" || a.severidade === "Grande Perigo");
+    if (graves.length) motivos.push("INMET: " + graves[0].severidade);
+  } catch (e) { /* sem aviso: segue com a chuva */ }
+  try {
+    const estacoes = await chuvaGrade();
+    const max2h = Math.max(...estacoes.map((e) => e.mm2h));
+    const maxPrev = Math.max(...estacoes.map((e) => e.previsto1h));
+    if (max2h >= 2) motivos.push("chuva medida " + max2h + "mm/2h");
+    if (maxPrev >= 2) motivos.push("chuva prevista " + maxPrev + "mm");
+  } catch (e) { /* sem chuva: decide pelo INMET */ }
+  return { chovendo: motivos.length > 0, motivos: motivos };
+}
+
 async function executarCron(event, env, deps) {
   if (!env.GITHUB_TOKEN) return;
+  // cron horario/diario: event.cron traz a expressao. O ciclo rapido e o "*/10 * * * *".
+  const expressao = String((event && event.cron) || "");
+  const cicloRapido = expressao.indexOf("*/10") >= 0;
+  if (cicloRapido) {
+    const chuva = await estaChovendo(env);
+    if (!chuva.chovendo) {
+      console.log("cron 10min: sem chuva (" + (chuva.motivos.join(", ") || "seco") + "), sem coleta");
+      return { pulado: true, motivo: "sem chuva", motivos: chuva.motivos };
+    }
+    console.log("cron 10min: coletando (" + chuva.motivos.join(", ") + ")");
+  }
   const normaliza = (deps && deps.normalizaSub) || normalizaSub;
   let res = null;
   try {
-    res = await atualizar(env, 3, normaliza);
+    res = await atualizar(env, cicloRapido ? 2 : 3, normaliza);
     console.log("cron: " + JSON.stringify(res).slice(0, 400));
   } catch (e) {
     console.log("cron CGE falhou: " + (e && e.message));
@@ -948,8 +1138,11 @@ async function executarCron(event, env, deps) {
 
   // Defesa Civil: regera os locais recorrentes depois da CGE. Se falhar, nao
   // derruba o cron (o arquivo antigo continua valido, so que mais velho).
+  // No ciclo de 10 min NAO regera: a fonte (GeoSampa) e mensal e o arquivo ja esta bom.
   let defesa = null;
-  try {
+  if (cicloRapido) {
+    defesa = { pulado: true };
+  } else try {
     const d = await regenerarDefesaCivil(env, normaliza);
     if (res && res.commit) {
       // a CGE gravou os arquivos e o cache no mesmo commit; sobrescrever o
@@ -1095,6 +1288,20 @@ export default {
         diag.total = diag.base.total;
         diag.dias = diag.base.dias;
         return new Response(JSON.stringify(diag), { headers: Object.assign({ "Content-Type": "application/json" }, CORS) });
+      }
+
+      // risco de alagamento (previsao a partir da chuva; nao e registro confirmado)
+      if (url.pathname === "/risco") {
+        try {
+          const risco = await calcularRiscoGeral(env);
+          return new Response(JSON.stringify(Object.assign({ ok: true }, risco)), {
+            headers: Object.assign({ "Content-Type": "application/json", "Cache-Control": "public, max-age=300" }, CORS)
+          });
+        } catch (e) {
+          return new Response(JSON.stringify({ ok: false, erro: String(e && e.message), locais: [] }), {
+            status: 503, headers: Object.assign({ "Content-Type": "application/json" }, CORS)
+          });
+        }
       }
 
       // verificacao manual (e usada pelo cron)
