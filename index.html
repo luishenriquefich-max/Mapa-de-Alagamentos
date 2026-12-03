@@ -124,6 +124,20 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .card.dia-item .diaNome{font-size:13.5px;font-weight:600;text-transform:capitalize}
 .card.dia-item .ir{font-size:11px;color:var(--azul3);font-weight:600}
 .card.vazio{cursor:default;background:#fbfdff;border-style:dashed;color:var(--texto2);font-size:12.5px;line-height:1.6}
+/* chuva agora */
+.chuva-tab{padding:0 20px 20px}
+.chuva-tab .linha-est{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--linha);cursor:pointer}
+.chuva-tab .linha-est:hover{background:#f7fafd}
+.chuva-tab .linha-est .regiao{flex:1;font-size:12.5px;font-weight:600;line-height:1.3}
+.chuva-tab .linha-est .regiao small{display:block;font-weight:400;color:var(--texto2);font-size:10.5px}
+.chuva-tab .linha-est .valores{font-size:11.5px;color:var(--texto2);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chuva-tab .linha-est .valores b{color:var(--texto);font-size:12.5px}
+.chuva-tab .barra{width:52px;height:6px;border-radius:3px;background:#eef2f6;overflow:hidden;flex:none}
+.chuva-tab .barra i{display:block;height:100%;background:#9fc3e8}
+.chuva-tab .rodape{margin-top:10px;font-size:10.5px;color:var(--texto2);line-height:1.5}
+.chuva-tab .total{display:flex;align-items:baseline;justify-content:space-between;margin:12px 0 4px;padding:10px 12px;border-radius:11px;background:#eef3f8}
+.chuva-tab .total b{font-size:17px}
+.chuva-tab .total span{font-size:11px;color:var(--texto2)}
 .card.vazio::before{display:none}
 .card.vazio b{color:var(--texto)}
 
@@ -230,6 +244,7 @@ main{flex:1;position:relative;min-width:0}
 
    <div id="abas" role="tablist" aria-label="Listas">
     <button class="aba" role="tab" data-aba="dia" aria-selected="true">Dia no mapa</button>
+    <button class="aba" role="tab" data-aba="chuva" aria-selected="false">Chuva agora</button>
     <button class="aba" role="tab" data-aba="historico" aria-selected="false">Histórico<span id="aba-hist-n"></span></button>
    </div>
    <div id="stats" aria-live="polite"></div>
@@ -281,6 +296,8 @@ const camadaRisco = L.layerGroup().addTo(map);
 
 let marcadores = {};
 let dados = [];
+let chuvaEstacoes = null;   /* preenchido pelo carregarRisco() */
+let chuvaAtualizadoEm = null;
 
 function badge(i){
   return '<span class="badge" style="background:' + (CORES[i] || "#8aa3b8") + '">' + (SIT_LABEL[i] || i || "?") + "</span>";
@@ -412,6 +429,12 @@ function render(){
   renderChips();
   const c = function(rs, i){ return rs.filter(function(r){ return r.situacao === i; }).length; };
 
+  if (abaSel === "chuva"){
+    renderChuva();
+    atualizaResumo(registrosDoDia());
+    return;
+  }
+
   if (abaSel === "historico"){
     document.getElementById("stats").innerHTML = dados.length + " registros em <b>" + dias.length + "</b> dias de chuva. Toque em um dia para vê-lo no mapa.";
     const lista = document.getElementById("lista");
@@ -482,6 +505,46 @@ function render(){
     };
     lista.appendChild(d);
   });
+}
+
+/* ---------- aba Chuva agora (dados do /risco, atualiza a cada 5 min) ---------- */
+function corChuva(mm){
+  if (mm >= 15) return "#d64545";
+  if (mm >= 10) return "#e08a2e";
+  if (mm >= 2) return "#f2b705";
+  return "#9fc3e8";
+}
+function renderChuva(){
+  const lista = document.getElementById("lista");
+  lista.innerHTML = "";
+  const wrap = document.createElement("div");
+  wrap.className = "chuva-tab";
+  if (!chuvaEstacoes){
+    wrap.innerHTML = '<div class="card vazio">Consultando a chuva na cidade…</div>';
+    lista.appendChild(wrap);
+    return;
+  }
+  const max = Math.max(2, ...chuvaEstacoes.map(function(e){ return Math.max(e.mm2h, e.previsto1h); }));
+  const chovendo = chuvaEstacoes.filter(function(e){ return e.mm2h >= 2 || e.previsto1h >= 2; }).length;
+  const pico = chuvaEstacoes.reduce(function(a, b){ return b.mm2h > a.mm2h ? b : a; }, chuvaEstacoes[0]);
+  let h = '<div class="total"><span>' + (chovendo ? "Chovendo em " + chovendo + " de " + chuvaEstacoes.length + " regiões" : "Sem chuva relevante na cidade") + '</span><b>' + pico.mm2h + " mm/2h</b></div>";
+  chuvaEstacoes.forEach(function(e){
+    const mm = e.mm2h || 0;
+    const cor = corChuva(mm);
+    h += '<div class="linha-est" data-lat="' + e.lat + '" data-lon="' + e.lon + '">' +
+      '<span class="regiao">' + esc(e.nome.split(" (")[0]) + "<small>1h: " + (e.mm1h || 0) + " mm · prevista: " + (e.previsto1h || 0) + " mm</small></span>" +
+      '<span class="barra"><i style="width:' + Math.round(mm / max * 100) + "%;background:" + cor + '"></i></span>' +
+      '<span class="valores"><b style="color:' + cor + '">' + mm + "</b> mm/2h</span></div>";
+  });
+  h += '<div class="rodape">Chuva estimada por satélite/estações (Open-Meteo) em 8 pontos da cidade. Barra: até ' + max + " mm/2h. Toque numa região para ver no mapa. Atualizado " + (chuvaAtualizadoEm || "…") + " · atualiza a cada 5 min.</div>";
+  wrap.innerHTML = h;
+  wrap.querySelectorAll(".linha-est").forEach(function(el){
+    el.onclick = function(){
+      document.getElementById("painel").classList.remove("aberto");
+      map.flyTo([+el.getAttribute("data-lat"), +el.getAttribute("data-lon")], 12);
+    };
+  });
+  lista.appendChild(wrap);
 }
 
 function irPara(d){
@@ -736,6 +799,9 @@ function carregarRisco(){
     .then(function(j){
       if (!j || !j.ok){ box.className = ""; return; }
       camadaRisco.clearLayers();
+      chuvaEstacoes = j.estacoes || null;
+      chuvaAtualizadoEm = (j.atualizadoEm || "").split(" ").pop() || null;
+      if (abaSel === "chuva") renderChuva();
       const locais = j.locais || [];
       locais.forEach(function(l){
         L.circleMarker([l.lat, l.lon], {
