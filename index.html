@@ -68,9 +68,6 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .dia-cabeca .mini:hover{background:#e2ebf4}
 .dia-nav{display:flex;gap:6px;align-items:center}
 .dia-nav select{flex:1;min-width:0;padding:10px 11px;border:1px solid var(--linha);border-radius:11px;background:#fff;font-size:13px;font-family:inherit;color:var(--texto)}
-.dia-nav .seta{width:40px;height:40px;border-radius:11px;background:#eef3f8;color:var(--azul);font-size:17px;line-height:1;display:grid;place-items:center;flex:none}
-.dia-nav .seta:hover{background:#e2ebf4}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
 .chips button{padding:6px 11px;font-size:11.5px;border-radius:999px;background:#eef3f8;color:var(--azul);border:1px solid transparent;white-space:nowrap}
 .chips button:hover{background:#e2ebf4}
 .chips button.sel{background:var(--azul);color:#fff}
@@ -237,9 +234,7 @@ main{flex:1;position:relative;min-width:0}
       <button class="mini" id="btn-hoje" type="button" title="Ver os pontos de hoje">Hoje</button>
     </div>
     <div class="dia-nav">
-     <button class="seta" id="btn-ontem" title="Dia anterior" aria-label="Dia anterior">‹</button>
      <select id="f-dia"></select>
-     <button class="seta" id="btn-prox-dia" title="Próximo dia" aria-label="Próximo dia">›</button>
     </div>
    </div>
 
@@ -496,7 +491,6 @@ function atualizaResumo(rs){
 }
 
 function render(){
-  atualizaSetas();
   camada.clearLayers();
   marcadores = {};
   renderAbas();
@@ -631,13 +625,6 @@ function renderChuva(){
   };
 }
 
-function atualizaSetas(){
-  const semana = modoPeriodo === "semana";
-  document.getElementById("btn-ontem").title = semana ? "Semana anterior" : "Dia anterior";
-  document.getElementById("btn-ontem").setAttribute("aria-label", semana ? "Semana anterior" : "Dia anterior");
-  document.getElementById("btn-prox-dia").title = semana ? "Próxima semana" : "Próximo dia";
-  document.getElementById("btn-prox-dia").setAttribute("aria-label", semana ? "Próxima semana" : "Próximo dia");
-}
 function irPara(d){
   if (!d) return;
   diaSel = (modoPeriodo === "semana") ? segundaDaSemana(d) : d;
@@ -710,12 +697,6 @@ function bindFiltros(){
     el.addEventListener("click", function(){ abaSel = el.getAttribute("data-aba"); render(); });
   });
   document.getElementById("btn-hoje").onclick = function(){ irPara(hojeISO()); };
-  document.getElementById("btn-ontem").onclick = function(){
-    irPara(desloca(diaSel || hojeISO(), modoPeriodo === "semana" ? -7 : -1));
-  };
-  document.getElementById("btn-prox-dia").onclick = function(){
-    irPara(desloca(diaSel || hojeISO(), modoPeriodo === "semana" ? 7 : 1));
-  };
   document.querySelectorAll(".modo button").forEach(function(el){
     el.addEventListener("click", function(){
       const novo = el.getAttribute("data-modo");
