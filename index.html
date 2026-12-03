@@ -358,7 +358,14 @@ function diaCurto(iso){
   const p = (iso || "").split("-");
   return p.length === 3 ? (p[2] + "/" + p[1]) : (iso || "");
 }
-/* "2026-12-03" -> "qua 03/12" (rotulo curto do seletor) */
+/* "2026-12-03" -> "Segunda 23/11" (rotulo do seletor, chips removidos) */
+function diaSemanaMeio(iso){
+  const p = (iso || "").split("-");
+  if (p.length !== 3) return iso || "";
+  const d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  const ds = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+  return ds[d.getUTCDay()] + " " + p[2] + "/" + p[1];
+}
 function diaSemanaCurto(iso){
   const p = (iso || "").split("-");
   if (p.length !== 3) return iso || "";
@@ -401,9 +408,15 @@ function fimDaSemana(segunda){
   return d.toISOString().slice(0, 10);
 }
 function semanasDisponiveis(){
-  const set = new Set(dados.map(function(r){ return segundaDaSemana(r.data); }));
-  set.add(segundaDaSemana(hojeISO()));
-  return Array.from(set).sort().reverse();
+  const atual = segundaDaSemana(hojeISO());
+  const brutas = Array.from(new Set(dados.map(function(r){ return r.data; }).filter(Boolean))).sort();
+  if (!brutas.length) return [atual];
+  let ini = segundaDaSemana(brutas[0]);
+  if (ini > atual) return [atual];
+  const arr = [];
+  let w = ini;
+  for (let i = 0; i < 60 && w <= atual; i++){ arr.push(w); w = desloca(w, 7); }
+  return arr.reverse();
 }
 function rotuloSemana(segunda){ return diaCurto(segunda) + "–" + diaCurto(fimDaSemana(segunda)); }
 function registrosDoIntervalo(ini, fim){
@@ -435,10 +448,14 @@ function contarDia(d){
     : dados.filter(function(r){ return r.data === d; }).length;
 }
 function datasDisponiveis(){
+  // todos os dias consecutivos (mesmo sem registro) para as setas navegarem sem rebote
   const hoje = hojeISO();
-  const arr = Array.from(new Set(dados.map(function(r){ return r.data; }).filter(Boolean))).sort().reverse();
-  if (arr.indexOf(hoje) === -1) arr.unshift(hoje);
-  return arr;
+  const brutas = Array.from(new Set(dados.map(function(r){ return r.data; }).filter(Boolean))).sort();
+  if (!brutas.length || brutas[0] > hoje) return [hoje];
+  const arr = [];
+  let d = brutas[0];
+  for (let i = 0; i < 400 && d <= hoje; i++){ arr.push(d); d = desloca(d, 1); }
+  return arr.reverse();
 }
 function desloca(d, n){
   const x = new Date(d + "T12:00:00Z");
@@ -479,6 +496,7 @@ function atualizaResumo(rs){
 }
 
 function render(){
+  atualizaSetas();
   camada.clearLayers();
   marcadores = {};
   renderAbas();
@@ -613,6 +631,13 @@ function renderChuva(){
   };
 }
 
+function atualizaSetas(){
+  const semana = modoPeriodo === "semana";
+  document.getElementById("btn-ontem").title = semana ? "Semana anterior" : "Dia anterior";
+  document.getElementById("btn-ontem").setAttribute("aria-label", semana ? "Semana anterior" : "Dia anterior");
+  document.getElementById("btn-prox-dia").title = semana ? "Próxima semana" : "Próximo dia";
+  document.getElementById("btn-prox-dia").setAttribute("aria-label", semana ? "Próxima semana" : "Próximo dia");
+}
 function irPara(d){
   if (!d) return;
   diaSel = (modoPeriodo === "semana") ? segundaDaSemana(d) : d;
@@ -633,7 +658,7 @@ function montarSelecaoDia(manter){
       const rs = registrosDoIntervalo(seg, fimDaSemana(seg));
       const o = document.createElement("option");
       o.value = seg;
-      o.textContent = rotuloSemana(seg) + (seg === atual ? " · esta semana" : "") +
+      o.textContent = "Semana " + rotuloSemana(seg) + (seg === atual ? " · atual" : "") +
         (rs.length ? " · " + rs.length + (rs.length === 1 ? " ponto" : " pontos") : " · sem registro");
       sel.appendChild(o);
     });
@@ -648,7 +673,7 @@ function montarSelecaoDia(manter){
     const n = contarDia(d);
     const o = document.createElement("option");
     o.value = d;
-    o.textContent = diaSemanaCurto(d) + (d === hoje ? " · hoje" : "") + (n ? " · " + n + (n === 1 ? " ponto" : " pontos") : " · sem registro");
+    o.textContent = diaSemanaMeio(d) + (d === hoje ? " · hoje" : "") + (n ? " · " + n + (n === 1 ? " ponto" : " pontos") : " · sem registro");
     sel.appendChild(o);
   });
   if (manter && datas.indexOf(manter) !== -1) diaSel = manter;
