@@ -93,6 +93,14 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 #btn-atualizar:disabled{opacity:.65;cursor:progress}
 .dica{font-size:10.5px;color:var(--texto2);margin-top:7px;line-height:1.5}
 #saude{margin-top:9px;font-size:11px;line-height:1.5;padding:7px 10px;border-radius:9px;display:none}
+#risco-box{margin-top:9px;font-size:11px;line-height:1.5;padding:8px 10px;border-radius:9px;display:none;background:#fff7e8;border:1px solid #f2d9a8;color:#8a5300}
+#risco-box.on{display:block}
+#risco-box b{color:#8a5300}
+#risco-box .mais{color:#a06a00;text-decoration:underline;cursor:pointer;white-space:nowrap}
+#risco-lista{display:none;margin-top:6px;border-top:1px dashed #f2d9a8;padding-top:6px;max-height:150px;overflow-y:auto}
+#risco-box.aberto #risco-lista{display:block}
+#risco-lista div{padding:3px 0;cursor:default}
+.marcador-risco{filter:saturate(.55) brightness(1.18);opacity:.92}
 #saude.ok{display:block;background:#eaf6ee;color:#1e5c34;border:1px solid #bfe3cb}
 #saude.alerta{display:block;background:#fdecea;color:#8a241c;border:1px solid #f3c2bc}
 
@@ -212,6 +220,11 @@ main{flex:1;position:relative;min-width:0}
     </button>
     <button id="btn-atualizar"><span aria-hidden="true">↻</span> Atualizar dados</button>
     <div class="dica">Busca no CGE o dia escolhido, hoje e ontem.</div>
+    <div id="risco-box" role="status" aria-live="polite">
+      <b>Risco de alagamento (previsão)</b> <span id="risco-resumo"></span>
+      <span class="mais" id="risco-toggle">ver locais</span>
+      <div id="risco-lista"></div>
+    </div>
     <div id="saude" role="status" aria-live="polite"></div>
    </div>
 
@@ -236,6 +249,7 @@ main{flex:1;position:relative;min-width:0}
    <div class="linha"><span class="dot" style="background:#e08a2e"></span> Transitável</div>
    <div class="linha"><span class="dot" style="background:#7d4bc4;box-shadow:0 0 0 2px #e2d4f7"></span> Ativo agora</div>
    <div class="linha"><span class="quad" style="background:rgba(47,123,214,.35);border:1.5px solid #0b2a45"></span> Recorrente (Defesa Civil)</div>
+   <div class="linha"><span class="dot" style="background:#f0a832;box-shadow:0 0 0 2px #ffe0ad"></span> Risco alto (previsão)</div>
   </div>
  </main>
 </div>
@@ -263,6 +277,7 @@ L.control.layers({ "Ruas": baseRuas, "Satélite": baseSatelite, "Satélite + rua
 L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
 const camada = L.layerGroup().addTo(map);
 const camadaDefesa = L.layerGroup();
+const camadaRisco = L.layerGroup().addTo(map);
 
 let marcadores = {};
 let dados = [];
@@ -696,6 +711,61 @@ carregarBase();
 render();
 renderDefesa();
 carregarAvisos();
+
+/* ---------- Risco de alagamento (previsão: chuva x histórico) ----------
+   NUNCA é ponto confirmado: aparece em laranja com base na chuva atual
+   e na recorrência histórica. Atualiza a cada 5 minutos. */
+function popupRisco(l){
+  let h = '<div class="pop-via">Risco alto de alagamento</div>';
+  h += '<div class="pop-meta"><span class="badge" style="background:#e08a2e">previsão</span></div>';
+  h += '<div class="pop-linha"><i>Local</i>' + esc(l.local || l.via || "Ponto recorrente") + "</div>";
+  h += '<div class="pop-linha"><i>Chuva na região</i>' + l.mm2h + " mm em 2h" + (l.previsto1h ? " · previstos " + l.previsto1h + " mm/1h" : "") + "</div>";
+  h += '<div class="pop-linha"><i>Histórico</i>' + (l.historicos || 1) + " registro(s) neste local</div>";
+  h += '<div class="pop-linha"><i>Base do risco</i>score ' + l.score + "/100 · " + esc(l.regiao) + "</div>";
+  h += '<small style="display:block;margin-top:6px;color:#8a5300">Estimativa por chuva medida (Open-Meteo) e recorrência. Não é registro confirmado — o ponto confirmado aparece quando a CGE publicar.</small>';
+  h += '<a class="pop-acao" style="background:#c07a17" href="https://www.google.com/maps/search/?api=1&query=' + l.lat + ',' + l.lon + '" target="_blank" rel="noopener">📍 Ver no Google Maps</a>';
+  return h;
+}
+
+let riscoTimer = null;
+function carregarRisco(){
+  const box = document.getElementById("risco-box");
+  if (!box || !API_ATUALIZAR) return;
+  fetch(API_ATUALIZAR + "/risco", { cache: "no-store" })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if (!j || !j.ok){ box.className = ""; return; }
+      camadaRisco.clearLayers();
+      const locais = j.locais || [];
+      locais.forEach(function(l){
+        L.circleMarker([l.lat, l.lon], {
+          radius: 9, color: "#ffe0ad", weight: 2,
+          fillColor: "#f0a832", fillOpacity: 0.55, className: "marcador-risco"
+        }).addTo(camadaRisco)
+          .bindPopup(popupRisco(l), { maxWidth: 300 })
+          .bindTooltip("Risco alto · " + (l.local || l.via || "local recorrente") + " · " + l.mm2h + "mm/2h", { direction: "top" });
+      });
+      document.getElementById("risco-resumo").textContent = " · " + j.resumo;
+      const lista = document.getElementById("risco-lista");
+      lista.innerHTML = "";
+      locais.slice(0, 40).forEach(function(l){
+        const d = document.createElement("div");
+        d.innerHTML = "<b>" + esc(String(l.local || l.via || "Local recorrente").split(" · ")[0]) + "</b> — score " + l.score + " · " + l.mm2h + " mm/2h";
+        d.onclick = function(){ map.flyTo([l.lat, l.lon], 15); };
+        lista.appendChild(d);
+      });
+      if (!locais.length) lista.innerHTML = "<div>Sem locais com risco alto agora.</div>";
+      box.className = "on";
+    })
+    .catch(function(){ box.className = ""; });
+  if (!riscoTimer) riscoTimer = setInterval(carregarRisco, 5 * 60 * 1000);
+}
+document.getElementById("risco-toggle").onclick = function(){
+  const box = document.getElementById("risco-box");
+  box.classList.toggle("aberto");
+  this.textContent = box.classList.contains("aberto") ? "ocultar locais" : "ver locais";
+};
+carregarRisco();
 
 /* ---------- saude da publicacao: confere base x pagina no Worker ---------- */
 function carregarSaude(){
