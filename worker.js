@@ -553,7 +553,7 @@ function consertaMojibake(txt) {
   const dec = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   return dec.indexOf("\ufffd") >= 0 ? um : dec;
 }
-const VERSAO_WORKER = '2026-12-02T18:00Z';
+const VERSAO_WORKER = '2026-12-03T10:00Z';
 
 async function buscarTexto(url) {
   const r = await fetch(url, {
