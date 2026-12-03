@@ -51,3 +51,23 @@
 
 **ConclusÃ£o:** o gargalo nÃ£o Ã© a falta de fonte, Ã© a **latÃªncia de publicaÃ§Ã£o**. Para "saber na hora", o caminho Ã© usar chuva observada (Open-Meteo / INMET) para antecipar onde o CGE deve registrar ponto em 20â€“40 min, marcando essas localidades como **previsÃ£o**, nunca como **alagamento confirmado**.
 
+
+## Itens novos (03/12/2026)
+
+### 1. Score de risco por regiÃ£o (antecipaÃ§Ã£o)
+- Rota `GET /risco`: chuva medida (Ãºltima 1h/2h) e prevista (1h) do **Open-Meteo** em 8 pontos da cidade, cruzada com os locais recorrentes (Defesa Civil) e a base CGE.
+- Score 0â€“100: chuva pesa 70â€“95; histÃ³rico logarÃ­tmico o resto. Quando a chuva Ã© uniforme em toda a cidade, o peso do histÃ³rico cai para nÃ£o saturar o mapa.
+- No site: caixa "Risco de alagamento (previsÃ£o)" no painel (laranja) + marcadores laranja no mapa com popup explicando chuva/histÃ³rico/score. Atualiza a cada 5 min.
+- **Nunca Ã© ponto confirmado**: rÃ³tulo "previsÃ£o" em tudo. O ponto confirmado (vermelho/laranja) sÃ³ aparece quando a CGE publica.
+
+### 2. AtualizaÃ§Ã£o automÃ¡tica a cada 10 min em dia de chuva
+- Crons do Worker: `0 1 * * *` (diÃ¡rio, mantÃ©m coleta completa + Defesa Civil) e **`*/10 * * * *`** (ciclo rÃ¡pido).
+- O ciclo rÃ¡pido **sÃ³ coleta se houver chuva**: aviso INMET Perigo/Grande Perigo, chuva medida â‰¥2 mm/2h ou prevista â‰¥2 mm. Sem chuva â†’ pula (sem gasto de fetch no CGE).
+- No ciclo rÃ¡pido: coleta sÃ³ hoje+ontem (2 dias) e **nÃ£o** regenera a Defesa Civil (fonte mensal).
+- Gate testado localmente: seco â†’ pulado; chuva 12mm/2h â†’ coleta com commit.
+
+### Reparo do geocache (03/12/2026)
+- O `geocache.json` tinha explodido para **1,6 MB**: cada ciclo do cron gravava o campo `display` (informativo, nÃ£o usado) com mojibake em camadas, e chaves duplicadas `PraÃ§a`/`PraÃƒÂ§a`.
+- Acima de 1 MB a API do GitHub nÃ£o devolve o conteÃºdo inline â†’ `atualizar` quebrava com "Unexpected end of JSON input".
+- Corrigido: cache regenerado sem `display` (101 KB, 314 chaves); o worker agora **nunca** guarda `display`, lÃª o cache de forma resiliente (ilegÃ­vel â†’ recomeÃ§a vazio, sem derrubar a coleta) e recusa gravar acima de 900 KB.
+
