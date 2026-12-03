@@ -77,6 +77,12 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .chips button.hoje{border-color:#9cc4e6}
 .chips button.hoje::after{content:"hoje";font-size:8.5px;vertical-align:super;margin-left:3px;opacity:.75}
 .chips button.sel.hoje::after{color:#cfe3f5;opacity:1}
+.chips .alerta-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#d64545;margin-left:5px;vertical-align:middle;box-shadow:0 0 0 2px #fff}
+.chips button.sel .alerta-dot{box-shadow:0 0 0 2px var(--azul)}
+/* modo Dia | Semana */
+.modo{display:inline-flex;background:#eef3f8;border-radius:999px;padding:2px;gap:2px}
+.modo button{padding:4px 10px;border-radius:999px;font-size:10.5px;font-weight:600;color:#41556a}
+.modo button[aria-pressed="true"]{background:#fff;color:var(--azul);box-shadow:0 1px 2px rgba(16,36,56,.18)}
 
 /* filtros */
 .toggle{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 11px;border:1px solid var(--linha);border-radius:11px;font-size:12.5px;background:#fff}
@@ -224,6 +230,10 @@ main{flex:1;position:relative;min-width:0}
    <div class="bloco">
     <div class="dia-cabeca">
       <label for="f-dia">Dia no mapa</label>
+      <span class="modo" role="group" aria-label="Período de exibição">
+        <button type="button" data-modo="dia" aria-pressed="true">Dia</button>
+        <button type="button" data-modo="semana" aria-pressed="false">Semana</button>
+      </span>
       <button class="mini" id="btn-hoje" type="button" title="Ver os pontos de hoje">Hoje</button>
     </div>
     <div class="dia-nav">
@@ -373,23 +383,57 @@ function popupHTML(r){
   return h;
 }
 
-/* ---------- seleção por dia ---------- */
-let diaSel = null;
+/* ---------- seleção por período (dia ou semana) ---------- */
+let diaSel = null;          /* dia (modo dia) ou segunda-feira da semana (modo semana) */
 let abaSel = "dia";
 let dias = [];
 let sitsAtivas = { intransitavel: true, transitavel: true };
+let modoPeriodo = "dia";    /* "dia" | "semana" */
+
+function segundaDaSemana(iso){
+  const d = new Date(iso + "T12:00:00Z");
+  const dow = d.getUTCDay();
+  d.setUTCDate(d.getUTCDate() + (dow === 0 ? -6 : 1 - dow));
+  return d.toISOString().slice(0, 10);
+}
+function fimDaSemana(segunda){
+  const d = new Date(segunda + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() + 6);
+  return d.toISOString().slice(0, 10);
+}
+function semanasDisponiveis(){
+  const set = new Set(dados.map(function(r){ return segundaDaSemana(r.data); }));
+  set.add(segundaDaSemana(hojeISO()));
+  return Array.from(set).sort().reverse();
+}
+function rotuloSemana(segunda){ return diaCurto(segunda) + "–" + diaCurto(fimDaSemana(segunda)); }
+function registrosDoIntervalo(ini, fim){
+  return dados.filter(function(r){ return r.data >= ini && r.data <= fim; });
+}
+function temIntransitavel(ini, fim){
+  return registrosDoIntervalo(ini, fim).some(function(r){ return r.situacao === "intransitavel"; });
+}
+function periodoLongo(){
+  if (modoPeriodo === "dia") return diaLongo(diaSel);
+  return "semana de " + fmtDataBR(diaSel) + " a " + fmtDataBR(fimDaSemana(diaSel));
+}
 
 function registrosDoDia(){
   const q = document.getElementById("f-busca").value.toLowerCase().trim();
+  const noPeriodo = (modoPeriodo === "semana")
+    ? function(r){ return r.data >= diaSel && r.data <= fimDaSemana(diaSel); }
+    : function(r){ return r.data === diaSel; };
   return dados.filter(function(r){
-    if (r.data !== diaSel) return false;
+    if (!noPeriodo(r)) return false;
     if (!sitsAtivas[r.situacao]) return false;
     if (q && ((r.via + " " + r.bairro + " " + r.zona + " " + r.referencia + " " + (r.sentido || "")).toLowerCase().indexOf(q) === -1)) return false;
     return true;
   });
 }
 function contarDia(d){
-  return dados.filter(function(r){ return r.data === d; }).length;
+  return (modoPeriodo === "semana")
+    ? registrosDoIntervalo(d, fimDaSemana(d)).length
+    : dados.filter(function(r){ return r.data === d; }).length;
 }
 function datasDisponiveis(){
   const hoje = hojeISO();
@@ -406,15 +450,29 @@ function desloca(d, n){
 function renderChips(){
   const box = document.getElementById("chips-dias");
   box.innerHTML = "";
-  datasDisponiveis().slice(0, 5).forEach(function(d){
+  const hoje = hojeISO();
+  const itens = (modoPeriodo === "semana")
+    ? semanasDisponiveis().slice(0, 5).map(function(seg){
+        return { chave: seg, rotulo: rotuloSemana(seg), n: registrosDoIntervalo(seg, fimDaSemana(seg)).length,
+                 titulo: "semana de " + fmtDataBR(seg) + " a " + fmtDataBR(fimDaSemana(seg)),
+                 intrans: temIntransitavel(seg, fimDaSemana(seg)), atual: seg === segundaDaSemana(hoje) };
+      })
+    : datasDisponiveis().slice(0, 5).map(function(d){
+        return { chave: d, rotulo: diaCurto(d), n: contarDia(d), titulo: diaLongo(d),
+                 intrans: temIntransitavel(d, d), atual: d === hoje };
+      });
+  itens.forEach(function(it){
     const b = document.createElement("button");
     b.type = "button";
-    const hoje = hojeISO();
-    b.textContent = diaCurto(d) + " · " + contarDia(d);
-    b.setAttribute("aria-pressed", d === diaSel ? "true" : "false");
-    b.title = diaLongo(d) + (contarDia(d) ? " · " + contarDia(d) + " ponto(s)" : " · sem registro");
-    b.className = (d === diaSel ? "sel " : "") + (d === hoje ? "hoje" : "");
-    b.onclick = function(){ irPara(d); };
+    b.innerHTML = esc(it.rotulo) + " · " + it.n +
+      (it.intrans ? ' <span class="alerta-dot" aria-hidden="true"></span>' : "");
+    b.setAttribute("aria-pressed", it.chave === diaSel ? "true" : "false");
+    const nintrans = (modoPeriodo === "semana" ? registrosDoIntervalo(it.chave, fimDaSemana(it.chave)) : dados.filter(function(r){ return r.data === it.chave; }))
+      .filter(function(r){ return r.situacao === "intransitavel"; }).length;
+    b.title = it.titulo + (it.n ? " · " + it.n + " ponto(s)" : " · sem registro") +
+      (nintrans ? " · " + nintrans + " intransitável(is)" : "") + (it.intrans ? " (marcado em vermelho)" : "");
+    b.className = (it.chave === diaSel ? "sel " : "") + (it.atual ? "hoje" : "");
+    b.onclick = function(){ irPara(it.chave); };
     box.appendChild(b);
   });
 }
@@ -433,7 +491,8 @@ function atualizaAbaHist(){
 function atualizaAbasTexto(){
   const a = document.querySelector('.aba[data-aba="dia"]');
   const b = document.querySelector('.aba[data-aba="historico"]');
-  if (a && a.childNodes[0] && a.childNodes[0].nodeType === 3 && a.childNodes[0].nodeValue !== "Dia no mapa") a.childNodes[0].nodeValue = "Dia no mapa";
+  const nomeAba = modoPeriodo === "semana" ? "Semana no mapa" : "Dia no mapa";
+  if (a && a.childNodes[0] && a.childNodes[0].nodeType === 3 && a.childNodes[0].nodeValue !== nomeAba) a.childNodes[0].nodeValue = nomeAba;
   if (b && b.childNodes[0] && b.childNodes[0].nodeType === 3 && b.childNodes[0].nodeValue !== "Histórico") b.childNodes[0].nodeValue = "Histórico";
   atualizaAbaHist();
 }
@@ -443,7 +502,9 @@ function atualizaResumo(rs){
   document.getElementById("kpi-total").textContent = rs.length;
   document.getElementById("kpi-intrans").textContent = intrans;
   document.getElementById("kpi-trans").textContent = rs.length - intrans;
-  document.getElementById("p-dia").innerHTML = "<b>" + esc(diaLongo(diaSel)) + "</b> · " + rs.length + " ponto(s)";
+  document.getElementById("p-dia").innerHTML = (modoPeriodo === "semana"
+    ? "<b>semana " + esc(rotuloSemana(diaSel)) + "</b> · "
+    : "<b>" + esc(diaLongo(diaSel)) + "</b> · ") + rs.length + " ponto(s)";
 }
 
 function render(){
@@ -474,7 +535,7 @@ function render(){
   }
 
   const rs = registrosDoDia().sort(function(a, b){
-    return (a.horaInicio || "").localeCompare(b.horaInicio || "");
+    return (a.data + " " + (a.horaInicio || "")).localeCompare(b.data + " " + (b.horaInicio || ""));
   });
   rs.forEach(function(r){
     if (r.lat == null || r.lon == null) return;
@@ -491,7 +552,10 @@ function render(){
     marcadores[r.id] = m;
   });
 
-  document.getElementById("stats").innerHTML = "<b>" + rs.length + "</b> ponto(s) · Intransitáveis " + c(rs, "intransitavel") + " · Transitáveis " + c(rs, "transitavel");
+  document.getElementById("stats").innerHTML = (modoPeriodo === "semana"
+    ? "<b>" + rs.length + "</b> ponto(s) na <b>" + esc(rotuloSemana(diaSel)) + "</b><br>"
+    : "<b>" + rs.length + "</b> ponto(s) em <b>" + esc(diaLongo(diaSel)) + "</b><br>") +
+    "Intransitáveis " + c(rs, "intransitavel") + " · Transitáveis " + c(rs, "transitavel");
   atualizaResumo(rs);
 
   const lista = document.getElementById("lista");
@@ -499,7 +563,7 @@ function render(){
   if (!rs.length){
     const v = document.createElement("div");
     v.className = "card vazio";
-    v.innerHTML = "Nenhum ponto de alagamento registrado pela CGE em <b>" + esc(diaLongo(diaSel)) + "</b>." +
+    v.innerHTML = "Nenhum ponto de alagamento registrado pela CGE <b>" + esc(periodoLongo()) + "</b>." +
       '<br>Para hoje ou ontem, use "Atualizar dados" para buscar na CGE.';
     lista.appendChild(v);
     return;
@@ -581,9 +645,9 @@ function renderChuva(){
 
 function irPara(d){
   if (!d) return;
-  diaSel = d;
+  diaSel = (modoPeriodo === "semana") ? segundaDaSemana(d) : d;
   abaSel = "dia";
-  montarSelecaoDia(d);
+  montarSelecaoDia(diaSel);
   render();
   map.flyTo([-23.5505, -46.6333], 11);
 }
@@ -591,6 +655,23 @@ function irPara(d){
 function montarSelecaoDia(manter){
   const sel = document.getElementById("f-dia");
   const hoje = hojeISO();
+  if (modoPeriodo === "semana"){
+    const semanas = semanasDisponiveis();
+    const atual = segundaDaSemana(hoje);
+    sel.innerHTML = "";
+    semanas.forEach(function(seg){
+      const rs = registrosDoIntervalo(seg, fimDaSemana(seg));
+      const o = document.createElement("option");
+      o.value = seg;
+      o.textContent = rotuloSemana(seg) + (seg === atual ? " · esta semana" : "") +
+        (rs.length ? " · " + rs.length + (rs.length === 1 ? " ponto" : " pontos") : " · sem registro");
+      sel.appendChild(o);
+    });
+    if (manter && semanas.indexOf(manter) !== -1) diaSel = manter;
+    if (!diaSel || semanas.indexOf(diaSel) === -1) diaSel = semanas[0];
+    sel.value = diaSel;
+    return;
+  }
   const datas = datasDisponiveis();
   sel.innerHTML = "";
   datas.forEach(function(d){
@@ -634,8 +715,28 @@ function bindFiltros(){
     el.addEventListener("click", function(){ abaSel = el.getAttribute("data-aba"); render(); });
   });
   document.getElementById("btn-hoje").onclick = function(){ irPara(hojeISO()); };
-  document.getElementById("btn-ontem").onclick = function(){ irPara(desloca(diaSel || hojeISO(), -1)); };
-  document.getElementById("btn-prox-dia").onclick = function(){ irPara(desloca(diaSel || hojeISO(), 1)); };
+  document.getElementById("btn-ontem").onclick = function(){
+    irPara(desloca(diaSel || hojeISO(), modoPeriodo === "semana" ? -7 : -1));
+  };
+  document.getElementById("btn-prox-dia").onclick = function(){
+    irPara(desloca(diaSel || hojeISO(), modoPeriodo === "semana" ? 7 : 1));
+  };
+  document.querySelectorAll(".modo button").forEach(function(el){
+    el.addEventListener("click", function(){
+      const novo = el.getAttribute("data-modo");
+      if (novo === modoPeriodo) return;
+      modoPeriodo = novo;
+      document.querySelectorAll(".modo button").forEach(function(b2){
+        b2.setAttribute("aria-pressed", b2 === el ? "true" : "false");
+      });
+      // reancora a selecao no novo modo a partir do dia/hoje atual
+      const ancora = (modoPeriodo === "semana") ? segundaDaSemana(diaSel || hojeISO()) : (hojeISO());
+      diaSel = ancora;
+      montarSelecaoDia(ancora);
+      render();
+      map.flyTo([-23.5505, -46.6333], 11);
+    });
+  });
   document.getElementById("btn-abrir").onclick = function(){
     document.getElementById("painel").classList.add("aberto");
     this.setAttribute("aria-expanded", "true");
