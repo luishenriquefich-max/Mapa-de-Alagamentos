@@ -241,7 +241,6 @@ main{flex:1;position:relative;min-width:0}
      <select id="f-dia"></select>
      <button class="seta" id="btn-prox-dia" title="Próximo dia" aria-label="Próximo dia">›</button>
     </div>
-    <div class="chips" id="chips-dias" aria-label="Dias recentes"></div>
    </div>
 
    <div class="bloco">
@@ -307,12 +306,12 @@ const map = L.map("mapa", { zoomControl: false, maxZoom: 19 }).setView([-23.5505
 L.control.zoom({ position: "topright" }).addTo(map);
 const ATTR_ESRI_IMG = "Imagens &copy; Esri — Esri, Maxar, Earthstar Geographics";
 const ATTR_ESRI_MAP = "Tiles &copy; Esri — Esri, Maxar, Earthstar Geographics";
-const baseRuas = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: ATTR_ESRI_MAP }).addTo(map);
+const baseRuas = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: ATTR_ESRI_MAP });
 const baseSatelite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: ATTR_ESRI_IMG });
 const baseHibrido = L.layerGroup([
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: ATTR_ESRI_IMG }),
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 })
-]);
+]).addTo(map);
 L.control.layers({ "Ruas": baseRuas, "Satélite": baseSatelite, "Satélite + ruas": baseHibrido }, null, { position: "topright", collapsed: true }).addTo(map);
 L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
 const camada = L.layerGroup().addTo(map);
@@ -447,35 +446,7 @@ function desloca(d, n){
   return x.toISOString().slice(0, 10);
 }
 
-function renderChips(){
-  const box = document.getElementById("chips-dias");
-  box.innerHTML = "";
-  const hoje = hojeISO();
-  const itens = (modoPeriodo === "semana")
-    ? semanasDisponiveis().slice(0, 5).map(function(seg){
-        return { chave: seg, rotulo: rotuloSemana(seg), n: registrosDoIntervalo(seg, fimDaSemana(seg)).length,
-                 titulo: "semana de " + fmtDataBR(seg) + " a " + fmtDataBR(fimDaSemana(seg)),
-                 intrans: temIntransitavel(seg, fimDaSemana(seg)), atual: seg === segundaDaSemana(hoje) };
-      })
-    : datasDisponiveis().slice(0, 5).map(function(d){
-        return { chave: d, rotulo: diaCurto(d), n: contarDia(d), titulo: diaLongo(d),
-                 intrans: temIntransitavel(d, d), atual: d === hoje };
-      });
-  itens.forEach(function(it){
-    const b = document.createElement("button");
-    b.type = "button";
-    b.innerHTML = esc(it.rotulo) + " · " + it.n +
-      (it.intrans ? ' <span class="alerta-dot" aria-hidden="true"></span>' : "");
-    b.setAttribute("aria-pressed", it.chave === diaSel ? "true" : "false");
-    const nintrans = (modoPeriodo === "semana" ? registrosDoIntervalo(it.chave, fimDaSemana(it.chave)) : dados.filter(function(r){ return r.data === it.chave; }))
-      .filter(function(r){ return r.situacao === "intransitavel"; }).length;
-    b.title = it.titulo + (it.n ? " · " + it.n + " ponto(s)" : " · sem registro") +
-      (nintrans ? " · " + nintrans + " intransitável(is)" : "") + (it.intrans ? " (marcado em vermelho)" : "");
-    b.className = (it.chave === diaSel ? "sel " : "") + (it.atual ? "hoje" : "");
-    b.onclick = function(){ irPara(it.chave); };
-    box.appendChild(b);
-  });
-}
+/* Chips removidos a pedido do usuario: navegacao apenas pela barra de selecao (f-dia) e setas. */
 
 function renderAbas(){
   document.querySelectorAll(".aba").forEach(function(el){
