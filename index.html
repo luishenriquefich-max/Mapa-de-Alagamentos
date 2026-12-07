@@ -43,6 +43,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .situacao .kpi span{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;opacity:.78}
 .situacao .kpi.alerta b{color:#ffb4a8}
 #subtitulo{font-size:11px;opacity:.72;margin-top:10px;line-height:1.5}
+.regiao-nav{margin-top:10px}
+.regiao-nav .modo button:disabled{opacity:.5;cursor:default}
+#f-dia:disabled{opacity:.55}
+#btn-hoje:disabled{opacity:.55;cursor:default}
 
 /* INMET */
 #aviso-inmet{margin-top:12px;font-size:12px;line-height:1.45}
@@ -211,6 +215,12 @@ main{flex:1;position:relative;min-width:0}
      <div class="ico" aria-hidden="true">🌊</div>
      <h1>Alagamentos · São Paulo<small id="subtitulo">Carregando base…</small></h1>
      <button id="btn-fechar" aria-label="Fechar painel">✕</button>
+   </div>
+   <div class="regiao-nav">
+     <span class="modo" role="group" aria-label="Região exibida no mapa">
+       <button type="button" data-regiao="sp" aria-pressed="true">São Paulo</button>
+       <button type="button" data-regiao="baixada" aria-pressed="false">Baixada Santista</button>
+     </span>
    </div>
    <div class="situacao" role="group" aria-label="Situação do dia no mapa">
      <div class="kpi alerta"><b id="kpi-total">–</b><span>no mapa</span></div>
@@ -384,6 +394,43 @@ function popupHTML(r){
   return h;
 }
 
+/* ---------- região (São Paulo | Baixada Santista) ---------- */
+let regiaoSel = (new URLSearchParams(location.search).get("regiao") === "baixada-santista") ? "baixada" : "sp";
+const VISTAS_REGIAO = {
+  sp: { centro: [-23.5505, -46.6333], zoom: 11, titulo: "Alagamentos · São Paulo", doc: "Mapa de Alagamentos — São Paulo",
+        subtitulo: null },
+  baixada: { centro: [-24.0300, -46.4500], zoom: 11, titulo: "Alagamentos · Baixada Santista", doc: "Mapa de Alagamentos — Baixada Santista",
+        subtitulo: "Região em preparação · chuva ao vivo por município (Open-Meteo) · pontos e maré com a fonte NPH-Unisanta (chave em aprovação)" }
+};
+function aplicarRegiao(voar){
+  const V = VISTAS_REGIAO[regiaoSel];
+  const h1 = document.querySelector("#topo h1");
+  if (h1 && h1.childNodes[0] && h1.childNodes[0].nodeType === 3) h1.childNodes[0].nodeValue = V.titulo;
+  document.title = V.doc;
+  if (V.subtitulo) document.getElementById("subtitulo").textContent = V.subtitulo;
+  document.querySelectorAll(".regiao-nav .modo button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-regiao") === regiaoSel ? "true" : "false");
+  });
+  const desabilita = regiaoSel !== "sp";
+  document.getElementById("f-dia").disabled = desabilita;
+  document.getElementById("btn-hoje").disabled = desabilita;
+  document.querySelectorAll(".dia-cabeca .modo button").forEach(function(b){ b.disabled = desabilita; });
+  try {
+    const u = new URL(location.href);
+    if (regiaoSel === "baixada") u.searchParams.set("regiao", "baixada-santista"); else u.searchParams.delete("regiao");
+    history.replaceState(null, "", u);
+  } catch (e) { /* historico indisponivel: segue sem trocar a URL */ }
+  if (voar) map.flyTo(V.centro, V.zoom); else map.setView(V.centro, V.zoom);
+}
+function trocarRegiao(r){
+  if (r === regiaoSel) return;
+  regiaoSel = r;
+  camadaRisco.clearLayers();
+  aplicarRegiao(true);
+  render();
+  carregarRisco();
+}
+
 /* ---------- seleção por período (dia ou semana) ---------- */
 let diaSel = null;          /* dia (modo dia) ou segunda-feira da semana (modo semana) */
 let abaSel = "dia";
@@ -426,6 +473,7 @@ function periodoLongo(){
 }
 
 function registrosDoDia(){
+  if (regiaoSel !== "sp") return [];   // coleta da Baixada Santista ainda em preparacao
   const q = document.getElementById("f-busca").value.toLowerCase().trim();
   const noPeriodo = (modoPeriodo === "semana")
     ? function(r){ return r.data >= diaSel && r.data <= fimDaSemana(diaSel); }
@@ -498,6 +546,17 @@ function render(){
   const c = function(rs, i){ return rs.filter(function(r){ return r.situacao === i; }).length; };
 
   if (abaSel === "historico"){
+    if (regiaoSel !== "sp"){
+      document.getElementById("stats").innerHTML = "O histórico de pontos confirmados hoje cobre <b>São Paulo (CGE)</b>. O histórico da Baixada Santista começa junto com a coleta NPH-Unisanta.";
+      const listaA = document.getElementById("lista");
+      listaA.innerHTML = "";
+      const av = document.createElement("div");
+      av.className = "card vazio";
+      av.innerHTML = "Aguarde a ativação da coleta da região: pluviômetros, marégrafos e pontos da Baixada Santista entrarão no mesmo seletor de região que você está usando agora.";
+      listaA.appendChild(av);
+      atualizaResumo([]);
+      return;
+    }
     document.getElementById("stats").innerHTML = dados.length + " registros em <b>" + dias.length + "</b> dias de chuva. Toque em um dia para vê-lo no mapa.";
     const lista = document.getElementById("lista");
     lista.innerHTML = "";
@@ -534,10 +593,12 @@ function render(){
     marcadores[r.id] = m;
   });
 
-  document.getElementById("stats").innerHTML = (modoPeriodo === "semana"
+  document.getElementById("stats").innerHTML = (regiaoSel !== "sp"
+    ? "<b>Baixada Santista</b> · pontos confirmados em preparação (fonte NPH-Unisanta)<br>Intransitáveis – · Transitáveis –"
+    : (modoPeriodo === "semana"
     ? "<b>" + rs.length + "</b> ponto(s) na <b>" + esc(rotuloSemana(diaSel)) + "</b><br>"
     : "<b>" + rs.length + "</b> ponto(s) em <b>" + esc(diaLongo(diaSel)) + "</b><br>") +
-    "Intransitáveis " + c(rs, "intransitavel") + " · Transitáveis " + c(rs, "transitavel");
+    "Intransitáveis " + c(rs, "intransitavel") + " · Transitáveis " + c(rs, "transitavel"));
   atualizaResumo(rs);
 
   const lista = document.getElementById("lista");
@@ -545,6 +606,11 @@ function render(){
   if (!rs.length){
     const v = document.createElement("div");
     v.className = "card vazio";
+    if (regiaoSel !== "sp"){
+      v.innerHTML = "<b>Coleta da Baixada Santista em preparação.</b><br>A chuva ao vivo dos 9 municípios já está no painel \"Chuva agora\" acima, e o painel do INMET já cobre o litoral. Os pontos de alagamento e a maré da região entram quando a fonte NPH-Unisanta for ativada.";
+      lista.appendChild(v);
+      return;
+    }
     v.innerHTML = "Nenhum ponto de alagamento registrado pela CGE <b>" + esc(periodoLongo()) + "</b>." +
       '<br>Para hoje ou ontem, use "Atualizar dados" para buscar na CGE.';
     lista.appendChild(v);
@@ -631,7 +697,8 @@ function irPara(d){
   abaSel = "dia";
   montarSelecaoDia(diaSel);
   render();
-  map.flyTo([-23.5505, -46.6333], 11);
+  const V = VISTAS_REGIAO[regiaoSel];
+  map.flyTo(V.centro, V.zoom);
 }
 
 function montarSelecaoDia(manter){
@@ -838,6 +905,10 @@ document.getElementById("btn-atualizar").onclick = function(){
     window.alert("Atualizacao automatica nao configurada neste site.\\nUse o script atualizar.js ou configure o Worker.");
     return;
   }
+  if (regiaoSel !== "sp"){
+    window.alert("A coleta pelo botão busca a CGE de São Paulo (capital). A coleta da Baixada Santista começa junto com a fonte NPH-Unisanta — a chuva ao vivo da região já está no painel Chuva agora.");
+    return;
+  }
   // botao publico: sem senha; o Worker aplica limites anti-spam (2 por pessoa/hora)
   const btn = this;
   btn.disabled = true; btn.innerHTML = "Atualizando…";
@@ -883,6 +954,10 @@ document.getElementById("btn-atualizar").onclick = function(){
 
 bindFiltros();
 carregarBase();
+document.querySelectorAll(".regiao-nav .modo button").forEach(function(el){
+  el.addEventListener("click", function(){ trocarRegiao(el.getAttribute("data-regiao")); });
+});
+aplicarRegiao(false);
 render();
 renderDefesa();
 carregarAvisos();
@@ -906,7 +981,7 @@ let riscoTimer = null;
 function carregarRisco(){
   const box = document.getElementById("risco-box");
   if (!box || !API_ATUALIZAR) return;
-  fetch(API_ATUALIZAR + "/risco", { cache: "no-store" })
+  fetch(API_ATUALIZAR + "/risco" + (regiaoSel === "baixada" ? "?regiao=baixada-santista" : ""), { cache: "no-store" })
     .then(function(r){ return r.json(); })
     .then(function(j){
       if (!j || !j.ok){ box.className = ""; return; }
