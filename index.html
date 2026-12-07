@@ -253,7 +253,7 @@ main{flex:1;position:relative;min-width:0}
       <span>Pontos recorrentes (Defesa Civil)<small id="defesa-info">carregando…</small></span>
     </button>
     <button id="btn-atualizar"><span aria-hidden="true">↻</span> Atualizar dados</button>
-    <div class="dica">Busca no CGE o dia escolhido, hoje e ontem.</div>
+    <div class="dica">Busca no CGE o dia escolhido, hoje e ontem. Aberto a todos os visitantes (limite de 2 atualizações por hora por pessoa).</div>
     <div id="risco-box" role="status" aria-live="polite">
       <b>Risco de alagamento (previsão)</b> <span id="risco-resumo"></span>
       <span class="mais" id="risco-toggle">ver locais</span>
@@ -838,15 +838,13 @@ document.getElementById("btn-atualizar").onclick = function(){
     window.alert("Atualizacao automatica nao configurada neste site.\\nUse o script atualizar.js ou configure o Worker.");
     return;
   }
-  var token = sessionStorage.getItem("tokenAtualizacao");
-  if (!token){
-    token = window.prompt("Senha de atualização. A busca na CGE leva apenas alguns segundos.") || "";
-    if (!token) return;
-    sessionStorage.setItem("tokenAtualizacao", token);
-  }
+  // botao publico: sem senha; o Worker aplica limites anti-spam (2 por pessoa/hora)
   const btn = this;
   btn.disabled = true; btn.innerHTML = "Atualizando…";
-  fetch(API_ATUALIZAR + "/atualizar", { method: "POST", headers: { "x-token": token, "Content-Type": "application/json" }, body: JSON.stringify({ dataInicio: diaSel || hojeISO(), dataFim: hojeISO() }) })
+  var token = sessionStorage.getItem("tokenAtualizacao") || "";
+  var cabecalhos = { "Content-Type": "application/json" };
+  if (token) cabecalhos["x-token"] = token; // senha correta = acesso sem limites
+  fetch(API_ATUALIZAR + "/atualizar", { method: "POST", headers: cabecalhos, body: JSON.stringify({ dataInicio: diaSel || hojeISO(), dataFim: hojeISO() }) })
     .then(function(r){
       return r.text().then(function(t){
         var j = null;
@@ -868,6 +866,10 @@ document.getElementById("btn-atualizar").onclick = function(){
         if (res.status === 401) sessionStorage.removeItem("tokenAtualizacao");
         var cf2 = res.body.conferencia || {};
         var msgErro = (res.body.erro || "erro " + res.status);
+        if (res.status === 429){
+          window.alert("Calma! " + msgErro);
+          return;
+        }
         if (cf2.falta && cf2.falta.length) msgErro += "\nNão gravados: " + cf2.falta.slice(0, 5).join("; ") + (cf2.falta.length > 5 ? " …" : "");
         if (res.body.log && res.body.log.length) msgErro += "\n" + res.body.log.slice(-3).join("\n");
         window.alert("ATENÇÃO: os dados NÃO foram atualizados.\n" + msgErro);
