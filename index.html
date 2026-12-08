@@ -407,7 +407,7 @@ const VISTAS_REGIAO = {
   sp: { centro: [-23.5505, -46.6333], zoom: 11, titulo: "Alagamentos · São Paulo", doc: "Mapa de Alagamentos — São Paulo",
         subtitulo: null },
   baixada: { centro: [-24.0300, -46.4500], zoom: 11, titulo: "Alagamentos · Baixada Santista", doc: "Mapa de Alagamentos — Baixada Santista",
-        subtitulo: "Região em preparação · chuva ao vivo por município (Open-Meteo) · pontos e maré com a fonte NPH-Unisanta (chave em aprovação)" }
+        subtitulo: "Região em preparação · chuva ao vivo por município (Open-Meteo) · pontos e maré entram com a fonte NPH-Unisanta (chave em aprovação)" }
 };
 function aplicarRegiao(voar){
   const V = VISTAS_REGIAO[regiaoSel];
@@ -555,12 +555,12 @@ function render(){
 
   if (abaSel === "historico"){
     if (regiaoSel !== "sp"){
-      document.getElementById("stats").innerHTML = "O histórico de pontos confirmados hoje cobre <b>São Paulo (CGE)</b>. O histórico da Baixada Santista começa junto com a coleta NPH-Unisanta.";
+      document.getElementById("stats").innerHTML = "O histórico de pontos confirmados hoje cobre <b>São Paulo (CGE)</b>. O da Baixada Santista começa com a fonte NPH-Unisanta.";
       const listaA = document.getElementById("lista");
       listaA.innerHTML = "";
       const av = document.createElement("div");
       av.className = "card vazio";
-      av.innerHTML = "Aguarde a ativação da coleta da região: pluviômetros, marégrafos e pontos da Baixada Santista entrarão no mesmo seletor de região que você está usando agora.";
+      av.innerHTML = "Pluviômetros, marégrafos e pontos de alagamento da Baixada Santista entrarão neste mapa com a fonte NPH-Unisanta.";
       listaA.appendChild(av);
       atualizaResumo([]);
       return;
@@ -615,7 +615,7 @@ function render(){
     const v = document.createElement("div");
     v.className = "card vazio";
     if (regiaoSel !== "sp"){
-      v.innerHTML = "<b>Coleta da Baixada Santista em preparação.</b><br>A chuva ao vivo dos 9 municípios já está no painel \"Chuva agora\" acima, e o painel do INMET já cobre o litoral. Os pontos de alagamento e a maré da região entram quando a fonte NPH-Unisanta for ativada.";
+      v.innerHTML = "<b>Coleta da Baixada Santista em preparação.</b><br>A chuva ao vivo dos 9 municípios já está no painel \"Chuva agora\" acima, e o painel do INMET já cobre o litoral. Os pontos de alagamento e a maré entram com a fonte NPH-Unisanta.";
       lista.appendChild(v);
       return;
     }
@@ -983,7 +983,7 @@ document.getElementById("btn-atualizar").onclick = function(){
     return;
   }
   if (regiaoSel !== "sp"){
-    window.alert("A coleta pelo botão busca a CGE de São Paulo (capital). A coleta da Baixada Santista começa junto com a fonte NPH-Unisanta — a chuva ao vivo da região já está no painel Chuva agora.");
+    window.alert("A coleta pelo botão busca a CGE de São Paulo (capital). A coleta da Baixada Santista começa com a fonte NPH-Unisanta — a chuva ao vivo da região já está no painel \"Chuva agora\".");
     return;
   }
   // botao publico: sem senha; o Worker aplica limites anti-spam (2 por pessoa/hora)
