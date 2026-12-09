@@ -890,8 +890,20 @@ function bindFiltros(){
       if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); fn(); }
     });
   };
-  kpiAcao("kpi-intrans", function(){ trocarAbaPainel("pontos"); alternarSituacao("intransitavel"); });
-  kpiAcao("kpi-trans", function(){ trocarAbaPainel("pontos"); alternarSituacao("transitavel"); });
+  kpiAcao("kpi-intrans", function(){
+    trocarAbaPainel("pontos");
+    const jaFiltrado = sitsAtivas.intransitavel && !sitsAtivas.transitavel;
+    sitsAtivas = jaFiltrado ? { intransitavel: true, transitavel: true } : { intransitavel: true, transitavel: false };
+    aplicaKpi();
+    render();
+  });
+  kpiAcao("kpi-trans", function(){
+    trocarAbaPainel("pontos");
+    const jaFiltrado = sitsAtivas.transitavel && !sitsAtivas.intransitavel;
+    sitsAtivas = jaFiltrado ? { intransitavel: true, transitavel: true } : { intransitavel: false, transitavel: true };
+    aplicaKpi();
+    render();
+  });
   kpiAcao("kpi-total", function(){
     sitsAtivas = { intransitavel: true, transitavel: true };
     aplicaKpi();
