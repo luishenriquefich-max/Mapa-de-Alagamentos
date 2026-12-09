@@ -27,7 +27,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 #app{display:flex;height:100vh;height:100dvh}
 
 /* ---------- painel ---------- */
-#painel{width:396px;min-width:340px;background:#fff;border-right:1px solid var(--linha);display:flex;flex-direction:column;z-index:500;box-shadow:2px 0 16px rgba(16,36,56,.05)}
+#painel{width:var(--largura-painel,396px);min-width:320px;max-width:min(720px,60vw);background:#fff;border-right:1px solid var(--linha);display:flex;flex-direction:column;position:relative;z-index:500;box-shadow:2px 0 16px rgba(16,36,56,.05)}
+#handle{position:absolute;top:0;right:-3px;width:7px;height:100%;cursor:col-resize;z-index:600}
+#handle:hover,#handle.ativo{background:rgba(47,123,214,.22)}
 
 #topo{background:linear-gradient(140deg,#0b2a45 0%,#12395c 55%,#1a4a75 100%);color:#fff;padding:18px 20px 16px}
 .marca{display:flex;align-items:center;gap:10px}
@@ -145,7 +147,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .card.dia-item .ir{font-size:11px;color:var(--azul3);font-weight:600}
 .card.vazio{cursor:default;background:#fbfdff;border-style:dashed;color:var(--texto2);font-size:12.5px;line-height:1.6}
 /* chuva agora (painel fixo no topo, abaixo do INMET) */
-#chuva-agora,#rios-agora{margin-top:12px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:9px 11px;color:#fff}
+#chuva-agora,#rios-agora{margin-top:12px;background:#12395c;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:9px 11px;color:#fff}
 #chuva-agora .chuva-cabeca{display:flex;align-items:baseline;gap:8px}
 #chuva-agora .chuva-cabeca b{font-size:12px}
 #chuva-agora .chuva-cabeca .resumo-chuva{flex:1;font-size:11px;opacity:.85}
@@ -196,6 +198,7 @@ main{flex:1;position:relative;min-width:0}
 
 @media (max-width:860px){
   #app{flex-direction:column}
+  #handle{display:none}
   #painel{position:absolute;inset:0 auto 0 0;width:92%;max-width:400px;transform:translateX(-100%);transition:transform .25s ease}
   #painel.aberto{transform:translateX(0)}
   #btn-abrir{display:flex;align-items:center;gap:6px}
@@ -1168,6 +1171,36 @@ document.getElementById("risco-toggle").onclick = function(){
 };
 carregarRisco();
 carregarRios();
+
+/* ---------- barra redimensionavel do painel (desktop) ---------- */
+(function(){
+  const painel = document.getElementById("painel");
+  const salvo = parseInt(localStorage.getItem("larguraPainel"), 10);
+  if (salvo >= 320) document.documentElement.style.setProperty("--largura-painel", salvo + "px");
+  const handle = document.createElement("div");
+  handle.id = "handle";
+  handle.title = "Arraste para aumentar ou diminuir o painel";
+  painel.appendChild(handle);
+  handle.addEventListener("pointerdown", function(ev){
+    ev.preventDefault();
+    handle.classList.add("ativo");
+    handle.setPointerCapture(ev.pointerId);
+    const mover = function(ev2){
+      const largura = Math.min(Math.max(ev2.clientX, 320), Math.min(720, Math.round(window.innerWidth * 0.6)));
+      document.documentElement.style.setProperty("--largura-painel", largura + "px");
+      map.invalidateSize();
+    };
+    const soltar = function(ev2){
+      handle.classList.remove("ativo");
+      handle.removeEventListener("pointermove", mover);
+      handle.removeEventListener("pointerup", soltar);
+      localStorage.setItem("larguraPainel", parseInt(getComputedStyle(document.documentElement).getPropertyValue("--largura-painel"), 10) + "");
+      map.invalidateSize();
+    };
+    handle.addEventListener("pointermove", mover);
+    handle.addEventListener("pointerup", soltar);
+  });
+})();
 
 /* ---------- saude da publicacao: confere base x pagina no Worker ---------- */
 function carregarSaude(){
