@@ -1,6 +1,60 @@
 [
  {
+  "id": "cge-2026-12-09-3",
+  "data": "2026-12-09",
+  "horaInicio": "19:07",
+  "horaFim": "",
+  "status": "ativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Leste",
+  "bairro": "Aricanduva/Vila Formosa",
+  "via": "Av. Reg Feijo",
+  "sentido": "Centro/Bairro",
+  "referencia": "R. Arnaldo Rosa",
+  "lat": -23.558686,
+  "lon": -46.5698258,
+  "precisao": "via",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=09%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
   "id": "cge-2026-12-09-2",
+  "data": "2026-12-09",
+  "horaInicio": "19:03",
+  "horaFim": "",
+  "status": "ativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Oeste",
+  "bairro": "Butant\u00e3",
+  "via": "Av. Prof. Francisco Morato",
+  "sentido": "Bairro/Centro",
+  "referencia": "Av. Prof. Gioia Martins",
+  "lat": -23.5850613,
+  "lon": -46.7203713,
+  "precisao": "via+bairro",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=09%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
+  "id": "cge-2026-12-09-1",
+  "data": "2026-12-09",
+  "horaInicio": "18:59",
+  "horaFim": "",
+  "status": "ativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Norte",
+  "bairro": "Vila Maria/Vila Guilherme",
+  "via": "Av. Sanat\u00f3rio",
+  "sentido": "Ambos",
+  "referencia": "Av. Edu Chaves",
+  "lat": -23.4729464,
+  "lon": -46.5720599,
+  "precisao": "via",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=09%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
+  "id": "cge-2026-12-09-5",
   "data": "2026-12-09",
   "horaInicio": "17:10",
   "horaFim": "18:40",
@@ -18,7 +72,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=09%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-09-1",
+  "id": "cge-2026-12-09-4",
   "data": "2026-12-09",
   "horaInicio": "16:40",
   "horaFim": "17:40",
@@ -36,7 +90,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=09%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-09-3",
+  "id": "cge-2026-12-09-6",
   "data": "2026-12-09",
   "horaInicio": "16:00",
   "horaFim": "16:50",
