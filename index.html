@@ -29,6 +29,11 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 /* ---------- painel ---------- */
 #painel{width:var(--largura-painel,396px);min-width:320px;max-width:min(720px,60vw);background:#fff;border-right:1px solid var(--linha);display:flex;flex-direction:column;position:relative;z-index:500;box-shadow:2px 0 16px rgba(16,36,56,.05)}
 #handle{position:absolute;top:0;right:-3px;width:7px;height:100%;cursor:col-resize;z-index:600}
+.leaflet-control-defesa button{background:#fff;border:none;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.35);padding:8px 11px;font:600 12px/1 system-ui,-apple-system,sans-serif;color:#0b2a45;cursor:pointer;display:flex;align-items:center;gap:7px}
+.leaflet-control-defesa button .pt{width:9px;height:9px;border-radius:50%;background:#2f7bd6;border:1.5px solid #0b2a45;flex:none}
+.leaflet-control-defesa button.on{background:#12395c;color:#fff}
+.leaflet-control-defesa button.on .pt{background:#7db8ec;border-color:#fff}
+.leaflet-control-defesa button:disabled{opacity:.55;cursor:default}
 #handle:hover,#handle.ativo{background:rgba(47,123,214,.22)}
 
 #topo{background:linear-gradient(140deg,#0b2a45 0%,#12395c 55%,#1a4a75 100%);color:#fff;padding:18px 20px 16px}
@@ -344,6 +349,14 @@ const baseHibrido = L.layerGroup([
 ]).addTo(map);
 L.control.layers({ "Ruas": baseRuas, "Satélite": baseSatelite, "Satélite + ruas": baseHibrido }, null, { position: "topright", collapsed: true }).addTo(map);
 L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
+const ctlDefesa = L.control({ position: "topright" });
+ctlDefesa.onAdd = function(){
+  const div = L.DomUtil.create("div", "leaflet-control leaflet-control-defesa");
+  div.innerHTML = '<button id="btn-defesa-mapa" aria-pressed="false" title="Pontos recorrentes da Defesa Civil — base histórica (não é tempo real)"><span class="pt" aria-hidden="true"></span>Recorrentes</button>';
+  L.DomEvent.disableClickPropagation(div);
+  return div;
+};
+ctlDefesa.addTo(map);
 const camada = L.layerGroup().addTo(map);
 const camadaDefesa = L.layerGroup();
 const camadaRisco = L.layerGroup().addTo(map);
@@ -441,6 +454,8 @@ function aplicarRegiao(voar){
   const desabilita = regiaoSel !== "sp";
   document.getElementById("f-dia").disabled = desabilita;
   document.getElementById("btn-hoje").disabled = desabilita;
+  const ctlDefesaEl = document.querySelector(".leaflet-control-defesa");
+  if (ctlDefesaEl) ctlDefesaEl.style.display = desabilita ? "none" : "";
   document.querySelectorAll(".dia-cabeca .modo button").forEach(function(b){ b.disabled = desabilita; });
   try {
     const u = new URL(location.href);
@@ -958,8 +973,18 @@ function popupDefesa(p){
   return h;
 }
 
+function sincronizarBotaoDefesa(){
+  const chk = document.getElementById("f-defesa");
+  const btn = document.getElementById("btn-defesa-mapa");
+  if (!btn) return;
+  btn.disabled = chk.disabled;
+  btn.setAttribute("aria-pressed", chk.getAttribute("aria-checked"));
+  btn.className = chk.getAttribute("aria-checked") === "true" ? "on" : "";
+}
+
 function renderDefesa(){
   camadaDefesa.clearLayers();
+  sincronizarBotaoDefesa();
   const info = document.getElementById("defesa-info");
   const chk = document.getElementById("f-defesa");
   if (!DADOS_DEFESA || !DADOS_DEFESA.pontos || !DADOS_DEFESA.pontos.length){
@@ -1222,6 +1247,12 @@ carregarSaude();
 
 document.getElementById("f-defesa").addEventListener("click", function(){
   this.setAttribute("aria-checked", this.getAttribute("aria-checked") === "true" ? "false" : "true");
+  renderDefesa();
+});
+document.getElementById("btn-defesa-mapa").addEventListener("click", function(){
+  const chk = document.getElementById("f-defesa");
+  if (chk.disabled) return;
+  chk.setAttribute("aria-checked", chk.getAttribute("aria-checked") === "true" ? "false" : "true");
   renderDefesa();
 });
 </script>
