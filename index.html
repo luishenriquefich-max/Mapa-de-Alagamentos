@@ -1184,21 +1184,23 @@ carregarRios();
   handle.addEventListener("pointerdown", function(ev){
     ev.preventDefault();
     handle.classList.add("ativo");
-    handle.setPointerCapture(ev.pointerId);
+    try { handle.setPointerCapture(ev.pointerId); } catch (e) { /* captura indisponivel: segue via documento */ }
     const mover = function(ev2){
       const largura = Math.min(Math.max(ev2.clientX, 320), Math.min(720, Math.round(window.innerWidth * 0.6)));
       document.documentElement.style.setProperty("--largura-painel", largura + "px");
       map.invalidateSize();
     };
-    const soltar = function(ev2){
+    const soltar = function(){
       handle.classList.remove("ativo");
-      handle.removeEventListener("pointermove", mover);
-      handle.removeEventListener("pointerup", soltar);
+      document.removeEventListener("pointermove", mover);
+      document.removeEventListener("pointerup", soltar);
+      document.removeEventListener("pointercancel", soltar);
       localStorage.setItem("larguraPainel", parseInt(getComputedStyle(document.documentElement).getPropertyValue("--largura-painel"), 10) + "");
       map.invalidateSize();
     };
-    handle.addEventListener("pointermove", mover);
-    handle.addEventListener("pointerup", soltar);
+    document.addEventListener("pointermove", mover);
+    document.addEventListener("pointerup", soltar);
+    document.addEventListener("pointercancel", soltar);
   });
 })();
 
