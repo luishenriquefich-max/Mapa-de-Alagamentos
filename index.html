@@ -262,6 +262,10 @@ main{flex:1;position:relative;min-width:0}
      <div class="chuva-cabeca"><b>Rios e córregos agora</b><span class="mais" id="rios-toggle">ver estações</span></div>
      <div class="chuva-corpo">Consultando o nível dos rios…</div>
     </div>
+    <div id="mare-agora" aria-live="polite" style="display:none">
+     <div class="chuva-cabeca"><b>Maré agora</b></div>
+     <div class="chuva-corpo">Consultando o nível do mar…</div>
+    </div>
     <div id="risco-box" role="status" aria-live="polite">
      <b>Risco de alagamento (previsão)</b> <span id="risco-resumo"></span>
      <span class="mais" id="risco-toggle">ver locais</span>
@@ -444,7 +448,7 @@ const VISTAS_REGIAO = {
   sp: { centro: [-23.5505, -46.6333], zoom: 11, titulo: "Alagamentos · São Paulo", doc: "Mapa de Alagamentos — São Paulo",
         subtitulo: null },
   baixada: { centro: [-24.0300, -46.4500], zoom: 11, titulo: "Alagamentos · Baixada Santista", doc: "Mapa de Alagamentos — Baixada Santista",
-        subtitulo: "Região em preparação · chuva ao vivo por município (Open-Meteo) · pontos e maré entram com a fonte NPH-Unisanta (chave em aprovação)" }
+        subtitulo: "Região em preparação · chuva e maré observadas (NPH-Unisanta) · pontos de alagamento em preparação" }
 };
 function aplicarRegiao(voar){
   const V = VISTAS_REGIAO[regiaoSel];
@@ -477,6 +481,7 @@ function trocarRegiao(r){
   render();
   carregarRisco();
   carregarRios();
+  carregarBaixada();
 }
 
 /* ---------- seleção por período (dia ou semana) ---------- */
@@ -595,12 +600,12 @@ function render(){
 
   if (abaSel === "historico"){
     if (regiaoSel !== "sp"){
-      document.getElementById("stats").innerHTML = "O histórico de pontos confirmados hoje cobre <b>São Paulo (CGE)</b>. O da Baixada Santista começa com a fonte NPH-Unisanta.";
+      document.getElementById("stats").innerHTML = "O histórico de pontos confirmados hoje cobre <b>São Paulo (CGE)</b>. O da Baixada Santista entra com a fonte NPH-Unisanta.";
       const listaA = document.getElementById("lista");
       listaA.innerHTML = "";
       const av = document.createElement("div");
       av.className = "card vazio";
-      av.innerHTML = "Pluviômetros, marégrafos e pontos de alagamento da Baixada Santista entrarão neste mapa com a fonte NPH-Unisanta.";
+      av.innerHTML = "A chuva e a maré observadas já estão na aba \"Agora\". Os pontos de alagamento da Baixada Santista entram com a fonte NPH-Unisanta.";
       listaA.appendChild(av);
       atualizaResumo([]);
       return;
@@ -655,7 +660,7 @@ function render(){
     const v = document.createElement("div");
     v.className = "card vazio";
     if (regiaoSel !== "sp"){
-      v.innerHTML = "<b>Coleta da Baixada Santista em preparação.</b><br>A chuva ao vivo dos 9 municípios já está no painel \"Chuva agora\" acima, e o painel do INMET já cobre o litoral. Os pontos de alagamento e a maré entram com a fonte NPH-Unisanta.";
+      v.innerHTML = "<b>Coleta da Baixada Santista em preparação.</b><br>A chuva e a maré observadas dos 9 municípios já estão na aba \"Agora\", e o painel do INMET já cobre o litoral. Os pontos de alagamento entram com a fonte NPH-Unisanta.";
       lista.appendChild(v);
       return;
     }
@@ -702,6 +707,38 @@ function renderChuva(){
     box.querySelector(".chuva-corpo").innerHTML = "Consultando a chuva na cidade…";
     return;
   }
+  if (regiaoSel === "baixada" && baixadaDados && baixadaDados.ok && baixadaDados.chuva && baixadaDados.chuva.length){
+    // chuva OBSERVADA por pluviometros NPH (mais confiavel que previsao)
+    const cidades = baixadaDados.chuva.slice().sort(function(a, b){
+      return (b.mm2h - a.mm2h) || (b.mm1h - a.mm1h);
+    });
+    const chovendo = cidades.filter(function(c){ return c.mm2h >= 2 || c.mm1h >= 2; }).length;
+    const pico = cidades[0];
+    const cabeca = box.querySelector(".chuva-cabeca");
+    cabeca.innerHTML = "<b>Chuva agora (observada)</b> <span class='resumo-chuva'>" +
+      (chovendo ? "chovendo em " + chovendo + " de " + cidades.length + " municípios" : "sem chuva relevante") +
+      " · pico " + pico.mm2h + " mm/2h (" + esc(pico.cidade) + ")</span>" +
+      "<span class='mais' id='chuva-toggle'>" + (chuvaAberto ? "ocultar municípios" : "ver municípios") + "</span>";
+    let hb = "";
+    cidades.forEach(function(c){
+      const mm = c.mm2h || 0;
+      const pct = Math.min(100, Math.round(mm / LIMIAR_CHUVA_2H * 100));
+      const cor = corChuva(mm);
+      hb += '<div class="linha-est">' +
+        '<span class="regiao">' + esc(c.cidade) + "<small>1h " + c.mm1h + " mm · 24h " + c.mm24h + " mm · " + esc(c.estacao) + "</small></span>" +
+        '<span class="barra"><i style="width:' + pct + "%;background:" + cor + '"></i></span>' +
+        '<span class="valores"><b style="color:' + cor + '">' + mm + " mm</b> · " + pct + "%</span></div>";
+    });
+    hb += '<div class="rodape">Pluviômetros em campo (NPH-Unisanta · CC BY-NC 4.0). Percentual relativo ao limiar de alagamento (' + LIMIAR_CHUVA_2H + " mm/2h). Atualizado " + esc(baixadaDados.atualizadoEm || "…") + " · atualiza a cada 5 min.</div>";
+    box.querySelector(".chuva-corpo").innerHTML = hb;
+    box.classList.toggle("fechado", !chuvaAberto);
+    document.getElementById("chuva-toggle").onclick = function(ev){
+      ev.stopPropagation();
+      chuvaAberto = !chuvaAberto;
+      renderChuva();
+    };
+    return;
+  }
   // MAIS CHUVA PRIMEIRO: ordena decrescente pelo acumulado de 2h (e 1h como desempate)
   const ordenadas = chuvaEstacoes.slice().sort(function(a, b){
     return (b.mm2h - a.mm2h) || (b.mm1h - a.mm1h) || (b.previsto1h - a.previsto1h);
@@ -737,6 +774,50 @@ function renderChuva(){
     chuvaAberto = !chuvaAberto;
     renderChuva();
   };
+}
+
+/* ---------- Baixada Santista: chuva e maré observadas (NPH-Unisanta, 5 min) ---------- */
+let baixadaDados = null;
+let baixadaTimer = null;
+
+function renderMare(){
+  const box = document.getElementById("mare-agora");
+  if (!box) return;
+  if (regiaoSel !== "baixada"){ box.style.display = "none"; return; }
+  box.style.display = "";
+  const m = baixadaDados && baixadaDados.mare;
+  if (!m){
+    box.querySelector(".chuva-cabeca").innerHTML = "<b>Maré agora</b>";
+    box.querySelector(".chuva-corpo").innerHTML = "Marégrafo sem transmissão no momento.";
+    return;
+  }
+  const tend = m.tendencia === "up" ? "▲ subindo" : (m.tendencia === "down" ? "▼ baixando" : "— estável");
+  const fmt = function(v){ return v.toFixed(2).replace(".", ","); };
+  box.querySelector(".chuva-cabeca").innerHTML = "<b>Maré agora</b> <span class='resumo-chuva'>" + fmt(m.nivel_m) + " m · " + tend + "</span>";
+  box.querySelector(".chuva-corpo").innerHTML =
+    "Nível do mar em <b>" + esc(m.estacao) + "</b>: <b>" + fmt(m.nivel_m) + " m</b> · " + tend +
+    "<br>Mínima/máxima de 24h: " + fmt(m.min24h_m) + " m / " + fmt(m.max24h_m) + " m" +
+    "<br><small>Dados: NPH-Unisanta · CC BY-NC 4.0 · atualizado " + esc(m.atualizadoEm || "—") + "</small>";
+}
+
+function carregarBaixada(){
+  const box = document.getElementById("mare-agora");
+  if (regiaoSel !== "baixada"){
+    if (box) box.style.display = "none";
+    baixadaDados = null;
+    return;
+  }
+  if (!API_ATUALIZAR) return;
+  fetch(API_ATUALIZAR + "/baixada", { cache: "no-store" })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if (!j || !j.ok) return;
+      baixadaDados = j;
+      renderChuva();
+      renderMare();
+    })
+    .catch(function(){ /* mantém o último estado */ });
+  if (!baixadaTimer) baixadaTimer = setInterval(carregarBaixada, 5 * 60 * 1000);
 }
 
 /* ---------- Rios e córregos agora (SP Águas SIBH, 5 min) ---------- */
@@ -1151,7 +1232,7 @@ document.getElementById("btn-atualizar").onclick = function(){
     return;
   }
   if (regiaoSel !== "sp"){
-    window.alert("A coleta pelo botão busca a CGE de São Paulo (capital). A coleta da Baixada Santista começa com a fonte NPH-Unisanta — a chuva ao vivo da região já está no painel \"Chuva agora\".");
+    window.alert("A coleta pelo botão busca a CGE de São Paulo (capital). Os pontos da Baixada Santista entram com a fonte NPH-Unisanta — a chuva e a maré observadas da região já estão na aba \"Agora\".");
     return;
   }
   // botao publico: sem senha; o Worker aplica limites anti-spam (2 por pessoa/hora)
@@ -1267,6 +1348,7 @@ document.getElementById("risco-toggle").onclick = function(){
 };
 carregarRisco();
 carregarRios();
+carregarBaixada();
 
 /* ---------- barra redimensionavel do painel (desktop) ---------- */
 (function(){
