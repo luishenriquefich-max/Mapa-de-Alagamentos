@@ -716,8 +716,9 @@ function renderChuva(){
     const pico = cidades[0];
     const cabeca = box.querySelector(".chuva-cabeca");
     cabeca.innerHTML = "<b>Chuva agora (observada)</b> <span class='resumo-chuva'>" +
-      (chovendo ? "chovendo em " + chovendo + " de " + cidades.length + " municípios" : "sem chuva relevante") +
-      " · pico " + pico.mm2h + " mm/2h (" + esc(pico.cidade) + ")</span>" +
+      (chovendo
+        ? "chovendo em " + chovendo + " de " + cidades.length + " municípios · pico " + pico.mm2h + " mm/2h (" + esc(pico.cidade) + ")"
+        : "sem chuva relevante agora") + "</span>" +
       "<span class='mais' id='chuva-toggle'>" + (chuvaAberto ? "ocultar municípios" : "ver municípios") + "</span>";
     let hb = "";
     cidades.forEach(function(c){
