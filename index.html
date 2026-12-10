@@ -186,6 +186,8 @@ main{flex:1;position:relative;min-width:0}
 /* pílulas sobre o mapa */
 #resumo-mapa{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:1000;display:flex;gap:8px;pointer-events:none}
 #resumo-mapa .p{background:rgba(255,255,255,.96);border-radius:999px;padding:7px 14px;font-size:12px;box-shadow:var(--sombra);color:#33465a;white-space:nowrap}
+#toast-base{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:#0b2a45;color:#fff;padding:10px 16px;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.35);font-size:13px;font-weight:600;z-index:1100;opacity:0;pointer-events:none;transition:opacity .3s;max-width:92%;text-align:center;cursor:pointer}
+#toast-base.on{opacity:1;pointer-events:auto}
 #resumo-mapa b{color:var(--texto)}
 
 #rodape{padding:12px 20px 18px;font-size:10.5px;color:var(--texto2);line-height:1.6;border-top:1px solid var(--linha);background:#fafcfe}
@@ -314,6 +316,7 @@ main{flex:1;position:relative;min-width:0}
  </aside>
  <main>
   <div id="mapa" role="application" aria-label="Mapa de alagamentos de São Paulo"></div>
+  <div id="toast-base" role="status" aria-live="polite"></div>
   <div id="resumo-mapa">
    <div class="p" id="p-dia" aria-hidden="true">–</div>
    <div class="p" id="p-inmet" aria-hidden="true"></div>
@@ -468,6 +471,7 @@ function aplicarRegiao(voar){
 function trocarRegiao(r){
   if (r === regiaoSel) return;
   regiaoSel = r;
+  if (r === "sp") verificarNovaBase();
   camadaRisco.clearLayers();
   aplicarRegiao(true);
   render();
@@ -1073,6 +1077,71 @@ function carregarAvisos(){
     });
 }
 
+/* ---------- atualização automática da base (sem recarregar a página) ---------- */
+let ultimaBaseTxt = null;
+let toastBaseTimer = null;
+
+function mostrarToastBase(antes, nova){
+  const t = document.getElementById("toast-base");
+  const dif = nova.length - antes.length;
+  const hoje = hojeISO();
+  const novosHoje = nova.filter(function(r){ return r.data === hoje; }).length -
+    antes.filter(function(r){ return r.data === hoje; }).length;
+  let msg = "↻ Base atualizada";
+  if (dif > 0) msg += " · +" + dif + (dif === 1 ? " ponto" : " pontos");
+  if (novosHoje > 0 && diaSel !== hoje) msg += " · " + novosHoje + (novosHoje === 1 ? " ponto" : " pontos") + " hoje — toque para ver";
+  t.textContent = msg;
+  t.className = "on";
+  t.onclick = function(){
+    if (novosHoje > 0 && diaSel !== hoje) irPara(hoje);
+    t.className = "";
+  };
+  clearTimeout(toastBaseTimer);
+  toastBaseTimer = setTimeout(function(){ t.className = ""; }, 9000);
+}
+
+function aplicarNovaBase(txt){
+  const nova = JSON.parse(txt);
+  const antes = dados.slice();
+  const manter = diaSel;
+  dados = nova.slice();
+  dias = Array.from(new Set(dados.map(function(r){ return r.data; }).filter(Boolean))).sort().reverse();
+  montarSelecaoDia(manter);
+  render();
+  const agora = new Date();
+  const hh = ("0" + agora.getHours()).slice(-2) + ":" + ("0" + agora.getMinutes()).slice(-2);
+  document.getElementById("subtitulo").textContent = nova.length + " registros · CGE · atualizado às " + hh;
+  mostrarToastBase(antes, nova);
+}
+
+function verificarNovaBase(){
+  if (document.hidden || regiaoSel !== "sp") return;
+  fetch("base.json?v=" + Date.now(), { cache: "no-store" })
+    .then(function(r){ return r.ok ? r.text() : null; })
+    .then(function(txt){
+      if (!txt) return;
+      if (ultimaBaseTxt === txt) return;
+      const primeira = ultimaBaseTxt === null;
+      ultimaBaseTxt = txt;
+      if (primeira){
+        /* a página pode ter vindo do cache do CDN: aplica se a base já for mais nova */
+        try {
+          const nova = JSON.parse(txt);
+          if (nova.length !== dados.length) aplicarNovaBase(txt);
+        } catch (e) { /* base ilegível: mantém o estado atual */ }
+        return;
+      }
+      try { aplicarNovaBase(txt); } catch (e) { /* mantém o estado atual */ }
+    })
+    .catch(function(){ /* sem conexão: tenta de novo no próximo ciclo */ });
+}
+
+function iniciarAutoAtualizacao(){
+  verificarNovaBase();
+  setInterval(verificarNovaBase, 90 * 1000);
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) verificarNovaBase(); });
+}
+
 /* ---------- URL do Worker / atualizacao ---------- */
 const API_ATUALIZAR = window.API_ATUALIZAR || "";
 
@@ -1105,10 +1174,10 @@ document.getElementById("btn-atualizar").onclick = function(){
       btn.disabled = false; btn.innerHTML = '<span aria-hidden="true">↻</span> Atualizar dados';
       if (res.status === 200 && res.body.ok){
         var cf = res.body.conferencia || {};
-        window.alert("Atualização concluída e conferida no repositório.\nPeríodo verificado: " + res.body.periodo +
+        window.alert("Atualização concluída e conferida no repositório.\nA página vai se atualizar sozinha em 1–2 minutos.\nPeríodo verificado: " + res.body.periodo +
           "\nTotal na base: " + res.body.totalRegistros + " registros em " + res.body.diasComChuva + " dias de chuva." +
           (cf.registrosNoRepo != null ? "\nConferência: " + cf.registrosNoRepo + " registros gravados." : ""));
-        location.reload();
+        verificarNovaBase(); /* a página se atualiza sozinha quando o Pages publicar (1–2 min) */
       } else {
         if (res.status === 401) sessionStorage.removeItem("tokenAtualizacao");
         var cf2 = res.body.conferencia || {};
@@ -1131,6 +1200,7 @@ document.getElementById("btn-atualizar").onclick = function(){
 bindFiltros();
 trocarAbaPainel("pontos");
 carregarBase();
+iniciarAutoAtualizacao();
 document.querySelectorAll(".regiao-nav .modo button").forEach(function(el){
   el.addEventListener("click", function(){ trocarRegiao(el.getAttribute("data-regiao")); });
 });
