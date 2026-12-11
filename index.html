@@ -34,6 +34,19 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .leaflet-control-defesa button.on{background:#12395c;color:#fff}
 .leaflet-control-defesa button.on .pt{background:#7db8ec;border-color:#fff}
 .leaflet-control-defesa button:disabled{opacity:.55;cursor:default}
+.leaflet-control-camadas{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.leaflet-control-camadas button{background:#fff;border:none;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.35);padding:8px 11px;font:600 12px/1 system-ui,-apple-system,sans-serif;color:#0b2a45;cursor:pointer;display:flex;align-items:center;gap:7px}
+.leaflet-control-camadas button .pt{width:9px;height:9px;flex:none}
+.leaflet-control-camadas button .pt.radar{border-radius:50%;background:radial-gradient(circle,#39a0e8 30%,#7cd87c 100%);border:1.5px solid #0b2a45}
+.leaflet-control-camadas button .pt.rodovia{background:#e0691e;border:1.5px solid #b3540e}
+.leaflet-control-camadas button.on{background:#12395c;color:#fff}
+.leaflet-control-camadas button.on .pt{border-color:#fff}
+.leaflet-control-camadas button:disabled{opacity:.55;cursor:default}
+.linha-artesp{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:11.5px}
+.linha-artesp:last-child{border-bottom:none}
+.linha-artesp b{font-size:11.5px}
+.linha-artesp .qdo{margin-left:auto;opacity:.8;white-space:nowrap;font-size:10.5px}
+.linha-artesp.andamento b{color:#ffb35c}
 #handle:hover,#handle.ativo{background:rgba(47,123,214,.22)}
 
 #topo{background:linear-gradient(140deg,#0b2a45 0%,#12395c 55%,#1a4a75 100%);color:#fff;padding:18px 20px 16px}
@@ -152,7 +165,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .card.dia-item .ir{font-size:11px;color:var(--azul3);font-weight:600}
 .card.vazio{cursor:default;background:#fbfdff;border-style:dashed;color:var(--texto2);font-size:12.5px;line-height:1.6}
 /* chuva agora (painel fixo no topo, abaixo do INMET) */
-#chuva-agora,#rios-agora{margin-top:12px;background:#12395c;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:9px 11px;color:#fff}
+#chuva-agora,#rios-agora,#mare-agora,#artesp-agora{margin-top:12px;background:#12395c;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:9px 11px;color:#fff}
 #chuva-agora .chuva-cabeca{display:flex;align-items:baseline;gap:8px}
 #chuva-agora .chuva-cabeca b{font-size:12px}
 #chuva-agora .chuva-cabeca .resumo-chuva{flex:1;font-size:11px;opacity:.85}
@@ -262,6 +275,10 @@ main{flex:1;position:relative;min-width:0}
      <div class="chuva-cabeca"><b>Rios e córregos agora</b><span class="mais" id="rios-toggle">ver estações</span></div>
      <div class="chuva-corpo">Consultando o nível dos rios…</div>
     </div>
+    <div id="artesp-agora" aria-live="polite">
+     <div class="chuva-cabeca"><b>Rodovias agora</b><span class="mais" id="artesp-toggle">ver ocorrências</span></div>
+     <div class="chuva-corpo">Consultando alagamentos nas rodovias…</div>
+    </div>
     <div id="mare-agora" aria-live="polite" style="display:none">
      <div class="chuva-cabeca"><b>Maré agora</b></div>
      <div class="chuva-corpo">Consultando o nível do mar…</div>
@@ -332,6 +349,8 @@ main{flex:1;position:relative;min-width:0}
    <div class="linha"><span class="dot" style="background:#7d4bc4;box-shadow:0 0 0 2px #e2d4f7"></span> Ativo agora</div>
    <div class="linha"><span class="quad" style="background:rgba(47,123,214,.35);border:1.5px solid #0b2a45"></span> Recorrente (Defesa Civil)</div>
    <div class="linha"><span class="dot" style="background:#f0a832;box-shadow:0 0 0 2px #ffe0ad"></span> Risco alto (previsão)</div>
+   <div class="linha"><span class="dot" style="background:#e0691e;box-shadow:0 0 0 2px #ffd9bd"></span> Rodovia · em andamento</div>
+   <div class="linha"><span class="dot" style="background:#f0b26a"></span> Rodovia · encerrado</div>
   </div>
  </main>
 </div>
@@ -365,6 +384,15 @@ ctlDefesa.onAdd = function(){
   return div;
 };
 ctlDefesa.addTo(map);
+const ctlCamadas = L.control({ position: "topright" });
+ctlCamadas.onAdd = function(){
+  const div = L.DomUtil.create("div", "leaflet-control leaflet-control-camadas");
+  div.innerHTML = '<button id="btn-radar-mapa" aria-pressed="false" title="Radar de chuva em tempo real (RainViewer)"><span class="pt radar" aria-hidden="true"></span>Radar</button>' +
+    '<button id="btn-rodovias-mapa" aria-pressed="false" title="Alagamentos em rodovias — ocorrências das concessionárias (ARTESP)"><span class="pt rodovia" aria-hidden="true"></span>Rodovias</button>';
+  L.DomEvent.disableClickPropagation(div);
+  return div;
+};
+ctlCamadas.addTo(map);
 const camada = L.layerGroup().addTo(map);
 const camadaDefesa = L.layerGroup();
 const camadaRisco = L.layerGroup().addTo(map);
@@ -482,6 +510,7 @@ function trocarRegiao(r){
   carregarRisco();
   carregarRios();
   carregarBaixada();
+  renderArtesp();
 }
 
 /* ---------- seleção por período (dia ou semana) ---------- */
@@ -819,6 +848,142 @@ function carregarBaixada(){
     })
     .catch(function(){ /* mantém o último estado */ });
   if (!baixadaTimer) baixadaTimer = setInterval(carregarBaixada, 5 * 60 * 1000);
+}
+
+/* ---------- Radar de chuva (RainViewer, sem chave) ---------- */
+let radarLigado = false, radarCamada = null, radarTimer = null;
+
+function alternarRadar(){
+  radarLigado = !radarLigado;
+  const btn = document.getElementById("btn-radar-mapa");
+  if (btn){
+    btn.setAttribute("aria-pressed", radarLigado ? "true" : "false");
+    btn.className = radarLigado ? "on" : "";
+  }
+  if (radarLigado) atualizarRadar();
+  else if (radarCamada){ map.removeLayer(radarCamada); radarCamada = null; }
+}
+
+function atualizarRadar(){
+  if (!radarLigado) return;
+  fetch("https://api.rainviewer.com/public/weather-maps.json", { cache: "no-store" })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if (!radarLigado || !j || !j.radar || !j.radar.past || !j.radar.past.length) return;
+      const frame = j.radar.past[j.radar.past.length - 1];
+      const url = j.host + frame.path + "/256/{z}/{x}/{y}/2/1_1.png";
+      if (radarCamada) map.removeLayer(radarCamada);
+      radarCamada = L.tileLayer(url, { opacity: 0.55, attribution: "Radar de chuva: RainViewer" }).addTo(map);
+      const d = new Date(frame.time * 1000);
+      const hh = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+      const btn = document.getElementById("btn-radar-mapa");
+      if (btn) btn.title = "Radar de chuva (RainViewer) · último quadro às " + hh;
+    })
+    .catch(function(){ /* mantém o último quadro */ });
+  if (!radarTimer) radarTimer = setInterval(atualizarRadar, 5 * 60 * 1000);
+}
+
+/* ---------- Rodovias agora (ARTESP, dados abertos SP, 5 min) ---------- */
+const NOMES_RODOVIAS = { "SP150": "Anchieta", "SP160": "Imigrantes", "SP270": "Raposo Tavares", "SP280": "Castello Branco", "SP330": "Anhanguera", "SP348": "Bandeirantes", "SP070": "Ayrton Senna" };
+let artespDados = null, artespLigado = false, artespTimer = null, artespAberto = false;
+const camadaArtesp = L.layerGroup();
+
+function nomeRodovia(sp){ return NOMES_RODOVIAS[sp] ? sp + " · " + NOMES_RODOVIAS[sp] : sp; }
+
+function popupArtesp(p){
+  let s = "<b>Alagamento em rodovia</b>" +
+    '<div class="pop-linha"><i>Via</i>' + esc(nomeRodovia(p.rodovia)) + " · km " + esc(p.km) + "</div>" +
+    (p.sentido ? '<div class="pop-linha"><i>Sentido</i>' + esc(p.sentido) + "</div>" : "") +
+    '<div class="pop-linha"><i>Situação</i>' + (p.ativo ? "<b style='color:#ffb35c'>em andamento</b>" : "encerrado " + esc(p.encerramentoBR || "")) + "</div>" +
+    '<div class="pop-linha"><i>Interdição</i>' + esc(p.interdicao || "—") + "</div>" +
+    '<div class="pop-linha"><i>Início</i>' + esc(p.inicioBR) + "</div>" +
+    '<div class="pop-linha"><i>Município</i>' + esc(p.municipio) + "</div>" +
+    '<small style="display:block;margin-top:6px;color:#5a6b7b">Fonte: ARTESP · dados abertos do Estado de São Paulo.</small>';
+  return s;
+}
+
+function renderArtesp(){
+  const btn = document.getElementById("btn-rodovias-mapa");
+  if (btn){
+    btn.disabled = !artespDados;
+    btn.setAttribute("aria-pressed", artespLigado ? "true" : "false");
+    btn.className = artespLigado ? "on" : "";
+  }
+  const regiaoFoco = (regiaoSel === "baixada") ? "baixada" : "sp";
+  const foco = artespDados ? artespDados.pontos.filter(function(p){ return p.regiao === regiaoFoco; }) : [];
+  const ativos = foco.filter(function(p){ return p.ativo; });
+  const ult24 = foco.filter(function(p){ return !p.ativo && Date.now() - p.inicioMs < 24 * 60 * 60 * 1000; });
+  // painel
+  const box = document.getElementById("artesp-agora");
+  if (box){
+    if (!artespDados){
+      box.querySelector(".chuva-corpo").innerHTML = "Consultando alagamentos nas rodovias…";
+    } else {
+      const cab = box.querySelector(".chuva-cabeca");
+      cab.innerHTML = "<b>Rodovias agora</b> <span class='resumo-chuva'>" +
+        (ativos.length ? "<b style='color:#ffb35c'>" + ativos.length + " em andamento</b>" : "nenhum em andamento") +
+        " · " + ult24.length + " nas últimas 24h</span>" +
+        "<span class='mais' id='artesp-toggle'>" + (artespAberto ? "ocultar ocorrências" : "ver ocorrências") + "</span>";
+      let linhasH = "";
+      const lista = foco.slice(0, 12);
+      if (!lista.length) linhasH = "<div>Sem alagamento em rodovia nos últimos 60 dias nesta região.</div>";
+      lista.forEach(function(p){
+        linhasH += '<div class="linha-artesp' + (p.ativo ? " andamento" : "") + '" data-lat="' + p.lat + '" data-lon="' + p.lon + '">' +
+          "<span><b>" + esc(nomeRodovia(p.rodovia)) + "</b> km " + esc(p.km) +
+          (p.interdicao && /COM/i.test(p.interdicao) ? " · <b style='color:#ffb35c'>interditado</b>" : "") +
+          "<br><small>" + esc(p.municipio) + (p.sentido ? " · " + esc(p.sentido.toLowerCase()) : "") + (p.ativo ? " · desde " + esc(p.inicioBR) : " · " + esc(p.inicioBR) + " → " + esc(p.encerramentoBR || "")) + "</small></span>" +
+          '<span class="qdo">' + (p.ativo ? "●" : "") + "</span></div>";
+      });
+      linhasH += '<div class="rodape">Ocorrências das concessionárias nas rodovias estaduais (ARTESP · dados abertos SP) · atualiza a cada 5 min.</div>';
+      box.querySelector(".chuva-corpo").innerHTML = linhasH;
+      box.classList.toggle("fechado", !artespAberto);
+      document.getElementById("artesp-toggle").onclick = function(ev){
+        ev.stopPropagation();
+        artespAberto = !artespAberto;
+        renderArtesp();
+      };
+      box.querySelectorAll(".linha-artesp").forEach(function(el){
+        el.onclick = function(){
+          document.getElementById("painel").classList.remove("aberto");
+          map.flyTo([+el.getAttribute("data-lat"), +el.getAttribute("data-lon")], 13);
+        };
+      });
+    }
+  }
+  // marcadores no mapa
+  camadaArtesp.clearLayers();
+  if (artespLigado && artespDados){
+    foco.forEach(function(p){
+      L.circleMarker([p.lat, p.lon], {
+        radius: p.ativo ? 8 : 6,
+        color: p.ativo ? "#b3540e" : "#e08c3e",
+        weight: p.ativo ? 2 : 1,
+        fillColor: p.ativo ? "#e0691e" : "#f0b26a",
+        fillOpacity: p.ativo ? 0.9 : 0.55
+      }).addTo(camadaArtesp)
+        .bindPopup(popupArtesp(p), { maxWidth: 300 })
+        .bindTooltip(nomeRodovia(p.rodovia) + " km " + p.km + (p.ativo ? " · em andamento" : ""), { direction: "top" });
+    });
+  }
+}
+
+function alternarRodovias(){
+  artespLigado = !artespLigado;
+  if (artespLigado) camadaArtesp.addTo(map); else map.removeLayer(camadaArtesp);
+  renderArtesp();
+}
+
+function carregarArtesp(){
+  if (!API_ATUALIZAR) return;
+  fetch(API_ATUALIZAR + "/artesp", { cache: "no-store" })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if (!j || !j.ok) return;
+      artespDados = j;
+      renderArtesp();
+    })
+    .catch(function(){ /* mantém o último estado */ });
+  if (!artespTimer) artespTimer = setInterval(carregarArtesp, 5 * 60 * 1000);
 }
 
 /* ---------- Rios e córregos agora (SP Águas SIBH, 5 min) ---------- */
@@ -1350,6 +1515,9 @@ document.getElementById("risco-toggle").onclick = function(){
 carregarRisco();
 carregarRios();
 carregarBaixada();
+carregarArtesp();
+document.getElementById("btn-radar-mapa").addEventListener("click", alternarRadar);
+document.getElementById("btn-rodovias-mapa").addEventListener("click", alternarRodovias);
 
 /* ---------- barra redimensionavel do painel (desktop) ---------- */
 (function(){
