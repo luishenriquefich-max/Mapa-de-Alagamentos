@@ -39,6 +39,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .leaflet-control-camadas button .pt{width:9px;height:9px;flex:none}
 .leaflet-control-camadas button .pt.radar{border-radius:50%;background:radial-gradient(circle,#39a0e8 30%,#7cd87c 100%);border:1.5px solid #0b2a45}
 .leaflet-control-camadas button .pt.rodovia{background:#e0691e;border:1.5px solid #b3540e}
+.leaflet-control-camadas button .pt.sp156{border-radius:50%;background:#9b59d0;border:1.5px solid #6c3ea5}
 .leaflet-control-camadas button.on{background:#12395c;color:#fff}
 .leaflet-control-camadas button.on .pt{border-color:#fff}
 .leaflet-control-camadas button:disabled{opacity:.55;cursor:default}
@@ -351,12 +352,14 @@ main{flex:1;position:relative;min-width:0}
    <div class="linha"><span class="dot" style="background:#f0a832;box-shadow:0 0 0 2px #ffe0ad"></span> Risco alto (previsão)</div>
    <div class="linha"><span class="dot" style="background:#e0691e;box-shadow:0 0 0 2px #ffd9bd"></span> Rodovia · em andamento</div>
    <div class="linha"><span class="dot" style="background:#f0b26a"></span> Rodovia · encerrado</div>
+   <div class="linha"><span class="dot" style="background:#9b59d0"></span> Ocorrência SP156 (2026)</div>
   </div>
  </main>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="public/dados_alagamentos.js"></script>
 <script src="public/pontos_defesa_civil.js" onerror="window.PONTOS_DEFESA_CIVIL=null"></script>
+<script src="public/ocorrencias_defesa_civil_2026.js" onerror="window.OCORRENCIAS_DEFESA_CIVIL_2026=null"></script>
 <script src="public/config.js"></script>
 <script>
 /* ================= APLICAÇÃO ================= */
@@ -388,7 +391,8 @@ const ctlCamadas = L.control({ position: "topright" });
 ctlCamadas.onAdd = function(){
   const div = L.DomUtil.create("div", "leaflet-control leaflet-control-camadas");
   div.innerHTML = '<button id="btn-radar-mapa" aria-pressed="false" title="Radar de chuva em tempo real (RainViewer)"><span class="pt radar" aria-hidden="true"></span>Radar</button>' +
-    '<button id="btn-rodovias-mapa" aria-pressed="false" title="Alagamentos em rodovias — ocorrências das concessionárias (ARTESP)"><span class="pt rodovia" aria-hidden="true"></span>Rodovias</button>';
+    '<button id="btn-rodovias-mapa" aria-pressed="false" title="Alagamentos em rodovias — ocorrências das concessionárias (ARTESP)"><span class="pt rodovia" aria-hidden="true"></span>Rodovias</button>' +
+    '<button id="btn-sp156-mapa" aria-pressed="false" title="Ocorrências de alagamento registradas pela Defesa Civil (SP156/SIGRC) em 2026"><span class="pt sp156" aria-hidden="true"></span>SP156</button>';
   L.DomEvent.disableClickPropagation(div);
   return div;
 };
@@ -511,6 +515,7 @@ function trocarRegiao(r){
   carregarRios();
   carregarBaixada();
   renderArtesp();
+  renderSP156();
 }
 
 /* ---------- seleção por período (dia ou semana) ---------- */
@@ -848,6 +853,46 @@ function carregarBaixada(){
     })
     .catch(function(){ /* mantém o último estado */ });
   if (!baixadaTimer) baixadaTimer = setInterval(carregarBaixada, 5 * 60 * 1000);
+}
+
+/* ---------- Ocorrências SP156/Defesa Civil 2026 (GeoSampa, atualização mensal) ---------- */
+let sp156Ligado = false;
+const camadaSP156 = L.layerGroup();
+
+function popupSP156(o){
+  return "<b>Ocorrência de alagamento (SP156)</b>" +
+    '<div class="pop-linha"><i>Data</i>' + esc(fmtDataBR(o.data)) + "</div>" +
+    (o.subpref ? '<div class="pop-linha"><i>Subprefeitura</i>' + esc(o.subpref) + "</div>" : "") +
+    '<div class="pop-linha"><i>Registro</i>' + esc(String(o.id)) + "</div>" +
+    '<small style="display:block;margin-top:6px;color:#5a6b7b">Registro oficial de ocorrência da Defesa Civil municipal (SIGRC/SP156), ano 2026 — atualização mensal. Fonte independente do CGE: inclui pontos que o mapa diário não registra.</small>';
+}
+
+function renderSP156(){
+  const btn = document.getElementById("btn-sp156-mapa");
+  const dados = window.OCORRENCIAS_DEFESA_CIVIL_2026;
+  if (btn){
+    btn.disabled = !(dados && dados.ocorrencias && dados.ocorrencias.length);
+    btn.setAttribute("aria-pressed", sp156Ligado ? "true" : "false");
+    btn.className = sp156Ligado ? "on" : "";
+    btn.style.display = (regiaoSel === "baixada") ? "none" : "";
+  }
+  camadaSP156.clearLayers();
+  if (!sp156Ligado || regiaoSel !== "sp" || !dados || !dados.ocorrencias) return;
+  dados.ocorrencias.forEach(function(o){
+    if (o.lat == null || o.lon == null) return;
+    L.circleMarker([o.lat, o.lon], {
+      radius: 5, color: "#6c3ea5", weight: 1.5,
+      fillColor: "#9b59d0", fillOpacity: 0.6
+    }).addTo(camadaSP156)
+      .bindPopup(popupSP156(o), { maxWidth: 300 })
+      .bindTooltip(fmtDataBR(o.data) + " · SP156", { direction: "top" });
+  });
+}
+
+function alternarSP156(){
+  sp156Ligado = !sp156Ligado;
+  if (sp156Ligado) camadaSP156.addTo(map); else map.removeLayer(camadaSP156);
+  renderSP156();
 }
 
 /* ---------- Radar de chuva (RainViewer, sem chave) ---------- */
@@ -1518,6 +1563,8 @@ carregarBaixada();
 carregarArtesp();
 document.getElementById("btn-radar-mapa").addEventListener("click", alternarRadar);
 document.getElementById("btn-rodovias-mapa").addEventListener("click", alternarRodovias);
+document.getElementById("btn-sp156-mapa").addEventListener("click", alternarSP156);
+renderSP156();
 
 /* ---------- barra redimensionavel do painel (desktop) ---------- */
 (function(){
