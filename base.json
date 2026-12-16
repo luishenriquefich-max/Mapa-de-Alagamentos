@@ -36,7 +36,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-32",
+  "id": "cge-2026-12-16-34",
   "data": "2026-12-16",
   "horaInicio": "13:05",
   "horaFim": "13:14",
@@ -180,6 +180,24 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
+  "id": "cge-2026-12-16-31",
+  "data": "2026-12-16",
+  "horaInicio": "11:10",
+  "horaFim": "12:30",
+  "status": "inativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Leste",
+  "bairro": "Itaim Paulista",
+  "via": "Rua Joaquim Meira de Siqueira",
+  "sentido": "Ambos Sentidos",
+  "referencia": "altura do n\u00ba 321",
+  "lat": -23.5778742,
+  "lon": -46.4868521,
+  "precisao": "via",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
   "id": "cge-2026-12-16-11",
   "data": "2026-12-16",
   "horaInicio": "11:05",
@@ -230,6 +248,24 @@
   "lat": -23.6042744,
   "lon": -46.7191759,
   "precisao": "via",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
+  "id": "cge-2026-12-16-33",
+  "data": "2026-12-16",
+  "horaInicio": "11:00",
+  "horaFim": "12:40",
+  "status": "inativo",
+  "situacao": "transitavel",
+  "zona": "Zona Leste",
+  "bairro": "Penha",
+  "via": "Rua Dr. Luis Aires 1908",
+  "sentido": "Rua Debaixo Do Metr\u00f4 Alvim",
+  "referencia": "Bar do Corinthians",
+  "lat": -23.5334949,
+  "lon": -46.5426688,
+  "precisao": "bairro",
   "fonte": "CGE / Prefeitura de Sao Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
@@ -360,7 +396,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-36",
+  "id": "cge-2026-12-16-38",
   "data": "2026-12-16",
   "horaInicio": "10:30",
   "horaFim": "11:35",
@@ -432,7 +468,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-35",
+  "id": "cge-2026-12-16-37",
   "data": "2026-12-16",
   "horaInicio": "10:24",
   "horaFim": "10:27",
@@ -522,7 +558,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-33",
+  "id": "cge-2026-12-16-35",
   "data": "2026-12-16",
   "horaInicio": "10:21",
   "horaFim": "",
@@ -576,7 +612,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-34",
+  "id": "cge-2026-12-16-36",
   "data": "2026-12-16",
   "horaInicio": "10:18",
   "horaFim": "11:37",
@@ -630,7 +666,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-31",
+  "id": "cge-2026-12-16-32",
   "data": "2026-12-16",
   "horaInicio": "10:11",
   "horaFim": "10:28",
