@@ -1522,5 +1522,21 @@
  "Avenida Osvaldo Valle Cordeiro, Sao Paulo, Brasil": {
   "lat": -23.5606752,
   "lon": -46.4836135
+ },
+ "Avenida Inacio Monteiro, Itaquera, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Rua Nossa Senhora Aparecida, São Miguel Paulista, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Avenida Inacio Monteiro, Sao Paulo, Brasil": {
+  "lat": -23.5658406,
+  "lon": -46.4030939
+ },
+ "Rua Nossa Senhora Aparecida, Sao Paulo, Brasil": {
+  "lat": -23.6227241,
+  "lon": -46.5535312
  }
 }
