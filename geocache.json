@@ -1450,5 +1450,25 @@
  "Avenida Pe. Lebret, Sao Paulo, Brasil": {
   "lat": -23.6010838,
   "lon": -46.7164624
+ },
+ "Rua Joaquim Meira de Siqueira, Itaim Paulista, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Rua Dr. Luis Aires 1908, Penha, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Rua Joaquim Meira de Siqueira, Sao Paulo, Brasil": {
+  "lat": -23.5778742,
+  "lon": -46.4868521
+ },
+ "Rua Dr. Luis Aires 1908, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Bar do Corinthians, Penha, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
  }
 }
