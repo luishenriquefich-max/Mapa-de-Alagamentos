@@ -1400,7 +1400,7 @@ function aplicarNovaBase(txt){
   const estavaNoUltimo = !!(dias && dias.length && diaSel === dias[0]);
   dados = nova.slice();
   dias = Array.from(new Set(dados.map(function(r){ return r.data; }).filter(Boolean))).sort().reverse();
-  montarSelecaoDia(estavaNoUltimo && dias.length ? dias[0] : manter);
+  montarSelecaoDia(estavaNoUltimo && dias.length ? dias[0] : diaSel);
   render();
   const agora = new Date();
   const hh = ("0" + agora.getHours()).slice(-2) + ":" + ("0" + agora.getMinutes()).slice(-2);
