@@ -1,6 +1,114 @@
 [
  {
-  "id": "cge-2026-12-16-12",
+  "id": "cge-2026-12-16-23",
+  "data": "2026-12-16",
+  "horaInicio": "13:31",
+  "horaFim": "",
+  "status": "ativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Oeste",
+  "bairro": "Lapa",
+  "via": "Marginal Tiet\u00ea Cbas Central",
+  "sentido": "Castelo B/A Senna",
+  "referencia": "Ponte Attilio Fontana",
+  "lat": -23.5215756,
+  "lon": -46.7043491,
+  "precisao": "bairro",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
+  "id": "cge-2026-12-16-17",
+  "data": "2026-12-16",
+  "horaInicio": "13:07",
+  "horaFim": "",
+  "status": "ativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Oeste",
+  "bairro": "Butant\u00e3",
+  "via": "Av. Pe. Lebret",
+  "sentido": "Ambos",
+  "referencia": "Av. Jules Rimet",
+  "lat": -23.6010838,
+  "lon": -46.7164624,
+  "precisao": "via",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
+  "id": "cge-2026-12-16-32",
+  "data": "2026-12-16",
+  "horaInicio": "13:05",
+  "horaFim": "13:14",
+  "status": "inativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Sul",
+  "bairro": "Santo Amaro",
+  "via": "Av. Interlagos",
+  "sentido": "Centro/Bairro",
+  "referencia": "R. Eng. Allyrio Hugueney de Mattos",
+  "lat": -23.6532284,
+  "lon": -46.6799308,
+  "precisao": "via+bairro",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
+  "id": "cge-2026-12-16-26",
+  "data": "2026-12-16",
+  "horaInicio": "13:04",
+  "horaFim": "13:47",
+  "status": "inativo",
+  "situacao": "transitavel",
+  "zona": "Zona Oeste",
+  "bairro": "Pinheiros",
+  "via": "Av. Sto. Amaro",
+  "sentido": "Ambos",
+  "referencia": "R. Roque Petrella",
+  "lat": -23.6331963,
+  "lon": -46.7165182,
+  "precisao": "via+bairro",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
+  "id": "cge-2026-12-16-16",
+  "data": "2026-12-16",
+  "horaInicio": "12:54",
+  "horaFim": "",
+  "status": "ativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Oeste",
+  "bairro": "Butant\u00e3",
+  "via": "Pra\u00e7a Alfredo Gomes",
+  "sentido": "Ambos",
+  "referencia": "R. Floriano Peixoto Santos",
+  "lat": -23.6042744,
+  "lon": -46.7191759,
+  "precisao": "via",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
+  "id": "cge-2026-12-16-4",
+  "data": "2026-12-16",
+  "horaInicio": "12:20",
+  "horaFim": "",
+  "status": "ativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Norte",
+  "bairro": "Santana",
+  "via": "Av. Morvan Dias de Figueiredo",
+  "sentido": "A Senna/Castelo B",
+  "referencia": "Ponte das Bandeiras Sen. Romeu Tuma",
+  "lat": -23.5184316,
+  "lon": -46.626694,
+  "precisao": "via+bairro",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
+  "id": "cge-2026-12-16-13",
   "data": "2026-12-16",
   "horaInicio": "12:08",
   "horaFim": "12:19",
@@ -18,7 +126,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-11",
+  "id": "cge-2026-12-16-12",
   "data": "2026-12-16",
   "horaInicio": "11:37",
   "horaFim": "",
@@ -36,7 +144,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-19",
+  "id": "cge-2026-12-16-22",
   "data": "2026-12-16",
   "horaInicio": "11:21",
   "horaFim": "11:48",
@@ -54,7 +162,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-25",
+  "id": "cge-2026-12-16-30",
   "data": "2026-12-16",
   "horaInicio": "11:15",
   "horaFim": "12:05",
@@ -72,7 +180,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-10",
+  "id": "cge-2026-12-16-11",
   "data": "2026-12-16",
   "horaInicio": "11:05",
   "horaFim": "11:15",
@@ -90,7 +198,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-9",
+  "id": "cge-2026-12-16-10",
   "data": "2026-12-16",
   "horaInicio": "11:01",
   "horaFim": "11:58",
@@ -108,7 +216,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-14",
+  "id": "cge-2026-12-16-15",
   "data": "2026-12-16",
   "horaInicio": "11:01",
   "horaFim": "11:54",
@@ -126,7 +234,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-8",
+  "id": "cge-2026-12-16-9",
   "data": "2026-12-16",
   "horaInicio": "10:52",
   "horaFim": "",
@@ -144,7 +252,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-13",
+  "id": "cge-2026-12-16-14",
   "data": "2026-12-16",
   "horaInicio": "10:50",
   "horaFim": "11:43",
@@ -162,7 +270,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-21",
+  "id": "cge-2026-12-16-25",
   "data": "2026-12-16",
   "horaInicio": "10:50",
   "horaFim": "11:49",
@@ -180,7 +288,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-18",
+  "id": "cge-2026-12-16-21",
   "data": "2026-12-16",
   "horaInicio": "10:35",
   "horaFim": "12:04",
@@ -198,7 +306,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-6",
+  "id": "cge-2026-12-16-7",
   "data": "2026-12-16",
   "horaInicio": "10:31",
   "horaFim": "11:58",
@@ -216,7 +324,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-7",
+  "id": "cge-2026-12-16-8",
   "data": "2026-12-16",
   "horaInicio": "10:31",
   "horaFim": "12:04",
@@ -252,7 +360,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-30",
+  "id": "cge-2026-12-16-36",
   "data": "2026-12-16",
   "horaInicio": "10:30",
   "horaFim": "11:35",
@@ -270,7 +378,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-24",
+  "id": "cge-2026-12-16-29",
   "data": "2026-12-16",
   "horaInicio": "10:30",
   "horaFim": "",
@@ -306,7 +414,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-20",
+  "id": "cge-2026-12-16-24",
   "data": "2026-12-16",
   "horaInicio": "10:27",
   "horaFim": "12:03",
@@ -324,7 +432,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-29",
+  "id": "cge-2026-12-16-35",
   "data": "2026-12-16",
   "horaInicio": "10:24",
   "horaFim": "10:27",
@@ -342,7 +450,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-5",
+  "id": "cge-2026-12-16-6",
   "data": "2026-12-16",
   "horaInicio": "10:24",
   "horaFim": "",
@@ -360,7 +468,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-17",
+  "id": "cge-2026-12-16-20",
   "data": "2026-12-16",
   "horaInicio": "10:23",
   "horaFim": "12:05",
@@ -414,7 +522,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-27",
+  "id": "cge-2026-12-16-33",
   "data": "2026-12-16",
   "horaInicio": "10:21",
   "horaFim": "",
@@ -450,7 +558,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-4",
+  "id": "cge-2026-12-16-5",
   "data": "2026-12-16",
   "horaInicio": "10:19",
   "horaFim": "10:36",
@@ -468,7 +576,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-28",
+  "id": "cge-2026-12-16-34",
   "data": "2026-12-16",
   "horaInicio": "10:18",
   "horaFim": "11:37",
@@ -486,7 +594,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-16",
+  "id": "cge-2026-12-16-19",
   "data": "2026-12-16",
   "horaInicio": "10:16",
   "horaFim": "11:47",
@@ -504,7 +612,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-15",
+  "id": "cge-2026-12-16-18",
   "data": "2026-12-16",
   "horaInicio": "10:14",
   "horaFim": "12:02",
@@ -522,7 +630,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-26",
+  "id": "cge-2026-12-16-31",
   "data": "2026-12-16",
   "horaInicio": "10:11",
   "horaFim": "10:28",
@@ -558,7 +666,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-22",
+  "id": "cge-2026-12-16-27",
   "data": "2026-12-16",
   "horaInicio": "10:01",
   "horaFim": "11:41",
@@ -594,7 +702,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-23",
+  "id": "cge-2026-12-16-28",
   "data": "2026-12-16",
   "horaInicio": "09:32",
   "horaFim": "11:36",
