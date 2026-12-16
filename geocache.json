@@ -1542,5 +1542,141 @@
  "Avenida Airton Pretini, Penha, Sao Paulo, Brasil": {
   "lat": -23.5285902,
   "lon": -46.5542857
+ },
+ "Avenida Antartica, Lapa, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Rua Maest Gabriel Migliori, Casa Verde, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Praça Jacomo Zanela, Lapa, Sao Paulo, Brasil": {
+  "lat": -23.5159373,
+  "lon": -46.6983992
+ },
+ "Avenida Dr. Abraao Ribeiro, Sé, Sao Paulo, Brasil": {
+  "lat": -23.52021,
+  "lon": -46.657195
+ },
+ "Rua Sergio Tomas, Sé, Sao Paulo, Brasil": {
+  "lat": -23.5200287,
+  "lon": -46.6439995
+ },
+ "Avenida Giovanni Gronchi, Campo Limpo, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Rua José Gomes Falcao, Lapa, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "altura do nº 1500, Lapa, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Avenida Pompeia, Lapa, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Rua Francisco Luiz de Souza Júnior, Lapa, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Avenida Moyses Roysen, Vila Maria/Vila Guilherme, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Rua José Bernardo Pinto, Vila Maria/Vila Guilherme, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Rua Domingos Marchetti, Casa Verde, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Marginal Tietê Cbas Expressa, Mooca, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Avenida Jaguare, Lapa, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Avenida Comen Martinelli, Lapa, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Rua da Consolacao, Sé, Sao Paulo, Brasil": {
+  "lat": -22.3667522,
+  "lon": -47.3832777
+ },
+ "Avenida Thomas Edison, Lapa, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Praça Luiz Carlos Mesquita, Lapa, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Rua Maria Domitila, Mooca, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Rua Cel. Marques Ribeiro, Vila Maria/Vila Guilherme, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Avenida Antartica, Sao Paulo, Brasil": {
+  "lat": -22.7061547,
+  "lon": -45.0517583
+ },
+ "Rua Maest Gabriel Migliori, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Avenida Giovanni Gronchi, Sao Paulo, Brasil": {
+  "lat": -23.5983477,
+  "lon": -46.7203308
+ },
+ "Avenida Pompeia, Sao Paulo, Brasil": {
+  "lat": -23.5460761,
+  "lon": -46.6911331
+ },
+ "Avenida Moyses Roysen, Sao Paulo, Brasil": {
+  "lat": -23.517873,
+  "lon": -46.6187267
+ },
+ "Marginal Tietê Cbas Expressa, Sao Paulo, Brasil": {
+  "lat": -23.518606,
+  "lon": -46.6300864
+ },
+ "Rua Domingos Marchetti, Sao Paulo, Brasil": {
+  "lat": -23.508838,
+  "lon": -46.6808934
+ },
+ "Rua José Bernardo Pinto, Sao Paulo, Brasil": {
+  "lat": -23.5159151,
+  "lon": -46.6040136
+ },
+ "Avenida Comen Martinelli, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Avenida Jaguare, Sao Paulo, Brasil": {
+  "lat": -23.5542192,
+  "lon": -46.7433612
+ },
+ "Rua Maria Domitila, Sao Paulo, Brasil": {
+  "lat": -23.5456206,
+  "lon": -46.624386
+ },
+ "Rua Cel. Marques Ribeiro, Sao Paulo, Brasil": {
+  "lat": -23.5110206,
+  "lon": -46.6102276
+ },
+ "altura do nº 342, Lapa, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
  }
 }
