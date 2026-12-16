@@ -1,6 +1,42 @@
 [
  {
-  "id": "cge-2026-12-16-23",
+  "id": "cge-2026-12-16-29",
+  "data": "2026-12-16",
+  "horaInicio": "14:21",
+  "horaFim": "",
+  "status": "ativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Oeste",
+  "bairro": "Pinheiros",
+  "via": "Marginal Pinheiros INTCB",
+  "sentido": "Interlagos/Castelo",
+  "referencia": "Ponte Eng. Ary Torres",
+  "lat": -23.6088055,
+  "lon": -46.6978073,
+  "precisao": "via",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
+  "id": "cge-2026-12-16-5",
+  "data": "2026-12-16",
+  "horaInicio": "14:20",
+  "horaFim": "",
+  "status": "ativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Norte",
+  "bairro": "Santana",
+  "via": "Marginal Tiet\u00ea Ascb Central",
+  "sentido": "A Senna/Castelo B",
+  "referencia": "Ponte Gov Orestes Quercia",
+  "lat": -23.5180598,
+  "lon": -46.6369762,
+  "precisao": "via+bairro",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
+  "id": "cge-2026-12-16-25",
   "data": "2026-12-16",
   "horaInicio": "13:31",
   "horaFim": "",
@@ -18,7 +54,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-42",
+  "id": "cge-2026-12-16-45",
   "data": "2026-12-16",
   "horaInicio": "13:30",
   "horaFim": "",
@@ -36,7 +72,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-17",
+  "id": "cge-2026-12-16-18",
   "data": "2026-12-16",
   "horaInicio": "13:07",
   "horaFim": "",
@@ -54,7 +90,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-43",
+  "id": "cge-2026-12-16-46",
   "data": "2026-12-16",
   "horaInicio": "13:05",
   "horaFim": "13:14",
@@ -72,7 +108,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-26",
+  "id": "cge-2026-12-16-28",
   "data": "2026-12-16",
   "horaInicio": "13:04",
   "horaFim": "13:47",
@@ -90,7 +126,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-29",
+  "id": "cge-2026-12-16-32",
   "data": "2026-12-16",
   "horaInicio": "13:00",
   "horaFim": "15:00",
@@ -108,7 +144,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-16",
+  "id": "cge-2026-12-16-17",
   "data": "2026-12-16",
   "horaInicio": "12:54",
   "horaFim": "",
@@ -144,7 +180,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-13",
+  "id": "cge-2026-12-16-14",
   "data": "2026-12-16",
   "horaInicio": "12:08",
   "horaFim": "12:19",
@@ -162,7 +198,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-38",
+  "id": "cge-2026-12-16-41",
   "data": "2026-12-16",
   "horaInicio": "12:00",
   "horaFim": "12:50",
@@ -180,7 +216,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-12",
+  "id": "cge-2026-12-16-13",
   "data": "2026-12-16",
   "horaInicio": "11:37",
   "horaFim": "12:24",
@@ -198,7 +234,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-36",
+  "id": "cge-2026-12-16-39",
   "data": "2026-12-16",
   "horaInicio": "11:30",
   "horaFim": "",
@@ -216,7 +252,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-37",
+  "id": "cge-2026-12-16-40",
   "data": "2026-12-16",
   "horaInicio": "11:30",
   "horaFim": "13:00",
@@ -234,7 +270,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-22",
+  "id": "cge-2026-12-16-23",
   "data": "2026-12-16",
   "horaInicio": "11:21",
   "horaFim": "11:48",
@@ -252,7 +288,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-33",
+  "id": "cge-2026-12-16-36",
   "data": "2026-12-16",
   "horaInicio": "11:15",
   "horaFim": "12:05",
@@ -270,7 +306,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-35",
+  "id": "cge-2026-12-16-38",
   "data": "2026-12-16",
   "horaInicio": "11:10",
   "horaFim": "12:30",
@@ -288,7 +324,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-11",
+  "id": "cge-2026-12-16-12",
   "data": "2026-12-16",
   "horaInicio": "11:05",
   "horaFim": "11:15",
@@ -306,7 +342,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-10",
+  "id": "cge-2026-12-16-11",
   "data": "2026-12-16",
   "horaInicio": "11:01",
   "horaFim": "11:58",
@@ -324,7 +360,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-15",
+  "id": "cge-2026-12-16-16",
   "data": "2026-12-16",
   "horaInicio": "11:01",
   "horaFim": "11:54",
@@ -342,7 +378,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-41",
+  "id": "cge-2026-12-16-44",
   "data": "2026-12-16",
   "horaInicio": "11:00",
   "horaFim": "12:40",
@@ -360,7 +396,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-34",
+  "id": "cge-2026-12-16-37",
   "data": "2026-12-16",
   "horaInicio": "11:00",
   "horaFim": "13:00",
@@ -378,7 +414,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-28",
+  "id": "cge-2026-12-16-31",
   "data": "2026-12-16",
   "horaInicio": "11:00",
   "horaFim": "13:00",
@@ -396,7 +432,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-32",
+  "id": "cge-2026-12-16-35",
   "data": "2026-12-16",
   "horaInicio": "11:00",
   "horaFim": "13:00",
@@ -414,7 +450,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-39",
+  "id": "cge-2026-12-16-42",
   "data": "2026-12-16",
   "horaInicio": "11:00",
   "horaFim": "13:00",
@@ -432,7 +468,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-9",
+  "id": "cge-2026-12-16-10",
   "data": "2026-12-16",
   "horaInicio": "10:52",
   "horaFim": "",
@@ -450,7 +486,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-14",
+  "id": "cge-2026-12-16-15",
   "data": "2026-12-16",
   "horaInicio": "10:50",
   "horaFim": "11:43",
@@ -468,7 +504,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-25",
+  "id": "cge-2026-12-16-27",
   "data": "2026-12-16",
   "horaInicio": "10:50",
   "horaFim": "11:49",
@@ -486,7 +522,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-21",
+  "id": "cge-2026-12-16-22",
   "data": "2026-12-16",
   "horaInicio": "10:35",
   "horaFim": "12:04",
@@ -504,7 +540,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-7",
+  "id": "cge-2026-12-16-8",
   "data": "2026-12-16",
   "horaInicio": "10:31",
   "horaFim": "11:58",
@@ -522,7 +558,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-8",
+  "id": "cge-2026-12-16-9",
   "data": "2026-12-16",
   "horaInicio": "10:31",
   "horaFim": "12:04",
@@ -558,7 +594,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-47",
+  "id": "cge-2026-12-16-50",
   "data": "2026-12-16",
   "horaInicio": "10:30",
   "horaFim": "11:35",
@@ -576,7 +612,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-31",
+  "id": "cge-2026-12-16-34",
   "data": "2026-12-16",
   "horaInicio": "10:30",
   "horaFim": "12:21",
@@ -612,7 +648,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-24",
+  "id": "cge-2026-12-16-26",
   "data": "2026-12-16",
   "horaInicio": "10:27",
   "horaFim": "12:03",
@@ -630,7 +666,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-46",
+  "id": "cge-2026-12-16-49",
   "data": "2026-12-16",
   "horaInicio": "10:24",
   "horaFim": "10:27",
@@ -648,7 +684,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-6",
+  "id": "cge-2026-12-16-7",
   "data": "2026-12-16",
   "horaInicio": "10:24",
   "horaFim": "12:20",
@@ -666,7 +702,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-20",
+  "id": "cge-2026-12-16-21",
   "data": "2026-12-16",
   "horaInicio": "10:23",
   "horaFim": "12:05",
@@ -720,7 +756,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-44",
+  "id": "cge-2026-12-16-47",
   "data": "2026-12-16",
   "horaInicio": "10:21",
   "horaFim": "",
@@ -756,7 +792,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-5",
+  "id": "cge-2026-12-16-6",
   "data": "2026-12-16",
   "horaInicio": "10:19",
   "horaFim": "10:36",
@@ -774,7 +810,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-45",
+  "id": "cge-2026-12-16-48",
   "data": "2026-12-16",
   "horaInicio": "10:18",
   "horaFim": "11:37",
@@ -792,7 +828,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-19",
+  "id": "cge-2026-12-16-20",
   "data": "2026-12-16",
   "horaInicio": "10:16",
   "horaFim": "11:47",
@@ -810,7 +846,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-18",
+  "id": "cge-2026-12-16-19",
   "data": "2026-12-16",
   "horaInicio": "10:14",
   "horaFim": "12:02",
@@ -828,7 +864,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-40",
+  "id": "cge-2026-12-16-43",
   "data": "2026-12-16",
   "horaInicio": "10:11",
   "horaFim": "10:28",
@@ -864,7 +900,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-27",
+  "id": "cge-2026-12-16-30",
   "data": "2026-12-16",
   "horaInicio": "10:01",
   "horaFim": "11:41",
@@ -900,7 +936,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-30",
+  "id": "cge-2026-12-16-33",
   "data": "2026-12-16",
   "horaInicio": "09:32",
   "horaFim": "11:36",
