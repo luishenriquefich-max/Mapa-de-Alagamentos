@@ -36,7 +36,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-34",
+  "id": "cge-2026-12-16-37",
   "data": "2026-12-16",
   "horaInicio": "13:05",
   "horaFim": "13:14",
@@ -144,6 +144,42 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
+  "id": "cge-2026-12-16-33",
+  "data": "2026-12-16",
+  "horaInicio": "11:30",
+  "horaFim": "",
+  "status": "ativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Leste",
+  "bairro": "Itaim Paulista",
+  "via": "Rua Dr. Francisco Munhoz Filho",
+  "sentido": "Favela",
+  "referencia": "673b",
+  "lat": -23.5017648,
+  "lon": -46.3996091,
+  "precisao": "referencia+bairro",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
+  "id": "cge-2026-12-16-34",
+  "data": "2026-12-16",
+  "horaInicio": "11:30",
+  "horaFim": "13:00",
+  "status": "inativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Leste",
+  "bairro": "Itaim Paulista",
+  "via": "Rua Bonfim da Feira10b",
+  "sentido": "Ambos Sentidos",
+  "referencia": "Favelajd Moreno",
+  "lat": -23.5017648,
+  "lon": -46.3996091,
+  "precisao": "bairro",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
   "id": "cge-2026-12-16-22",
   "data": "2026-12-16",
   "horaInicio": "11:21",
@@ -180,7 +216,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-31",
+  "id": "cge-2026-12-16-32",
   "data": "2026-12-16",
   "horaInicio": "11:10",
   "horaFim": "12:30",
@@ -252,7 +288,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-33",
+  "id": "cge-2026-12-16-36",
   "data": "2026-12-16",
   "horaInicio": "11:00",
   "horaFim": "12:40",
@@ -265,6 +301,24 @@
   "referencia": "Bar do Corinthians",
   "lat": -23.5334949,
   "lon": -46.5426688,
+  "precisao": "bairro",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
+  "id": "cge-2026-12-16-31",
+  "data": "2026-12-16",
+  "horaInicio": "11:00",
+  "horaFim": "13:00",
+  "status": "inativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Leste",
+  "bairro": "Itaim Paulista",
+  "via": "Av. Jos\u00e9 Pinheiros Borges",
+  "sentido": "Proximo A Fabrica Primavera",
+  "referencia": "",
+  "lat": -23.5017648,
+  "lon": -46.3996091,
   "precisao": "bairro",
   "fonte": "CGE / Prefeitura de Sao Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
@@ -396,7 +450,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-38",
+  "id": "cge-2026-12-16-41",
   "data": "2026-12-16",
   "horaInicio": "10:30",
   "horaFim": "11:35",
@@ -468,7 +522,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-37",
+  "id": "cge-2026-12-16-40",
   "data": "2026-12-16",
   "horaInicio": "10:24",
   "horaFim": "10:27",
@@ -558,7 +612,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-35",
+  "id": "cge-2026-12-16-38",
   "data": "2026-12-16",
   "horaInicio": "10:21",
   "horaFim": "",
@@ -612,7 +666,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-36",
+  "id": "cge-2026-12-16-39",
   "data": "2026-12-16",
   "horaInicio": "10:18",
   "horaFim": "11:37",
@@ -666,7 +720,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-32",
+  "id": "cge-2026-12-16-35",
   "data": "2026-12-16",
   "horaInicio": "10:11",
   "horaFim": "10:28",
