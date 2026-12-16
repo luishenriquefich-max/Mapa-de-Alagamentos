@@ -1410,5 +1410,29 @@
  "Avenida Otaviano Alves de Lima, Sao Paulo, Brasil": {
   "lat": -23.5150147,
   "lon": -46.660646
+ },
+ "Rua Gal. Julio Marcondes Salgado, Sé, Sao Paulo, Brasil": {
+  "lat": -23.5362,
+  "lon": -46.6504936
+ },
+ "altura do nº 10, Ipiranga, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Túnel Dep. José Mentor G de Melo Netto, Itaquera, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Túnel Dep. José Mentor G de Melo Netto, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Ipiranga, Sao Paulo, Brasil": {
+  "lat": -23.5892725,
+  "lon": -46.6061621
+ },
+ "altura do nº 1, Itaquera, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
  }
 }
