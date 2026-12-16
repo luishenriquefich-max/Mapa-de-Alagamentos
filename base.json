@@ -36,7 +36,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-37",
+  "id": "cge-2026-12-16-40",
   "data": "2026-12-16",
   "horaInicio": "13:05",
   "horaFim": "13:14",
@@ -67,6 +67,24 @@
   "referencia": "R. Roque Petrella",
   "lat": -23.6331963,
   "lon": -46.7165182,
+  "precisao": "via+bairro",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
+  "id": "cge-2026-12-16-29",
+  "data": "2026-12-16",
+  "horaInicio": "13:00",
+  "horaFim": "",
+  "status": "ativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Leste",
+  "bairro": "Guaianases",
+  "via": "Rua Professor Alexandre Monat",
+  "sentido": "Proximo Ao Mercad\u00e3o De Guaianases - Ambos Os Sentidos",
+  "referencia": "",
+  "lat": -23.5415392,
+  "lon": -46.4148353,
   "precisao": "via+bairro",
   "fonte": "CGE / Prefeitura de Sao Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
@@ -126,6 +144,24 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
+  "id": "cge-2026-12-16-37",
+  "data": "2026-12-16",
+  "horaInicio": "12:00",
+  "horaFim": "12:50",
+  "status": "inativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Leste",
+  "bairro": "Itaim Paulista",
+  "via": "Av. Osvaldo Valle Cordeiro",
+  "sentido": "Posto Shell - Ambos Sentidos",
+  "referencia": "",
+  "lat": -23.5606752,
+  "lon": -46.4836135,
+  "precisao": "via",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
   "id": "cge-2026-12-16-12",
   "data": "2026-12-16",
   "horaInicio": "11:37",
@@ -144,7 +180,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-33",
+  "id": "cge-2026-12-16-35",
   "data": "2026-12-16",
   "horaInicio": "11:30",
   "horaFim": "",
@@ -162,7 +198,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-34",
+  "id": "cge-2026-12-16-36",
   "data": "2026-12-16",
   "horaInicio": "11:30",
   "horaFim": "13:00",
@@ -198,7 +234,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-30",
+  "id": "cge-2026-12-16-32",
   "data": "2026-12-16",
   "horaInicio": "11:15",
   "horaFim": "12:05",
@@ -216,7 +252,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-32",
+  "id": "cge-2026-12-16-34",
   "data": "2026-12-16",
   "horaInicio": "11:10",
   "horaFim": "12:30",
@@ -288,7 +324,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-36",
+  "id": "cge-2026-12-16-39",
   "data": "2026-12-16",
   "horaInicio": "11:00",
   "horaFim": "12:40",
@@ -306,7 +342,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-31",
+  "id": "cge-2026-12-16-33",
   "data": "2026-12-16",
   "horaInicio": "11:00",
   "horaFim": "13:00",
@@ -319,6 +355,24 @@
   "referencia": "",
   "lat": -23.5017648,
   "lon": -46.3996091,
+  "precisao": "bairro",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
+  "id": "cge-2026-12-16-28",
+  "data": "2026-12-16",
+  "horaInicio": "11:00",
+  "horaFim": "",
+  "status": "ativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Leste",
+  "bairro": "Aricanduva/Vila Formosa",
+  "via": "Avenida Estanislau de Campo",
+  "sentido": "Rua Padre Senna De Freitas",
+  "referencia": "",
+  "lat": -23.5629094,
+  "lon": -46.518578,
   "precisao": "bairro",
   "fonte": "CGE / Prefeitura de Sao Paulo",
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
@@ -450,7 +504,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-41",
+  "id": "cge-2026-12-16-44",
   "data": "2026-12-16",
   "horaInicio": "10:30",
   "horaFim": "11:35",
@@ -468,7 +522,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-29",
+  "id": "cge-2026-12-16-31",
   "data": "2026-12-16",
   "horaInicio": "10:30",
   "horaFim": "12:21",
@@ -522,7 +576,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-40",
+  "id": "cge-2026-12-16-43",
   "data": "2026-12-16",
   "horaInicio": "10:24",
   "horaFim": "10:27",
@@ -612,7 +666,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-38",
+  "id": "cge-2026-12-16-41",
   "data": "2026-12-16",
   "horaInicio": "10:21",
   "horaFim": "",
@@ -666,7 +720,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-39",
+  "id": "cge-2026-12-16-42",
   "data": "2026-12-16",
   "horaInicio": "10:18",
   "horaFim": "11:37",
@@ -720,7 +774,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-35",
+  "id": "cge-2026-12-16-38",
   "data": "2026-12-16",
   "horaInicio": "10:11",
   "horaFim": "10:28",
@@ -792,7 +846,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-28",
+  "id": "cge-2026-12-16-30",
   "data": "2026-12-16",
   "horaInicio": "09:32",
   "horaFim": "11:36",
