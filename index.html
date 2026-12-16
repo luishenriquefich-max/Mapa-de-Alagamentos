@@ -1395,10 +1395,12 @@ function mostrarToastBase(antes, nova){
 function aplicarNovaBase(txt){
   const nova = JSON.parse(txt);
   const antes = dados.slice();
-  const manter = diaSel;
+  // quem estava no dia mais recente acompanha o novo dia mais recente
+  // (evita página aberta presa em ontem quando os pontos de hoje chegam)
+  const estavaNoUltimo = !!(dias && dias.length && diaSel === dias[0]);
   dados = nova.slice();
   dias = Array.from(new Set(dados.map(function(r){ return r.data; }).filter(Boolean))).sort().reverse();
-  montarSelecaoDia(manter);
+  montarSelecaoDia(estavaNoUltimo && dias.length ? dias[0] : manter);
   render();
   const agora = new Date();
   const hh = ("0" + agora.getHours()).slice(-2) + ":" + ("0" + agora.getMinutes()).slice(-2);
