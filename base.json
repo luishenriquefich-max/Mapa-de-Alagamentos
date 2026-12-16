@@ -18,6 +18,24 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
+  "id": "cge-2026-12-16-42",
+  "data": "2026-12-16",
+  "horaInicio": "13:30",
+  "horaFim": "",
+  "status": "ativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Leste",
+  "bairro": "Penha",
+  "via": "Avenida Airton Pretini",
+  "sentido": "Viaduto Alberto Badra",
+  "referencia": "",
+  "lat": -23.5285902,
+  "lon": -46.5542857,
+  "precisao": "via+bairro",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
   "id": "cge-2026-12-16-17",
   "data": "2026-12-16",
   "horaInicio": "13:07",
@@ -36,7 +54,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-42",
+  "id": "cge-2026-12-16-43",
   "data": "2026-12-16",
   "horaInicio": "13:05",
   "horaFim": "13:14",
@@ -540,7 +558,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-46",
+  "id": "cge-2026-12-16-47",
   "data": "2026-12-16",
   "horaInicio": "10:30",
   "horaFim": "11:35",
@@ -612,7 +630,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-45",
+  "id": "cge-2026-12-16-46",
   "data": "2026-12-16",
   "horaInicio": "10:24",
   "horaFim": "10:27",
@@ -702,7 +720,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-43",
+  "id": "cge-2026-12-16-44",
   "data": "2026-12-16",
   "horaInicio": "10:21",
   "horaFim": "",
@@ -756,7 +774,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-16-44",
+  "id": "cge-2026-12-16-45",
   "data": "2026-12-16",
   "horaInicio": "10:18",
   "horaFim": "11:37",
