@@ -1502,5 +1502,25 @@
  "Favelajd Moreno, Itaim Paulista, Sao Paulo, Brasil": {
   "lat": null,
   "lon": null
+ },
+ "Rua Professor Alexandre Monat, Guaianases, Sao Paulo, Brasil": {
+  "lat": -23.5415392,
+  "lon": -46.4148353
+ },
+ "Avenida Estanislau de Campo, Aricanduva/Vila Formosa, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Avenida Estanislau de Campo, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Avenida Osvaldo Valle Cordeiro, Itaim Paulista, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Avenida Osvaldo Valle Cordeiro, Sao Paulo, Brasil": {
+  "lat": -23.5606752,
+  "lon": -46.4836135
  }
 }
