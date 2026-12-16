@@ -1434,5 +1434,21 @@
  "altura do nº 1, Itaquera, Sao Paulo, Brasil": {
   "lat": null,
   "lon": null
+ },
+ "Avenida Pe. Lebret, Butantã, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Avenida Interlagos, Santo Amaro, Sao Paulo, Brasil": {
+  "lat": -23.6532284,
+  "lon": -46.6799308
+ },
+ "Avenida Morvan Dias de Figueiredo, Santana, Sao Paulo, Brasil": {
+  "lat": -23.5184316,
+  "lon": -46.626694
+ },
+ "Avenida Pe. Lebret, Sao Paulo, Brasil": {
+  "lat": -23.6010838,
+  "lon": -46.7164624
  }
 }
