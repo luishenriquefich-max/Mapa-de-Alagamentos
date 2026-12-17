@@ -1678,5 +1678,25 @@
  "altura do nº 342, Lapa, Sao Paulo, Brasil": {
   "lat": null,
   "lon": null
+ },
+ "Rua Sen. Joaquim Ribeiro do Valle, Lapa, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Avenida Raimundo Pereira de Magalhães, Pirituba/Jaraguá, Sao Paulo, Brasil": {
+  "lat": -23.454403,
+  "lon": -46.7200272
+ },
+ "Rua Visc de Nanique, Lapa, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Rua Sen. Joaquim Ribeiro do Valle, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Avenida Dr. Gastao Vidigal, Lapa, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
  }
 }
