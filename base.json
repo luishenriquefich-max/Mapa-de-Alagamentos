@@ -1,5 +1,23 @@
 [
  {
+  "id": "cge-2026-12-18-2",
+  "data": "2026-12-18",
+  "horaInicio": "19:13",
+  "horaFim": "",
+  "status": "ativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Oeste",
+  "bairro": "Lapa",
+  "via": "Av. Pompeia",
+  "sentido": "Pompeia/Marginal",
+  "referencia": "R. Palestra Italia",
+  "lat": -23.5460761,
+  "lon": -46.6911331,
+  "precisao": "via",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=18%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
   "id": "cge-2026-12-18-1",
   "data": "2026-12-18",
   "horaInicio": "19:00",
