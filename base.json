@@ -1,5 +1,23 @@
 [
  {
+  "id": "cge-2026-12-19-1",
+  "data": "2026-12-19",
+  "horaInicio": "16:51",
+  "horaFim": "",
+  "status": "ativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Oeste",
+  "bairro": "Butant\u00e3",
+  "via": "Av. Pe. Lebret",
+  "sentido": "\u00danico",
+  "referencia": "Av. Jules Rimet",
+  "lat": -23.6010838,
+  "lon": -46.7164624,
+  "precisao": "via",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=19%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
   "id": "cge-2026-12-18-2",
   "data": "2026-12-18",
   "horaInicio": "19:13",
