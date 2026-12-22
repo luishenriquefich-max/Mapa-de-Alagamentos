@@ -1702,5 +1702,13 @@
  "Avenida Aricanduva, Aricanduva/Vila Formosa, Sao Paulo, Brasil": {
   "lat": -23.5598425,
   "lon": -46.5133126
+ },
+ "Avenida Prof. Ascendino Reis, Vila Mariana, Sao Paulo, Brasil": {
+  "lat": -23.5950586,
+  "lon": -46.6503662
+ },
+ "Praça Ciro Pontes, Mooca, Sao Paulo, Brasil": {
+  "lat": -23.55238,
+  "lon": -46.5995147
  }
 }
