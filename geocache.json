@@ -1714,5 +1714,21 @@
  "Meio do Mesmo, Pinheiros, Sao Paulo, Brasil": {
   "lat": null,
   "lon": null
+ },
+ "Praça Nina Rodrigues, Sé, Sao Paulo, Brasil": {
+  "lat": -23.5579611,
+  "lon": -46.6266342
+ },
+ "Avenida Antonio J de Moura Andrade, Vila Mariana, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Avenida Antonio J de Moura Andrade, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Rua Cândido do Nascimento, Vila Mariana, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
  }
 }
