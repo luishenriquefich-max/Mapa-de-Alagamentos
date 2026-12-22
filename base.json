@@ -2,6 +2,42 @@
  {
   "id": "cge-2026-12-22-10",
   "data": "2026-12-22",
+  "horaInicio": "17:32",
+  "horaFim": "",
+  "status": "ativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Leste",
+  "bairro": "Aricanduva/Vila Formosa",
+  "via": "Av. Aricanduva",
+  "sentido": "Marginal/Itaquera",
+  "referencia": "Av. Dalila",
+  "lat": -23.5598425,
+  "lon": -46.5133126,
+  "precisao": "via+bairro",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
+  "id": "cge-2026-12-22-5",
+  "data": "2026-12-22",
+  "horaInicio": "17:31",
+  "horaFim": "",
+  "status": "ativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Oeste",
+  "bairro": "Pinheiros",
+  "via": "T\u00fanel Dirce Camargo",
+  "sentido": "Bairro/Centro",
+  "referencia": "Meio do Mesmo",
+  "lat": -23.567249,
+  "lon": -46.7019515,
+  "precisao": "bairro",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
+  "id": "cge-2026-12-22-12",
+  "data": "2026-12-22",
   "horaInicio": "17:26",
   "horaFim": "",
   "status": "ativo",
@@ -18,7 +54,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-22-8",
+  "id": "cge-2026-12-22-9",
   "data": "2026-12-22",
   "horaInicio": "17:20",
   "horaFim": "",
@@ -54,7 +90,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-22-13",
+  "id": "cge-2026-12-22-15",
   "data": "2026-12-22",
   "horaInicio": "17:14",
   "horaFim": "",
@@ -72,7 +108,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-22-7",
+  "id": "cge-2026-12-22-8",
   "data": "2026-12-22",
   "horaInicio": "17:06",
   "horaFim": "",
@@ -90,7 +126,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-22-12",
+  "id": "cge-2026-12-22-14",
   "data": "2026-12-22",
   "horaInicio": "17:00",
   "horaFim": "17:23",
@@ -162,7 +198,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-22-11",
+  "id": "cge-2026-12-22-13",
   "data": "2026-12-22",
   "horaInicio": "16:45",
   "horaFim": "",
@@ -180,7 +216,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-22-6",
+  "id": "cge-2026-12-22-7",
   "data": "2026-12-22",
   "horaInicio": "16:38",
   "horaFim": "",
@@ -198,7 +234,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-22-5",
+  "id": "cge-2026-12-22-6",
   "data": "2026-12-22",
   "horaInicio": "15:39",
   "horaFim": "",
@@ -216,7 +252,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-22-9",
+  "id": "cge-2026-12-22-11",
   "data": "2026-12-22",
   "horaInicio": "15:24",
   "horaFim": "16:22",
