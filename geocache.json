@@ -1710,5 +1710,9 @@
  "Praça Ciro Pontes, Mooca, Sao Paulo, Brasil": {
   "lat": -23.55238,
   "lon": -46.5995147
+ },
+ "Meio do Mesmo, Pinheiros, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
  }
 }
