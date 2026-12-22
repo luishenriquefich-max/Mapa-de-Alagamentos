@@ -1,5 +1,23 @@
 [
  {
+  "id": "cge-2026-12-22-11",
+  "data": "2026-12-22",
+  "horaInicio": "17:34",
+  "horaFim": "",
+  "status": "ativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Leste",
+  "bairro": "Aricanduva/Vila Formosa",
+  "via": "Av. Aricanduva",
+  "sentido": "Marginal/Itaquera",
+  "referencia": "R. Manilha",
+  "lat": -23.5598425,
+  "lon": -46.5133126,
+  "precisao": "via+bairro",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
   "id": "cge-2026-12-22-10",
   "data": "2026-12-22",
   "horaInicio": "17:32",
@@ -36,7 +54,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-22-12",
+  "id": "cge-2026-12-22-13",
   "data": "2026-12-22",
   "horaInicio": "17:26",
   "horaFim": "",
@@ -90,7 +108,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-22-15",
+  "id": "cge-2026-12-22-16",
   "data": "2026-12-22",
   "horaInicio": "17:14",
   "horaFim": "",
@@ -126,7 +144,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-22-14",
+  "id": "cge-2026-12-22-15",
   "data": "2026-12-22",
   "horaInicio": "17:00",
   "horaFim": "17:23",
@@ -165,9 +183,9 @@
   "id": "cge-2026-12-22-2",
   "data": "2026-12-22",
   "horaInicio": "16:54",
-  "horaFim": "",
-  "status": "ativo",
-  "situacao": "intransitavel",
+  "horaFim": "17:31",
+  "status": "inativo",
+  "situacao": "transitavel",
   "zona": "Centro",
   "bairro": "S\u00e9",
   "via": "R. da Consolacao",
@@ -198,11 +216,11 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-22-13",
+  "id": "cge-2026-12-22-14",
   "data": "2026-12-22",
   "horaInicio": "16:45",
-  "horaFim": "",
-  "status": "ativo",
+  "horaFim": "17:32",
+  "status": "inativo",
   "situacao": "intransitavel",
   "zona": "Zona Sudeste",
   "bairro": "Ipiranga",
@@ -252,7 +270,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-22-11",
+  "id": "cge-2026-12-22-12",
   "data": "2026-12-22",
   "horaInicio": "15:24",
   "horaFim": "16:22",
