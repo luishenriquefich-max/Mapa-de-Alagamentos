@@ -1,5 +1,23 @@
 [
  {
+  "id": "cge-2026-12-22-2",
+  "data": "2026-12-22",
+  "horaInicio": "16:38",
+  "horaFim": "",
+  "status": "ativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Leste",
+  "bairro": "Aricanduva/Vila Formosa",
+  "via": "Av. Aricanduva",
+  "sentido": "Marginal/Itaquera",
+  "referencia": "altura do n\u00ba 5200",
+  "lat": -23.5598425,
+  "lon": -46.5133126,
+  "precisao": "via+bairro",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
   "id": "cge-2026-12-22-1",
   "data": "2026-12-22",
   "horaInicio": "15:39",
@@ -18,7 +36,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-22-2",
+  "id": "cge-2026-12-22-3",
   "data": "2026-12-22",
   "horaInicio": "15:24",
   "horaFim": "",
