@@ -1,6 +1,24 @@
 [
  {
-  "id": "cge-2026-12-27-8",
+  "id": "cge-2026-12-27-3",
+  "data": "2026-12-27",
+  "horaInicio": "22:16",
+  "horaFim": "22:20",
+  "status": "inativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Norte",
+  "bairro": "Freguesia do \u00d3",
+  "via": "Av. Otaviano Alves de Lima",
+  "sentido": "A Senna/Castelo B",
+  "referencia": "Ponte do Piqueri Joelmir Beting",
+  "lat": -23.507866,
+  "lon": -46.7057337,
+  "precisao": "via+bairro",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=27%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
+  "id": "cge-2026-12-27-9",
   "data": "2026-12-27",
   "horaInicio": "20:41",
   "horaFim": "21:02",
@@ -18,7 +36,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=27%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-27-7",
+  "id": "cge-2026-12-27-8",
   "data": "2026-12-27",
   "horaInicio": "20:32",
   "horaFim": "21:22",
@@ -54,7 +72,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=27%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-27-4",
+  "id": "cge-2026-12-27-5",
   "data": "2026-12-27",
   "horaInicio": "20:17",
   "horaFim": "21:59",
@@ -72,11 +90,11 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=27%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-27-6",
+  "id": "cge-2026-12-27-7",
   "data": "2026-12-27",
   "horaInicio": "20:04",
-  "horaFim": "",
-  "status": "ativo",
+  "horaFim": "22:05",
+  "status": "inativo",
   "situacao": "intransitavel",
   "zona": "Zona Oeste",
   "bairro": "Lapa",
@@ -90,7 +108,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=27%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-27-3",
+  "id": "cge-2026-12-27-4",
   "data": "2026-12-27",
   "horaInicio": "20:02",
   "horaFim": "21:24",
@@ -108,11 +126,11 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=27%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-27-5",
+  "id": "cge-2026-12-27-6",
   "data": "2026-12-27",
   "horaInicio": "19:54",
-  "horaFim": "",
-  "status": "ativo",
+  "horaFim": "22:34",
+  "status": "inativo",
   "situacao": "intransitavel",
   "zona": "Zona Oeste",
   "bairro": "Lapa",
