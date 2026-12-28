@@ -1,6 +1,6 @@
 [
  {
-  "id": "cge-2026-12-27-3",
+  "id": "cge-2026-12-27-4",
   "data": "2026-12-27",
   "horaInicio": "22:16",
   "horaFim": "22:20",
@@ -18,7 +18,25 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=27%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-27-9",
+  "id": "cge-2026-12-27-3",
+  "data": "2026-12-27",
+  "horaInicio": "22:00",
+  "horaFim": "",
+  "status": "ativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Norte",
+  "bairro": "Freguesia do \u00d3",
+  "via": "Av. Min. Petronio Portela",
+  "sentido": "Ambos",
+  "referencia": "R. Prof. Jo\u00e3o Machado",
+  "lat": -23.49655,
+  "lon": -46.7031046,
+  "precisao": "via+bairro",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=27%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
+  "id": "cge-2026-12-27-10",
   "data": "2026-12-27",
   "horaInicio": "20:41",
   "horaFim": "21:02",
@@ -36,7 +54,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=27%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-27-8",
+  "id": "cge-2026-12-27-9",
   "data": "2026-12-27",
   "horaInicio": "20:32",
   "horaFim": "21:22",
@@ -72,7 +90,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=27%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-27-5",
+  "id": "cge-2026-12-27-6",
   "data": "2026-12-27",
   "horaInicio": "20:17",
   "horaFim": "21:59",
@@ -90,7 +108,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=27%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-27-7",
+  "id": "cge-2026-12-27-8",
   "data": "2026-12-27",
   "horaInicio": "20:04",
   "horaFim": "22:05",
@@ -108,7 +126,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=27%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-27-4",
+  "id": "cge-2026-12-27-5",
   "data": "2026-12-27",
   "horaInicio": "20:02",
   "horaFim": "21:24",
@@ -126,7 +144,7 @@
   "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=27%2F12%2F2026&enviaBusca=Buscar"
  },
  {
-  "id": "cge-2026-12-27-6",
+  "id": "cge-2026-12-27-7",
   "data": "2026-12-27",
   "horaInicio": "19:54",
   "horaFim": "22:34",
