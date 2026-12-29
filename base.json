@@ -1,5 +1,23 @@
 [
  {
+  "id": "cge-2026-12-29-1",
+  "data": "2026-12-29",
+  "horaInicio": "17:00",
+  "horaFim": "",
+  "status": "ativo",
+  "situacao": "intransitavel",
+  "zona": "Zona Leste",
+  "bairro": "Mooca",
+  "via": "Av. Alc\u00e2ntara Machado",
+  "sentido": "Ambos",
+  "referencia": "Rua Silva Jardim / Viaduto Guadalajara",
+  "lat": -23.551603,
+  "lon": -46.6092127,
+  "precisao": "via+bairro",
+  "fonte": "CGE / Prefeitura de Sao Paulo",
+  "link": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=29%2F12%2F2026&enviaBusca=Buscar"
+ },
+ {
   "id": "cge-2026-12-27-4",
   "data": "2026-12-27",
   "horaInicio": "22:16",
