@@ -1754,5 +1754,13 @@
  "Avenida Min. Petronio Portela, Freguesia do Ó, Sao Paulo, Brasil": {
   "lat": -23.49655,
   "lon": -46.7031046
+ },
+ "Rua Pres. Batista Pereira, Sé, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
+ },
+ "Rua Pres. Costa Pinto, Sé, Sao Paulo, Brasil": {
+  "lat": null,
+  "lon": null
  }
 }
